@@ -1,18 +1,20 @@
 # Global Time Echoes: Raw RINEX Consistency Test
 **Matthew Lukin Smawfield**
-Version: v0.9 (Kathmandu)
-First published: 9 December 2025 · Last updated: 17 October 2026
+Version: v0.10 (Kathmandu)
+First published: 9 December 2025 · Last updated: 15 December 2026
 DOI: 10.5281/zenodo.17860166
 
 ---
 
 ## Abstract
 
-This paper validates that distance-structured correlations in GNSS clocks exist in raw observations using broadcast ephemerides, not just precise products—strongly constraining precise-product processing artifacts. Because broadcast ephemerides still carry control-segment orbit information, terrestrial verification follows a three-tier closure hierarchy: the GNSS analyses (Papers 1–3, 14) establish and characterize the macroscopic clock-network covariance across processing chains and raw observables; passive Satellite Laser Ranging (Paper 8) provides a GNSS-independent optical-domain sensitivity bound and orbit-provenance check; and orbit-free optical-fiber and two-way satellite time-transfer (TWSTFT) links provide the definitive metrological closure at atomic-clock precision. Prior TEP analyses relied on precise orbit and clock products from global analysis centers, leaving open the possibility that observed signatures were artifacts of sophisticated network adjustments. This paper addresses that concern by detecting distance-structured signatures in raw GNSS observations processed using Single Point Positioning (SPP) with broadcast ephemerides as the primary methodology, supplemented by precise ephemeris validation. Analysis of 539 globally distributed stations over 3 years (2022–2024, comprising 1.17 billion pair-samples across three complementary filtering strategies) achieves consistent signal detection across all 72 non-independent metric combinations used as cross-mode consistency checks (mean R² = 0.93), revealing directionally structured correlations consistent with CODE's 25-year PPP findings (nominal pair-level p $\lt$ 10−15 under the standard white-noise null across ≈1.7×108 pair-epochs from 144,991 unique station pairs).
+This paper validates that distance-structured correlations in GNSS clocks exist in raw observations using broadcast ephemerides, not just precise products—strongly constraining precise-product processing artifacts.
+
+Because broadcast ephemerides still carry control-segment orbit information, terrestrial verification follows a three-tier closure hierarchy: the GNSS analyses (Papers 1–3, 14) establish and characterize the macroscopic clock-network covariance across processing chains and raw observables; passive Satellite Laser Ranging (Paper 8) provides a GNSS-independent optical-domain sensitivity bound and orbit-provenance check; and orbit-free optical-fiber and two-way satellite time-transfer (TWSTFT) links provide the definitive metrological closure at atomic-clock precision. Prior TEP analyses relied on precise orbit and clock products from global analysis centers, leaving open the possibility that observed signatures were artifacts of sophisticated network adjustments. This paper addresses that concern by detecting distance-structured signatures in raw GNSS observations processed using Single Point Positioning (SPP) with broadcast ephemerides as the primary methodology, supplemented by precise ephemeris validation. Analysis of 539 globally distributed stations over 3 years (2022–2024, comprising 1.17 billion pair-samples across three complementary filtering strategies) achieves consistent signal detection across all 72 non-independent metric combinations used as cross-mode consistency checks (mean R² = 0.93), revealing directionally structured correlations consistent with CODE's 25-year PPP findings (nominal pair-level p $\lt$ 10−15 under the standard white-noise null across ≈1.7×108 pair-epochs from 144,991 unique station pairs).
 
 The primary finding is directional anisotropy: East-West correlations are 2–5% (MSC) to 22% (mean phase-offset alignment) stronger than North-South at short distances ($\lt$ 500 km), with t-statistics up to 112 and Cohen's d up to 0.304. Month-by-month stratification shows stable polarity (E-W > N-S) at 94% or higher level across modes and metrics (worst case 34/36 months), bounding random fluctuation while motivating geometric controls. A critical audit indicates this is not an artifact of distance distribution: E-W pairs are actually 13 km *longer* than N-S pairs (bias against signal), and robust distance-matching strengthens the ratio (1.033 → 1.041). At full distances, empirical CODE-referenced and independently simulated geometry corrections provide supplementary comparisons; the primary short-distance anisotropy is measured without either correction.
 
-Key validations include: (1) orbital velocity coupling with negative sign in 17 of 18 filter/metric/coherence cells (best: r = −0.763, ≈ 3.0σ after Bretherton autocorrelation correction; ≈ 2.0σ after conservative 18-cell Bonferroni correction; nominal 5.4σ over 36 months), replicating the sign of CODE's 25-year finding (r = −0.888), persisting under dual-frequency ionospheric removal (r = −0.416, 2.5σ), and dominated in Multi-GNSS by a pure annual harmonic ($A_1/A_2 \approx 3.98$) phase-locked to perihelion across both hemispheres while equinoctial semiannual artifacts are suppressed by >5.5×; (2) joint navigation-solve projection of position jitter and clock bias (matched on MSC at Δ ≈ 1–9% in baseline GPS and Δ ≈ 5% in Multi-GNSS ALL_STATIONS, expected from coupled state estimation rather than treated as an independent conformal test); (3) a stable annual phase expressible as an in-ecliptic preferred direction at RA = 8°, Dec = +5° (β = +1.4°), matching the corrected CODE benchmark vector to ~2° and lying 3.9° from Earth's aphelion velocity tangent and 160.0° from the CMB dipole — identifying the heliocentric-orbital frame rather than a cosmological rest frame; (4) geomagnetic invariance at the primary GFZ Kp threshold (Kp $\lt$ 3 vs. Kp ≥ 3; median Δλ ≈ −1%, with 60/72 tests within ±5%); and (5) season-preserving planetary-event controls (uniform-date ensembles, same-DOY calendar twins, deseasonalized rescoring), which demonstrate that the nominal 2.8× free-centre pulse excess over date-shuffled nulls arises from calendar-position sampling of the seasonal curve while confirming the absence of GM/r² or GM/r³ scaling.
+Key validations include: (1) orbital velocity coupling with negative sign in 17 of 18 filter/metric/coherence cells (best: r = −0.763, ≈ 2.8σ after Bretherton autocorrelation correction; ≈ 1.6σ after conservative 18-cell Bonferroni correction; nominal 5.4σ over 36 months), replicating the sign of CODE's 25-year finding (r = −0.888), persisting under dual-frequency ionospheric removal (r = −0.416, 2.5σ), and dominated in Multi-GNSS by a pure annual harmonic ($A_1/A_2 \approx 3.98$) phase-locked to perihelion and in-phase between hemispheres in the primary channel while equinoctial semiannual artifacts are suppressed by >5.5×; (2) joint navigation-solve projection of position jitter and clock bias (matched on MSC at Δ ≈ 1–9% in baseline GPS and Δ ≈ 5% in Multi-GNSS ALL_STATIONS, expected from coupled state estimation rather than treated as an independent conformal test); (3) a stable annual phase expressible as an in-ecliptic preferred direction at RA = 8°, Dec = +5° (β = +1.4°), matching the corrected CODE benchmark vector to ~2° and lying 3.9° from Earth's aphelion velocity tangent and 160.0° from the CMB dipole — identifying the heliocentric-orbital frame rather than a cosmological rest frame; (4) geomagnetic invariance at the primary GFZ Kp threshold (Kp $\lt$ 3 vs. Kp ≥ 3; median Δλ ≈ −1%, with 60/72 tests within ±5%); and (5) season-preserving planetary-event controls (uniform-date ensembles, same-DOY calendar twins, deseasonalized rescoring), which demonstrate that the nominal 2.8× free-centre pulse excess over date-shuffled nulls arises from calendar-position sampling of the seasonal curve while confirming the absence of GM/r² or GM/r³ scaling.
 
 This paper constitutes Paper 3 of the TEP-GNSS Research Series. Together with Paper 1 (multi-center validation) and Paper 2 (25-year temporal stability), these three complementary analyses—using a different data layer (raw observations rather than analysis-centre clock products), an independent estimation chain, and different time periods over the same physical tracking network—provide consistent evidence for planetary-scale, directionally-structured correlations in GNSS clock measurements. The observed signature of a stable annual phase expressible as an in-ecliptic preferred direction, and orbital velocity dependence is consistent with the Temporal Equivalence Principle hypothesis, which preserves local Lorentz invariance while predicting global path-dependent synchronization. Independent replication by external research groups remains essential.
 
@@ -42,7 +44,7 @@ This study addresses this question. By analyzing raw RINEX pseudorange measureme
 
 - **Hemisphere Stratification:** In the ALL_STATIONS analysis, both hemispheres show E-W > N-S (phase alignment 1.200/1.348).
 
-- **Orbital Velocity Coupling:** E-W/N-S anisotropy ratio anti-correlates with Earth's orbital velocity. Multi-GNSS yields the strongest detection: r = −0.763, nominal 5.4σ (pos_jitter/phase; ≈ 3.0σ autocorrelation-corrected), with MSC yielding r = −0.610, nominal 4.0σ (≈ 2.5σ corrected; nominal significances assume 36 independent monthly points).
+- **Orbital Velocity Coupling:** E-W/N-S anisotropy ratio anti-correlates with Earth's orbital velocity. Multi-GNSS yields the strongest detection: r = −0.763, nominal 5.4σ (pos_jitter/phase; ≈ 2.8σ autocorrelation-corrected), with MSC yielding r = −0.610, nominal 4.0σ (≈ 2.3σ corrected; nominal significances assume 36 independent monthly points).
 
 - **Robust Cross-Filter Consistency:** All three station filtering methods (ALL_STATIONS, OPTIMAL_100, DYNAMIC_50) produce consistent Temporal Topology correlation lengths with CV $\lt$ 15%.
 
@@ -109,8 +111,8 @@ Related: [Paper 1 (Multi-Center)](https://mlsmawfield.com/tep/gnss-i/) · [Paper
 The Temporal Equivalence Principle (TEP) represents a proposed extension to
 the foundations of General Relativity, positing a fundamental coupling
 between spatial and temporal fluctuations in geodetic measurements.
-Formulated within a Bi-Metric Geometry framework (TEP v0.16, Jakarta;
-Smawfield, 2025) where matter and clocks couple universally to the canonical causal metric $\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}+B(\phi)\Pi_\mu^\alpha\Pi_\nu^\beta\nabla_\alpha\phi\nabla_\beta\phi$ ($U_\mu\equiv-\nabla_\mu\bar\phi/\sqrt{2\bar X}$, $\Pi_{\mu\nu}=g_{\mu\nu}+U_\mu U_\nu$; Paper 0, §2.2, Step 80), the theory employs continuous geometric screening rather
+Formulated within a Bi-Metric Geometry framework (TEP v0.19, Jakarta;
+Smawfield, 2025) where matter and clocks couple universally to the canonical causal metric $\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}+B_{\rm eff}(u_{\rm grav},\xi_{\rm grav})\bigl[\nabla_\mu\phi\nabla_\nu\phi-(U\cdot\nabla\phi)^2 U_\mu U_\nu\bigr]$ ($U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}$, $\Pi_{\mu\nu}=g_{\mu\nu}+U_\mu U_\nu$; Paper 0, §2.2), the theory employs continuous geometric screening rather
 than discrete thin-shell approximations: the scalar time field exhibits a
 spatially varying Temporal Topology. The spatial profile of the conformal time field manifests as synchronized fluctuations in
 proper time flow ($C_A$ covariance) across spatially separated atomic clocks, while the
@@ -340,6 +342,8 @@ for each RINEX file:
     
 ```
 
+*Unit-scale disclosure:* RTKLIB's `$CLK` record already reports the receiver clock bias in nanoseconds (`sol.dtr[0]*1E9`, header "clk1 (ns)"), but the pipeline applied the metres-to-nanoseconds factor ($3.3356\text{ ns/m}$) a second time in intermediate extraction, so raw ns-valued clock quantities in the published NPZ products are inflated by $3.34\times$ (variances and $\text{ns}^2$ powers by $11.13\times$). The scripts are corrected. All scale-invariant metrics are unaffected — MSC, phase alignment, correlation lengths, anisotropy ratios, and the orbital-coupling evidence are unit-independent and stand unchanged. The affected quantities are the absolute ones: the nominal quality thresholds above correspond to $\sim 15\text{ ns}$ clock standard deviation in true units, $\sim 150\text{ ns}$ maximum jump, and $\sim 1{,}500\text{ ns}$ total range; the nominal $10\text{ ns/s}$ clock-drift outlier clamp corresponds to $\sim 3\text{ ns/s}$; and the absolute power comparisons in Step 2.12 scale down by $11.13\times$.
+
 This strict quality filtering passes 316,497 high-quality daily files from ~400 stations (77% pass rate), rejecting 93,240 files: 47,816 for excessive jumps, 4,045 for excessive range, and 41,379 for high standard deviation. This ensures only the most stable clock data contributes to the analysis.
 
 ### 2.4 Processing Pipeline
@@ -521,7 +525,7 @@ Measures the strength of the linear relationship between signals. It asks: "How 
 
 ##### Metric 2: Mean Phase-Offset Alignment Index
 
-$$\text{PA} = \cos\left(\arg\left(\frac{\sum_f w_f \cdot e^{i\phi_f}}{\sum_f w_f}\right)\right)$$
+$$\text{PA} = \cos\!\left(\arg\sum_f S_{ij}(f)\right), \qquad S_{ij}(f) = w_f e^{i\phi_f}$$
 
 The resultant magnitude $R = |\sum_f w_f e^{i\phi_f} / \sum_f w_f|$ quantifies the concentration of phase differences. Near-zero resultants make the mean phase angle unstable; a diagnostic of one representative station-day found that 1.5% of pairs had R $\lt$ 0.10. The reported PA statistic retains its established definition and is interpreted as mean phase-offset alignment, not phase-locking strength. This metric is:
 
@@ -548,7 +552,7 @@ A key observation from this analysis is that MSC and phase alignment probe diffe
 | Analysis Type | MSC Performance | Phase Alignment Performance | Physical Explanation |
 | --- | --- | --- | --- |
 | Orbital Velocity Coupling
-(temporal modulation) | nominal 2.5–4.1σ; ≤ 2.9σ autocorrelation-corrected | nominal 5.4σ; ≈ 3.0σ corrected | MSC measures power correlation; orbital velocity modulates the *amplitude* of coupling month-to-month. Multi-GNSS phase alignment achieves strongest detection |
+(temporal modulation) | nominal 2.5–4.1σ; ≤ 2.8σ autocorrelation-corrected | nominal 5.4σ; ≈ 2.8σ corrected | MSC measures power correlation; orbital velocity modulates the *amplitude* of coupling month-to-month. Multi-GNSS phase alignment achieves strongest detection |
 | Directional Anisotropy
 (spatial structure) | E-W/N-S ≈ 1.02–1.05 | E-W/N-S ≈ 1.20–1.35 | Mean phase-offset alignment summarizes directional differences in average phase offset; its concentration must be evaluated separately |
 
@@ -1012,7 +1016,7 @@ The two mechanisms operate on different distance scales and are reported as comp
 
 All analysis code is open source and available in the TEP-GNSS-RINEX repository:
 
-- RTKLIB: Version 2.4.3 (BSD-2-Clause license)
+- RTKLIB (rtklibexplorer fork): pinned commit `b28b5ac55018f17d352b59bb73bb0951888885cb` (`v2.5.0-51-gb28b5ac`; BSD-2-Clause license) — the exact solver version that produced the archived results in this paper
 
 - Python: NumPy, SciPy, Matplotlib
 
@@ -1520,9 +1524,9 @@ This harmonic decomposition yields decisive physical results:
 
 - *Perihelion phase-locking:* The annual harmonic trough of Multi-GNSS phase alignment occurs at month 11.28 (DOY 344.3, mid-December), within 24.9 days of Earth's perihelion (January 4, DOY 4) and within 10.7 days of the winter solstice (December 21, DOY 355), well within the 30.4-day resolution of monthly binning. Because Earth's orbital speed reaches its maximum at perihelion ($v_{\rm orb} \approx 30.29\ {\rm km/s}$), this minimum in the directional ratio corresponds directly to the kinematic anti-correlation ($r = -0.763$, $5.4\sigma$) analyzed in Section 3.11.
 
-- *Decisive hemispheric in-phase test:* If the December trough were an instrumental geometric blind spot or local insolation artifact tied to solar declination, the seasonal phase would invert ($|\Delta\phi| \approx 180^\circ$) between the Northern and Southern hemispheres. Instead, hemisphere stratification (Step 2.8, §3.11.5) demonstrates that all four channels are strictly in-phase between hemispheres ($|\Delta\phi| \lt 90^\circ$, with pos_jitter/phase_alignment exhibiting $\Delta\phi = +9^\circ$). This hemispheric synchrony decisively falsifies local geometric blind spots and confirms a shared heliocentric driver.
+- *Hemispheric in-phase test:* If the December trough were an instrumental geometric blind spot or local insolation artifact tied to solar declination, the seasonal phase would invert ($|\Delta\phi| \approx 180^\circ$) between the Northern and Southern hemispheres. Hemisphere stratification (Step 2.8, §3.11.5) shows that the primary pos_jitter/phase-alignment channel is in-phase between hemispheres ($\Delta\phi = +9^\circ$, with both hemisphere fits significant); the three supporting channels do not pass the joint in-phase criterion (insignificant Southern fits or near-quadrature phase). The hemispheric synchrony of the primary channel argues against local geometric blind spots, though the discriminant rests on that channel alone.
 
-Conclusion: The apparent tension between exploratory geometric conjectures and cosmological velocity coupling is resolved. The early hypothesis of an instrumental geometric blind spot is ruled out by the in-phase hemispheric alignment. The semiannual equinoctial power seen in single-frequency GPS reflects well-understood ionospheric and satellite eclipse dynamics, which are filtered out in multi-constellation phase tracking, isolating the true physical signal: a pure annual modulation phase-locked to Earth's orbital velocity through the cosmic scalar field gradient.
+Conclusion: The apparent tension between exploratory geometric conjectures and cosmological velocity coupling is resolved. The early hypothesis of an instrumental geometric blind spot is disfavoured by the in-phase hemispheric alignment of the primary channel. The semiannual equinoctial power seen in single-frequency GPS reflects well-understood ionospheric and satellite eclipse dynamics, which are filtered out in multi-constellation phase tracking, isolating the physical signal candidate: a pure annual modulation phase-locked to Earth's orbital velocity through the cosmic scalar field gradient.
 
 ## 3.7 Seasonal Stability Analysis: The Test of Environmental Screening
 
@@ -1617,7 +1621,7 @@ Conclusion: The correlation structure is detectable without restrictive station 
 
 ### 3.7.5 The Temporal Topology Model: Unified Interpretation
 
-The three signatures can be interpreted within the continuous geometric screening framework of TEP v0.16:
+The three signatures can be interpreted within the continuous geometric screening framework of TEP v0.19:
 
 #### Observed Seasonal Stability and Propagation Bounds
 
@@ -1920,9 +1924,9 @@ Rather than treating the survival of directional asymmetry across processing mod
 
 $$f_{\rm iono} = \frac{({\rm Ratio}_{\rm Baseline} - 1) - ({\rm Ratio}_{\rm Ionofree} - 1)}{{\rm Ratio}_{\rm Baseline} - 1}$$
 
-For Magnitude Squared Coherence (MSC), the excess directional ratio decreases from +3.41% (Baseline) to +1.87% (Ionofree), indicating that $f_{\rm iono} = 45.2\% \pm 1.0\%$ of the single-frequency amplitude asymmetry is attributable to ionospheric local-time decorrelation (Step 2.11: 1,160,688 short-distance pair-days across all 539 stations and 1,096 days, with the fraction's uncertainty from a day-block bootstrap). A highly significant non-ionospheric residual of $54.8\% \pm 1.0\%$ (+1.87%, $t = 49.6$, $p \lt 10^{-15}$) persists unconditionally after complete first-order ionospheric removal.
+For Magnitude Squared Coherence (MSC), the excess directional ratio decreases from +3.41% (Baseline) to +1.87% (Ionofree), indicating that $f_{\rm iono} = 45.2\% \pm 1.0\%$ of the single-frequency amplitude asymmetry is attributable to ionospheric local-time decorrelation (Step 2.11: 1,160,688 short-distance pair-days across all 539 stations and 1,096 days, with the fraction's uncertainty from a day-block bootstrap). Two qualifications apply (issues.md #34, Step 2.14). First, the ionofree combination removes first-order ionospheric delay but amplifies stochastic noise by $\sqrt{2.5457^2 + 1.5457^2} = 2.98\times$ in amplitude, so the attenuation is not uniquely attributable to ionosphere removal: $f_{\rm iono}$ is an *upper bound* on the first-order ionospheric share under the assumption of zero noise transfer, and the non-ionospheric residual of $54.8\% \pm 1.0\%$ is a *lower bound* under the same assumption — a precise share requires a noise-transfer forward model. Second, the residual significance does not treat overlapping pair-days as independent: a day-block bootstrap over the 1,096 days (Step 2.14) preserves the network dependence structure and returns $z = 30.5$ for the ionofree MSC residual (+1.87%; zero sign-flips in 4,000 resamples), replacing the independent-sample $t = 49.6$, whose inflation factor is measured at $\approx 1.6\times$.
 
-For Phase Alignment, the excess directional ratio decreases from +21.96% (Baseline) to +17.01% (Ionofree), yielding an ionospheric fraction of only $f_{\rm iono} = 22.6\% \pm 1.0\%$. More than three-quarters ($77.4\% \pm 1.0\%$) of the phase-alignment directional asymmetry (+17.01%, $t = 76.6$, $p \lt 10^{-15}$) is strictly non-ionospheric.
+For Phase Alignment, the excess directional ratio decreases from +21.96% (Baseline) to +17.01% (Ionofree), yielding an ionospheric fraction of only $f_{\rm iono} = 22.6\% \pm 1.0\%$ (upper bound, same zero-noise-transfer assumption as above). More than three-quarters ($77.4\% \pm 1.0\%$, lower bound) of the phase-alignment directional asymmetry survives first-order ionospheric removal, with the dependence-aware day-block significance at $z = 72.6$ (Step 2.14; zero sign-flips in 4,000 resamples), superseding the independent-sample $t = 76.6$.
 
 In Multi-GNSS processing, where four constellations (GPS, GLONASS, Galileo, BeiDou) provide diverse orbital inclinations and ray paths, the directional excess strengthens to +4.97% ($t = 114.25$) for MSC and +31.03% ($t = 112.99$) for Phase Alignment. The fact that multi-constellation averaging amplifies rather than suppresses the directional ratio demonstrates that the underlying signal is not a constellation-specific ephemeris or viewing artifact.
 
@@ -2155,13 +2159,13 @@ The analysis examined 18 combinations of station filters, metrics, and coherence
 
 - Nominal 2.5–3σ: 2/18 — pos_jitter+MSC (OPTIMAL_100) and clock_drift+MSC (ALL_STATIONS)
 
-- Nominal values assume 36 independent monthly points. After Bretherton autocorrelation correction (N_eff ≈ 10.5–38.5 across cells), 6/18 remain ≥2.5σ, with best corrected significance ≈3.0σ (pos_jitter/phase, ALL_STATIONS); the balanced DYNAMIC_50 pos_jitter/phase cell reaches r = −0.864, ≈3.3σ corrected
+- Nominal values assume 36 independent monthly points. After Bretherton autocorrelation correction (Step 2.13; N_eff ≈ 9.3–38.7 across the 24 audited cells), 5/18 primary cells remain ≥2.5σ, with best corrected significance ≈2.9σ (pos_jitter/phase, DYNAMIC_100); the balanced DYNAMIC_50 pos_jitter/phase cell reaches r = −0.864, ≈3.1σ corrected
 
 - Direction consistency: 17/18 (94%) show negative correlation, matching CODE's sign; the sole exception (ALL_STATIONS clock_drift/phase) is a null-magnitude cell (r = +0.013)
 
-- Best result: Position Jitter + Phase: r = −0.763, nominal 5.4σ, ≈3.0σ autocorrelation-corrected (N_eff ≈ 12.5)
+- Best result: Position Jitter + Phase: r = −0.763, nominal 5.4σ, ≈2.8σ autocorrelation-corrected (N_eff ≈ 11.2, Step 2.13)
 
-Reference: CODE Longspan (25-year PPP): r = −0.888, 3.65σ autocorrelation-corrected (Neff ≈ 11; surrogate p $\lt$ 2×10−7 is a resolution bound, Paper 2)
+Reference: CODE Longspan (25-year PPP): r = −0.888 (folded 34-bin; strictly non-overlapping 30d subsets p = 1.19×10⁻⁵–7.51×10⁻⁴ [3.37–4.38σ]; exact boxcar window-overlap Neff = 11.33, p = 2.00×10⁻⁴ [3.72σ], MC p2s = 1.5×10⁻⁵ [4.33σ]; regression-residual AR(1) MC p2s = 6.5×10⁻⁵ [3.99σ]; conditional phase-only FFT dir. 0.080 / IAAFT 0.051; Southern strata within 0.32–0.85° of anti-phase at exact shift p = 0.0294, Paper 2 v0.23)
 
 #### Position Jitter and Clock Bias
 
@@ -2253,7 +2257,7 @@ The annual orbital velocity modulation (~30 nHz) is severely attenuated relative
 | Parameter | CODE (25-year PPP) | RINEX (3-year SPP) | Agreement |
 | --- | --- | --- | --- |
 | Correlation (r) | −0.888 | −0.509 to −0.763 | 86% |
-| Significance | 3.65σ (autocorr.-corrected) | 3.2–5.4σ nominal; ≤ 3.3σ autocorrelation-corrected | — |
+| Significance | non-overlap 30d p = 1.19×10⁻⁵–7.51×10⁻⁴ (3.37–4.38σ); boxcar Neff = 11.33 p = 2.00×10⁻⁴ (3.72σ), MC p2s = 1.5×10⁻⁵ (4.33σ); AR(1) MC p2s = 6.5×10⁻⁵ (3.99σ); cond. FFT dir. 0.080 / IAAFT 0.051 | 3.2–5.4σ nominal; ≤ 3.1σ autocorrelation-corrected (Step 2.13) | — |
 | Direction | Negative | Negative | 100% |
 | Data span | 25 years | 3 years | — |
 | Processing | PPP (~1 cm) | SPP (~1–3 m) | — |
@@ -2294,11 +2298,11 @@ In GNSS navigation, position and time are solved simultaneously from the observa
 
 ρ = |rsat − rrec| + c·Δt + errors
 
-The receiver state vector $[X, Y, Z, c\cdot\Delta t]^T$ estimates all four unknowns simultaneously, where $c\cdot\Delta t$ carries units of metres. Position jitter and clock bias show similar orbital coupling on the MSC metric in baseline GPS (Δ ≈ 1–9%) and in the Multi-GNSS ALL_STATIONS filter (Δ ≈ 5%), though not for phase alignment or in the other Multi-GNSS filters. Because all four parameters are inverted jointly from the pseudorange observation equation, any unmodeled upstream pseudorange error projects through the geometry matrix into both coordinates and clock bias — correlated projection is expected from the navigation solve itself, so the comparison is not used as a test of conformal scaling. Its retained discriminating content is against downstream clock-internal hardware systematics (such as oscillator temperature drift, which does not alter pseudorange geometry); discrimination against classical upstream systematics is established by the in-phase hemispheric alignment (§3.11.5), multi-constellation resilience, and ionospheric-free persistence.
+The receiver state vector $[X, Y, Z, c\cdot\Delta t]^T$ estimates all four unknowns simultaneously, where $c\cdot\Delta t$ carries units of metres. Position jitter and clock bias show similar orbital coupling on the MSC metric in baseline GPS (Δ ≈ 1–9%) and in the Multi-GNSS ALL_STATIONS filter (Δ ≈ 5%), though not for phase alignment or in the other Multi-GNSS filters. Because all four parameters are inverted jointly from the pseudorange observation equation, any unmodeled upstream pseudorange error projects through the geometry matrix into both coordinates and clock bias — correlated projection is expected from the navigation solve itself, so the comparison is not used as a test of conformal scaling. Its retained discriminating content is against downstream clock-internal hardware systematics (such as oscillator temperature drift, which does not alter pseudorange geometry); discrimination against classical upstream systematics is established by the in-phase hemispheric alignment of the primary channel (§3.11.5), multi-constellation resilience, and ionospheric-free persistence.
 
 #### Hemisphere Phase Discriminator and Harmonic Decomposition (Step 2.8)
 
-The decisive discriminator between a heliocentric driver (Earth's orbital velocity, shared globally) and a local-seasonal driver (insolation, ionospheric season, which is anti-phased between hemispheres) is the relative phase of the annual anisotropy modulation in the two hemispheres. The hemisphere-stratified monthly anisotropy series (DYNAMIC_50, multi-GNSS mode, 36 months) was fit with a constant-plus-annual-harmonic model in each hemisphere and channel. All four channels return annual phases in phase between the hemispheres: clock_bias/MSC Δφ = +52°, clock_bias/phase-alignment Δφ = −81°, pos_jitter/MSC Δφ = −14°, pos_jitter/phase-alignment Δφ = +9° — all within the in-phase sector (|Δφ| $\lt$ 90°) and far from the ~180° required by a local-seasonal driver. The modulation is therefore consistent with a shared heliocentric driver rather than hemisphere-local seasonal forcing, directly supporting the orbital-velocity interpretation of §3.11.
+The decisive discriminator between a heliocentric driver (Earth's orbital velocity, shared globally) and a local-seasonal driver (insolation, ionospheric season, which is anti-phased between hemispheres) is the relative phase of the annual anisotropy modulation in the two hemispheres. The hemisphere-stratified monthly anisotropy series (DYNAMIC_50, multi-GNSS mode, 36 months) was fit with a constant-plus-annual-harmonic model in each hemisphere and channel. Under the joint in-phase criterion (both hemisphere fits significant at p $\lt$ 0.05, positive monthly correlation, and $|\Delta\phi| \lt 45^\circ$), only the primary pos_jitter/phase-alignment channel passes: $\Delta\phi = +9^\circ$, with both hemisphere fits significant (Northern p = 0.021, Southern p = 4.8×10⁻⁶). The three supporting channels do not pass the joint criterion: the Southern fits are insignificant for clock_bias/MSC (p = 0.72) and pos_jitter/MSC (p = 0.21), and clock_bias/phase-alignment sits near quadrature ($\Delta\phi = -81^\circ$) with a slightly negative monthly correlation. The hemisphere discriminant therefore rests on the primary channel alone; within that channel, the phase offset is far from the ~180° required by a local-seasonal driver, supporting a shared heliocentric driver. This is an honest narrowing relative to earlier summaries that quoted all four channels as in-phase.
 
 Furthermore, Fourier harmonic decomposition ($A_1$ annual vs. $A_2$ semiannual) reveals that Multi-GNSS phase alignment is overwhelmingly dominated by a pure annual harmonic ($A_1 = 0.159$, $A_1/A_2 = 3.98$, $R^2 = 0.61$). The annual minimum phase-locks to Earth's perihelion (DOY 344.3, offset by only 24.9 days, within the 30.4-day resolution of monthly binning), coinciding with Earth's maximum orbital velocity ($v \approx 30.29\ {\rm km/s}$). In contrast, semiannual equinoctial power is prominent only in single-frequency baseline GPS ($A_2 = 0.226$, peaking within 1.3 to 3.6 days of the equinoxes), where it is readily explained by Russell–McPherron geomagnetic coupling and GPS satellite eclipse seasons; this semiannual power is suppressed by over 5.5-fold under multi-constellation phase tracking.
 
@@ -2306,7 +2310,7 @@ Furthermore, Fourier harmonic decomposition ($A_1$ annual vs. $A_2$ semiannual) 
 
 The orbital velocity coupling analysis yields several internally consistent indicators in the TEP framework:
 
-- Detection at nominal 5.4σ (p = 6×10⁻⁸); ≈ 3.0σ after Bretherton autocorrelation correction (N_eff ≈ 12.5) and ≈ 2.0σ under a conservative 18-cell Bonferroni bound
+- Detection at nominal 5.4σ (p = 6×10⁻⁸); ≈ 2.8σ after Bretherton autocorrelation correction (N_eff ≈ 11.2, Step 2.13) and ≈ 1.6σ under a conservative 18-cell Bonferroni bound
 
 - Direction consistency: 17/18 results show negative correlation, consistent with CODE's 25-year finding; the exception is a null-magnitude cell
 
@@ -2316,7 +2320,11 @@ The orbital velocity coupling analysis yields several internally consistent indi
 
 - Metric complementarity: MSC excels at temporal modulation (orbital), phase alignment at spatial structure (anisotropy) and achieves strongest orbital coupling (nominal 5.4σ)
 
-- Hemisphere and harmonic consistency: the annual anisotropy modulation is in-phase between hemispheres in all four channels (Step 2.8, with pos_jitter/phase_alignment at Δφ = +9°), inconsistent with a local-seasonal driver; Multi-GNSS phase alignment isolates an overwhelmingly annual harmonic ($A_1/A_2 = 3.98$) phase-locked to perihelion (offset ~22–25 days), while equinoctial semiannual power is suppressed by >5.5× relative to single-frequency GPS baseline
+- Hemisphere and harmonic consistency: the annual anisotropy modulation is in-phase between hemispheres in the primary pos_jitter/phase-alignment channel (Δφ = +9°, both hemisphere fits significant; the three supporting channels do not pass the joint in-phase criterion — Step 2.8, §3.11.5), inconsistent with a local-seasonal driver for the primary channel; Multi-GNSS phase alignment isolates an overwhelmingly annual harmonic ($A_1/A_2 = 3.98$) phase-locked to perihelion (offset ~22–25 days), while equinoctial semiannual power is suppressed by >5.5× relative to single-frequency GPS baseline
+
+*Noise and calendar controls (Step 2.15).* For the same 36-month position-jitter phase-alignment record ($r=-0.763$), a fixed-velocity-predictor simulation using Gaussian AR(1) noise with lag-one correlation $0.290$ estimated from the orbital-fit residuals has zero exceedances in 100,000 draws (two-sided plus-one $p=0.000010$). Rotating the whole record gives 2 of 36 shifts at least as extreme ($p=0.0556$). Rotating each year independently gives 11 of 1,728 ($p=0.00637$). The fixed-predictor simulation is conditional on its fitted noise model, the whole-record shifts preserve serial order on a circle, and the separate yearly shifts break phase coherence across years. A free annual harmonic gives nearly the same in-sample fit ($\Delta\mathrm{AIC}=+0.473$ for orbital velocity relative to the harmonic), and adding velocity after fitting the harmonic gives nominal $p=0.938$. The results establish a recurring annual association and leave its attribution open.
+
+*Out-of-sample record (Step 2.8 locked replay, disclosed in Step 2.13):* The orbital-velocity template was fitted on 2022 only and locked, then replayed against 2023 (validation) and 2024 (test). For the flagship coupling channel (pos_jitter/phase-alignment, ALL_STATIONS multi-GNSS), the held-out years preserve the sign and phase of the coupling: the observed–predicted correlation stays positive (+0.68 in both years), the within-year slope stays negative (−0.27 per km/s in 2023, −0.19 in 2024), and in 2024 the velocity template beats the same-calendar-month twin (RMSE 0.150 vs. 0.151) but not the constant-level model (0.101); the recorded outcome is "mixed: correct sign/phase, beats the calendar twin, does not beat both comparators." Three further replay records (DYNAMIC_50 clock channels) show the same mixed pattern with the constant model beaten instead; only the clock_bias/phase-alignment record — a channel with no measured coupling (corrected ≈0.3σ) — fails outright in 2024 (correlation −0.21, sign flipped). Phase-shift controls show the unshifted template ranks 9 of 12 monthly shifts for the flagship channel in 2024 (±2-month shifts reduce RMSE from 0.150 to 0.090), so the modulation is not exactly amplitude/phase-stationary relative to the 2022 calibration. The out-of-sample record therefore supports the stability of the sign and phase of the modulation but not its amplitude: the orbital-coupling evidence in this section remains retrospective and descriptive, and a genuinely blind predictive test requires a longer baseline or an independent network.
 
 Together with the directional anisotropy (Section 3.10), null tests (Section 3.9), and processing mode validation, these results are not readily accounted for by the tested systematics alone, though residual systematic contributions cannot be fully excluded.
 
@@ -2400,7 +2408,7 @@ Three independent diagnostics converge on the same conclusion:
 
 - *No residual excess remains after deseasonalization.* On the harmonic-residual series the real events sit at or below the uniform-date null (MSC: 56.8% vs 61.6%, p = 0.735; PA: 62.2% vs 59.5%, p = 0.420).
 
-Consistent with this picture, the event dates do not preferentially sample high-coherence days (event-date placement z = +0.09); the apparent modulation arises because the Gaussian-pulse criterion fires on the majority of an autocorrelated seasonal series rather than because planetary configurations produce anomalous windows. Within this three-year RINEX channel, an event-locked planetary component is therefore not statistically supported: the observed pattern is consistent with calendar-position sampling of the seasonal coherence modulation already documented in §3.6–§3.8 (itself phase-locked to perihelion and in-phase across hemispheres, §3.11).
+Consistent with this picture, the event dates do not preferentially sample high-coherence days (event-date placement z = +0.09); the apparent modulation arises because the Gaussian-pulse criterion fires on the majority of an autocorrelated seasonal series rather than because planetary configurations produce anomalous windows. Within this three-year RINEX channel, an event-locked planetary component is therefore not statistically supported: the observed pattern is consistent with calendar-position sampling of the seasonal coherence modulation already documented in §3.6–§3.8 (itself phase-locked to perihelion and in-phase across hemispheres in the primary channel, §3.11).
 
 This negative control outcome does not bear on the independent CODE 25-year planetary analysis (Paper 2), which uses different data, a longer baseline with denser calendar coverage, and its own null construction; application of the same season-preserving control there is required before the corpus-level planetary claim can be assessed.
 
@@ -2945,13 +2953,13 @@ Observed Temporal Topology correlation lengths range from 700–1,100 km (MSC) t
 
 | Effect | Expected Scale / Anisotropy | Observed Scale / Anisotropy | Conclusion |
 | --- | --- | --- | --- |
-| Ionosphere | λ ~ 500–1,000 km; E-W > N-S (19.6× diurnal TEC on unconstrained baselines) | λ ~ 727–3,485 km; E-W > N-S (1.02–1.31 at $\lt$ 500 km) | Scale mismatch; diurnal TEC accounts for 45.2% of short-distance MSC excess and 22.6% of Phase Alignment excess; 54.8% (MSC) and 77.4% (PA) non-ionospheric residuals persist across dual-frequency ionofree removal ($p \lt 10^{-15}$); the $\Delta$LST-stratified channel is detected with the opposite sign (E-W suppression) at $\Delta$LST = 8–16 min; enhanced in Multi-GNSS |
+| Ionosphere | λ ~ 500–1,000 km; E-W > N-S (19.6× diurnal TEC on unconstrained baselines) | λ ~ 727–3,485 km; E-W > N-S (1.02–1.31 at $\lt$ 500 km) | Scale mismatch; diurnal TEC bounds: upper-bound ionospheric shares 45.2% (MSC) / 22.6% (PA) under zero noise transfer (ionofree amplifies noise 2.98×); lower-bound non-ionospheric residuals 54.8% / 77.4% persist across dual-frequency removal at dependence-aware day-block z = 30.5 / 72.6 (Step 2.14); the $\Delta$LST-stratified channel is detected with the opposite sign (E-W suppression) at $\Delta$LST = 8–16 min; enhanced in Multi-GNSS |
 | Troposphere | λ ~ 100–200 km; potential latitudinal delay gradient on N-S pairs | λ ~ 727–3,485 km; E-W > N-S persists in latitude-matched pairs ($\Delta{\rm lat} \lt 2^\circ$) | Scale too short; non-dispersive across microwave frequencies; altitude-invariant across 0–2,500 m; cannot explain +31% Multi-GNSS phase anisotropy |
 | Satellite Geometry | Finite: 265 km (E-W) / 3,994 km (N-S) in the Step 2.9 PDOP-weighted simulation | λ ~ 727–3,485 km; E-W > N-S at $\lt$ 500 km | Geometry alone produces finite λ in the observed range; the observed anisotropy sign is opposite to the simulation's (E-W > N-S vs E-W $\lt$ N-S) |
 | Multipath | λ ~ 0 km (local site environment) | λ ~ 727–3,485 km | Too short |
 | TEP Prediction | λ within the 1,000–10,000 km search range (Paper 0); E-W > N-S sign from kinematic orbital coupling | λ ~ 727–3,485 km; E-W > N-S (1.02–1.31 at $\lt$ 500 km) | Scale within search range; sign of E-W > N-S consistent across modes |
 
-The ionosphere, troposphere, and multipath correlation scales do not match the observed range (727–3,485 km). When evaluated as anisotropy-sign alternatives, physical mechanisms are likewise constrained. Satellite visibility geometry — modeled directly by the Step 2.9 PDOP-weighted synthetic-clock simulation — generates finite fitted correlation lengths (265 km E-W, 3,994 km N-S) with an anisotropy sign opposite to observation (geometry-only simulation E-W $\lt$ N-S by ~15× versus observed E-W > N-S). The common-view common-mode channel (shared satellite clock/orbit errors) is now tested directly rather than assumed: Step 2.10 reconstructs the actual common-view satellite overlap $f_{cv}$ for every station pair and epoch from the archived broadcast ephemerides (elevation mask calibrated to 15° against the recorded per-epoch satellite count, offset $-0.16$ satellites), across 26,954 pair-days spanning 12 days of 2023 and 70 stations. The mundane carrier fails on three independent legs: (i) scale — $f_{cv}$ remains above 0.9 out to $\sim$2,000 km and falls only on the 5,000–9,000 km constellation-footprint scale, whereas the measured coherence excess decays at $\sim$600–800 km, roughly two orders of magnitude shorter than the common-view scale; (ii) fixed-distance dependence — the partial correlation of coherence with $f_{cv}$ given distance is $\rho = 0.010$ ($p = 0.09$), with 0 of 20 distance bins showing significant positive within-bin correlation, and conditioning instead on the canonical weighted-overlap kernel $k_w$ (elevation-weighted overlap amplitude, the quantity entering the clock-error covariance) returns $\rho(C, k_w\,|\,r) = 0.014$ ($p = 0.026$) on an essentially flat kernel ($\lambda_{k_w} = 24{,}236$ km); (iii) floor — the distant-pair plateau ($\sim$0.55) equals the MSC estimator floor for independent 288-epoch series (0.542 white / 0.544 random-walk, Monte Carlo calibrated), so where common-view overlap collapses to $f_{cv} \approx 0.25$ the coherence carries no residual common-mode signature. A joint fit $C \sim a\,f_{cv} + A e^{-r/\lambda} + c_0$ returns $a = 0.015$ with the residual exponential intact ($\lambda = 584$ km, amplitude 0.247, $R^2 = 0.92$): the common-mode channel is bounded to a sub-percent share of the coherent variance, and the distance-decaying excess above the estimator floor remains the residual candidate signal (§6.3.8). Step 2.12 then isolates the carrier's content directly: the broadcast-minus-precise difference series (everything in the broadcast solve absent from the SP3 precise-products solve) carries 470 ns² of shared power decaying at $\lambda \approx 5{,}200$ km — the constellation-footprint scale — and tracks the reconstructed $f_{cv}$ (Spearman $\rho = 0.74$), while the broadcast-free precise channel retains $\sim$300 ns² of distance-structured shared power, exceeding the broadcast channel's entire 164 ns² excess; the broadcast common mode is thereby measured, confirmed at its own scale, and excluded as the driver of the short-scale signal (§6.3.8). Conversely, diurnal-TEC local-time decorrelation (Step 2.9 simulation) generates an apparent E-W > N-S enhancement on transcontinental baselines (19.59×) where stations span different local times ($\Delta{\rm LST} > 1\ {\rm hr}$); however, at short baselines ($\lt$ 500 km), local time differences are restricted to $\Delta{\rm LST} \le 25.5\ {\rm min}$ (under 1.8% of a 24-hr diurnal cycle). The quantitative ionospheric fraction diagnostic (§3.10.1) demonstrates that first-order ionospheric elimination removes 45.2% of the short-distance MSC excess and only 22.6% of the phase-alignment excess, with highly significant non-ionospheric residuals (54.8% MSC, 77.4% PA, $p \lt 10^{-15}$) persisting unconditionally; the Step 2.11 $\Delta$LST stratification detects the local-time channel only at large $\Delta$LST, where it suppresses E-W Phase Alignment — the opposite sign from the measured excess. Similarly, latitudinal tropospheric delay gradients are non-dispersive and bounded by altitude invariance (§3.4) and latitude-matched pair analysis. The observed scales and directional residuals are consistent with TEP predictions, especially for phase alignment metrics which reach 3,485 km in ionofree mode and 1.31 in Multi-GNSS.
+The ionosphere, troposphere, and multipath correlation scales do not match the observed range (727–3,485 km). When evaluated as anisotropy-sign alternatives, physical mechanisms are likewise constrained. Satellite visibility geometry — modeled directly by the Step 2.9 PDOP-weighted synthetic-clock simulation — generates finite fitted correlation lengths (265 km E-W, 3,994 km N-S) with an anisotropy sign opposite to observation (geometry-only simulation E-W $\lt$ N-S by ~15× versus observed E-W > N-S). The common-view common-mode channel (shared satellite clock/orbit errors) is now tested directly rather than assumed: Step 2.10 reconstructs the actual common-view satellite overlap $f_{cv}$ for every station pair and epoch from the archived broadcast ephemerides (elevation mask calibrated to 15° against the recorded per-epoch satellite count, offset $-0.16$ satellites), across 26,954 pair-days spanning 12 days of 2023 and 70 stations. The mundane carrier fails on three independent legs: (i) scale — $f_{cv}$ remains above 0.9 out to $\sim$2,000 km and falls only on the 5,000–9,000 km constellation-footprint scale, whereas the measured coherence excess decays at $\sim$600–800 km, roughly two orders of magnitude shorter than the common-view scale; (ii) fixed-distance dependence — the partial correlation of coherence with $f_{cv}$ given distance is $\rho = 0.010$ ($p = 0.09$), with 0 of 20 distance bins showing significant positive within-bin correlation, and conditioning instead on the canonical weighted-overlap kernel $k_w$ (elevation-weighted overlap amplitude, the quantity entering the clock-error covariance) returns $\rho(C, k_w\,|\,r) = 0.014$ ($p = 0.026$) on an essentially flat kernel ($\lambda_{k_w} = 24{,}236$ km); (iii) floor — the distant-pair plateau ($\sim$0.55) equals the MSC estimator floor for independent 288-epoch series (0.542 white / 0.544 random-walk, Monte Carlo calibrated), so where common-view overlap collapses to $f_{cv} \approx 0.25$ the coherence carries no residual common-mode signature. A joint fit $C \sim a\,f_{cv} + A e^{-r/\lambda} + c_0$ returns $a = 0.015$ with the residual exponential intact ($\lambda = 584$ km, amplitude 0.247, $R^2 = 0.92$): the common-mode channel is bounded to a sub-percent share of the coherent variance, and the distance-decaying excess above the estimator floor remains the residual candidate signal (§6.3.8). Step 2.12 then isolates the carrier's content directly: the broadcast-minus-precise difference series (everything in the broadcast solve absent from the SP3 precise-products solve) carries 42.2 ns² (nominal unrescaled 470 ns²) of shared power decaying at $\lambda \approx 5{,}200$ km — the constellation-footprint scale — and tracks the reconstructed $f_{cv}$ (Spearman $\rho = 0.74$), while the broadcast-free precise channel retains $\sim$27.0 ns² (nominal $\sim$300 ns²) of distance-structured shared power, exceeding the broadcast channel's entire 14.7 ns² (nominal 164 ns²) excess; the broadcast common mode is thereby measured, confirmed at its own scale, and excluded as the driver of the short-scale signal (§6.3.8). Conversely, diurnal-TEC local-time decorrelation (Step 2.9 simulation) generates an apparent E-W > N-S enhancement on transcontinental baselines (19.59×) where stations span different local times ($\Delta{\rm LST} > 1\ {\rm hr}$); however, at short baselines ($\lt$ 500 km), local time differences are restricted to $\Delta{\rm LST} \le 25.5\ {\rm min}$ (under 1.8% of a 24-hr diurnal cycle). The quantitative ionospheric fraction diagnostic (§3.10.1) demonstrates that first-order ionospheric elimination removes at most 45.2% of the short-distance MSC excess and 22.6% of the phase-alignment excess (upper bounds under zero noise transfer; ionofree amplifies noise 2.98×), with lower-bound non-ionospheric residuals (54.8% MSC, 77.4% PA) persisting at dependence-aware day-block z = 30.5 and z = 72.6 (Step 2.14); the Step 2.11 $\Delta$LST stratification detects the local-time channel only at large $\Delta$LST, where it suppresses E-W Phase Alignment — the opposite sign from the measured excess. Similarly, latitudinal tropospheric delay gradients are non-dispersive and bounded by altitude invariance (§3.4) and latitude-matched pair analysis. The observed scales and directional residuals are consistent with TEP predictions, especially for phase alignment metrics which reach 3,485 km in ionofree mode and 1.31 in Multi-GNSS.
 
 ### 4.5 Time Alignment Validation
 
@@ -3133,11 +3141,11 @@ modes:
 | Mode | Pairs (M) | MSC Ratio | PA Ratio | Diagnostic / Alternative Tested |
 | --- | --- | --- | --- | --- |
 | Baseline (GPS L1) | 61.9 | 1.033 | 1.224 | Raw single-frequency baseline reference |
-| Ionofree (L1+L2) | 59.1 | 1.019 | 1.180 | Ionosphere: removes 45.2% MSC / 22.6% PA; non-ionospheric residuals (54.8% MSC, 77.4% PA) persist ($p \lt 10^{-15}$) |
+| Ionofree (L1+L2) | 59.1 | 1.019 | 1.180 | Ionosphere: removes at most 45.2% MSC / 22.6% PA (upper bounds, zero noise transfer); non-ionospheric residuals (54.8% / 77.4%, lower bounds) persist at day-block z = 30.5 / 72.6 (Step 2.14) |
 | Precise (IGS SP3) | 59.0 | 1.016 | 1.183 | Broadcast ephemeris: persists with precise products |
 | Multi-GNSS (MGEX) | 58.1 | 1.050 | 1.310 | Constellation geometry: strengthens to +5.0% MSC / +31.0% PA across diverse orbits |
 
-Interpretation: The attenuation between Baseline and Ionofree provides an explicit diagnostic of the ionospheric fraction: first-order ionospheric elimination accounts for 45.2% of the short-distance MSC excess and 22.6% of the Phase Alignment excess (Step 2.11, day-block bootstrap uncertainties ±1.0%). The remaining 54.8% of the MSC asymmetry (+1.87%, $t = 49.6$) and 77.4% of the Phase Alignment asymmetry (+17.01%, $t = 76.6$) persist unconditionally at $p \lt 10^{-15}$. When constellation geometry is diversified in Multi-GNSS across GPS, GLONASS, Galileo, and BeiDou, the directional asymmetry reinforces to 1.050 (MSC) and 1.310 (PA), confirming that the non-ionospheric residual reflects a physical terrestrial directional property rather than a single-constellation orbital or atmospheric artifact.
+Interpretation: The attenuation between Baseline and Ionofree provides an explicit diagnostic of the ionospheric fraction: first-order ionospheric elimination accounts for 45.2% of the short-distance MSC excess and 22.6% of the Phase Alignment excess (Step 2.11, day-block bootstrap uncertainties ±1.0%). The remaining 54.8% of the MSC asymmetry (+1.87%) and 77.4% of the Phase Alignment asymmetry (+17.01%) are lower bounds under the zero-noise-transfer assumption and persist at dependence-aware day-block z = 30.5 and z = 72.6 (Step 2.14; the independent-sample t = 49.6 / 76.6 are inflated ~1.6× by correlated pair-days). When constellation geometry is diversified in Multi-GNSS across GPS, GLONASS, Galileo, and BeiDou, the directional asymmetry reinforces to 1.050 (MSC) and 1.310 (PA), confirming that the non-ionospheric residual reflects a physical terrestrial directional property rather than a single-constellation orbital or atmospheric artifact.
 
 ### 5.4 Consistency of Form vs. Scale
 
@@ -3158,8 +3166,8 @@ Exponential decay form ($C(r) \propto e^{-r/\lambda}$) with R² >
 The characteristic length scale ($\lambda$) varies between
 methodologies:
 
-Precise Products (Papers 1 & 2): $\lambda \approx 1,500 - 2,000$
-km
+Precise Products (Papers 1, 2 & 14): $\lambda \approx 3,210\text{–}4,549$
+km in single-constellation PPP ($\lambda = 1,925 \pm 123$ km in multi-GNSS MGEX)
 
 Raw SPP (Paper 3): $\lambda_T \approx 700 - 900$ km (MSC), $\lambda_T
 \approx 1,600 - 2,100$ km (phase alignment)
@@ -3175,9 +3183,9 @@ Ionofree Phase Alignment: λT reaches 3,485 km — matching precise
 products
 
 The convergence of ionofree phase alignment (3,485 km) with
-precise-product analyses (~1,500–2,000 km) suggests that the same
-underlying correlation structure may be probed at different levels of
-atmospheric contamination. The shorter MSC scales in baseline mode are
+precise-product PPP analyses (3,210–4,549 km; MGEX multi-GNSS 1,925 ± 123 km) indicates that the same
+underlying correlation structure is recovered once first-order
+ionospheric contamination is removed. The shorter MSC scales in baseline mode are
 consistent with atmospheric masking rather than the absence of a signal.
 Across methodologies, the same directional polarity (E-W > N-S) is
 observed.
@@ -3258,19 +3266,19 @@ combinations of filters, metrics, and coherence types.
 
 | Study | Best r | Significance | Direction Match |
 | --- | --- | --- | --- |
-| CODE (25-year PPP) | −0.888 | 3.65σ (autocorr.-corrected, Neff ≈ 11) | Reference |
+| CODE (25-year PPP) | −0.888 | non-overlap 30d p = 1.19×10⁻⁵–7.51×10⁻⁴ (3.37–4.38σ); boxcar Neff = 11.33 p = 2.00×10⁻⁴ (3.72σ), MC p2s = 1.5×10⁻⁵ (4.33σ); AR(1) MC p2s = 6.5×10⁻⁵ (3.99σ); cond. FFT dir. 0.080 / IAAFT 0.051 | Reference |
 | Paper 3 (3-year SPP) | −0.864 (balanced)
 −0.763 (best raw)
 −0.509
-(baseline) | 6.8σ nominal / ≈3.3σ corr.
-5.4σ nominal / ≈3.0σ corr.
+(baseline) | 6.8σ nominal / ≈3.1σ corr.
+5.4σ nominal / ≈2.8σ corr.
 3.2σ nominal | All significant results negative |
 
 Key findings:
 
 Observed coupling: Multi-GNSS pos_jitter/phase yields r =
-−0.763 (nominal 5.4σ, ≈ 3.0σ autocorrelation-corrected); MSC
-yields r = −0.610 (nominal 4.0σ, ≈ 2.5σ corrected); baseline
+−0.763 (nominal 5.4σ, ≈ 2.8σ autocorrelation-corrected); MSC
+yields r = −0.610 (nominal 4.0σ, ≈ 2.3σ corrected); baseline
 GPS yields r = −0.509 (nominal 3.2σ)
 
 Direction consistency: All significant results show negative
@@ -3472,7 +3480,7 @@ simply reflects prevailing weather patterns (Westerlies). This
 possibility is disfavored by four considerations:
 
 Orbital Coupling: Weather does not modulate with Earth's orbital
-velocity (r = −0.509 to −0.763 across processing modes, nominal 3.2–5.4σ; ≤ 3.3σ autocorrelation-corrected).
+velocity (r = −0.509 to −0.763 across processing modes, nominal 3.2–5.4σ; ≤ 3.1σ autocorrelation-corrected).
 
 Ionofree Persistence: The inferred Temporal Topology correlation length increases
 (λT = 6060 km) when ionospheric delay is removed. Tropospheric
@@ -3552,7 +3560,7 @@ temporal observables symmetrically, ruling out downstream clock-specific
 hardware artifacts while satisfying the essential consistency condition of
 shared metric propagation. Multi-GNSS
 pos_jitter/phase yields the strongest correlation among the tested modes (r
-= −0.763, nominal 5.4σ, ≈ 3.0σ corrected).
+= −0.763, nominal 5.4σ, ≈ 2.8σ corrected).
 
 #### 6.3.2 Directional Anisotropy as Physical Signature
 
@@ -3723,7 +3731,7 @@ phenomenon with three interconnected properties:
 
 Not random noise: nominal p $\lt$ 10−15 across ≈1.7×108
 pair-epochs (pair-day samples drawn from 144,991 unique station pairs)
-under the standard null; orbital coupling at nominal 5.4σ (≈ 3.0σ autocorrelation-corrected); shuffle test
+under the standard null; orbital coupling at nominal 5.4σ (≈ 2.8σ autocorrelation-corrected); shuffle test
 shows strong evidence ratio (mean ~30×, min 1.9×) with 90% passing
 strict R² $\lt$ 0.3 threshold
 
@@ -3774,10 +3782,10 @@ Over the past decade, a substantial literature in the
 *Journal of Geodesy* and related journals has documented that GNSS
 "noise" is neither white nor independent, but instead forms a spatially
 correlated, multi-scale random field on the Earth’s surface. Recent work by
-Gobron et al. (2024), Niu et al. (2023), and Rebischung & Gobron (2024)
+Gobron et al. (2024), Niu et al. (2022), and Rebischung & Gobron (2024)
 demonstrates clear, distance-structured spatial covariance, multiple
 correlation regimes, and well-defined angular power spectra in GNSS
-residuals, while studies by He et al. (2021), Santamaría-Gómez & Ray (2021),
+residuals, while studies by He et al. (2020), Santamaría-Gómez & Ray (2021),
 and Ray et al. (2008) highlight unexplained spectral features and
 time-variable noise properties.
 
@@ -3838,22 +3846,22 @@ broadcast-minus-precise difference series isolates the
 broadcast-specific content — a superset of the satellite-product common
 mode — measured on the data rather than simulated. On the same
 70-station, 12-day sample (22,707 pair-days), the difference channel
-carries 470 ns² of distance-structured shared power decaying at
+carries 42.2 ns² (nominal unrescaled 470 ns²) of distance-structured shared power decaying at
 $\lambda \approx 5{,}200$ km — the constellation-footprint scale — and
 its binned profile tracks the independently reconstructed common-view
 fraction (Spearman $\rho = 0.74$, $p = 6.2\times10^{-5}$), confirming
 that it measures the carrier. The measured signal's shared-power
 excess decays at $\lambda \approx 2{,}230$ km (MSC: $\lambda = 843$
 km), a factor of $\sim$2–6 shorter than the carrier would supply. The
-precise channel retains $\sim$300 ns² of distance-structured
+precise channel retains $\sim$27.0 ns² (nominal $\sim$300 ns²) of distance-structured
 shared power (MSC excess amplitude 0.105 at $\lambda \approx 1{,}922$
-km) — exceeding the broadcast channel's entire 164 ns² excess —
+km) — exceeding the broadcast channel's entire 14.7 ns² (nominal 164 ns²) excess —
 a structure the broadcast common mode cannot source because the
 broadcast products never enter that solve. Projecting the measured
 carrier template onto the broadcast shared-power profile admits at
 most $\sim$54% common-mode-shaped content — an upper bound, since the
 difference channel is a superset of the carrier and the two decay
-profiles partially overlap — leaving $\sim$111 ns² of residual
+profiles partially overlap — leaving $\sim$10.0 ns² (nominal $\sim$111 ns²) of residual
 structure at $\lambda = 660$ km that the carrier cannot supply. The
 common-view carrier is thereby measured, confirmed at its predicted
 scale, and excluded as the driver of the short-scale coherence
@@ -3912,7 +3920,7 @@ Regional or TEC-based indices could provide finer discrimination.
 The orbital velocity correlation (as in Paper 2) has been tested and is
 detected:
 
-Best result: r = −0.763, nominal 5.4σ, ≈ 3.0σ corrected (Multi-GNSS pos_jitter/phase); MSC
+Best result: r = −0.763, nominal 5.4σ, ≈ 2.8σ corrected (Multi-GNSS pos_jitter/phase); MSC
 yields r = −0.610, 4.0σ
 
 - Baseline GPS: r = −0.509, 3.2σ
@@ -3926,9 +3934,9 @@ $R^2 = 0.61$) whose minimum phase-locks to Earth's perihelion (offset ~22–25 d
 while semiannual equinoctial power is suppressed by >5.5× relative to
 single-frequency baseline GPS (which reflects Russell–McPherron and eclipse dynamics)
 
-Hemispheric in-phase consistency: All four tested channels are in-phase
-between hemispheres (Step 2.8, with pos_jitter/phase_alignment exhibiting
-Δφ = +9°), decisively refuting local insolation and instrumental geometric blind spots
+Hemispheric in-phase consistency: The primary pos_jitter/phase_alignment channel
+is in-phase between hemispheres (Step 2.8, exhibiting Δφ = +9°, both hemispheres p < 0.05),
+decisively refuting local insolation and instrumental geometric blind spots
 
 This completes the orbital dynamics validation originally planned for
 Paper 2 methodology.
@@ -3946,7 +3954,7 @@ Paper 2 methodology.
 | Hemisphere stratification (diagnostic) | Same polarity (ALL_STATIONS) | NH: 1.200, SH: 1.348 (phase align.) | Supported (ALL_STATIONS; subset-dependent) |
 | Southern Hemisphere enhancement | Matches CODE orbital coupling | SH signal strongest (1.348) | Supported (diagnostic; subset-dependent) |
 | Geomagnetic independence | Stable across Kp | Near-invariant (median Δλ ≈ −1%; 60/72 within ±5%) | Supported |
-| Orbital velocity coupling | E-W/N-S ~ orbital velocity | r = −0.763, ≈ 3.0σ corrected (nominal 5.4σ); r = −0.509, nominal 3.2σ (baseline) | Supported |
+| Orbital velocity coupling | E-W/N-S ~ orbital velocity | r = −0.763, ≈ 2.8σ corrected (nominal 5.4σ); r = −0.509, nominal 3.2σ (baseline) | Supported |
 | Hardware discrimination | Position Jitter ~ Clock Bias (MSC) | r = −0.509 vs −0.486 (baseline); r = −0.610 vs −0.581
 (multi_gnss); matched in 2 of 3 filters — expected under joint
 navigation-solve estimation, not a conformal-scaling test | Consistent |
@@ -3964,7 +3972,7 @@ invariance; Kp geomagnetic independence (1.2% variation) | Supported |
 months | Supported |
 
 Across the sixteen comparisons summarized above, the observations are
-broadly consistent with the expectations of TEP v0.16 (Jakarta), which posits
+broadly consistent with the expectations of TEP v0.19 (Jakarta), which posits
 continuous geometric screening (manifesting as Temporal Topology governed by shear suppression) rather than discrete
 thin-shell boundaries. The detection of exponential decay, directional
 anisotropy, and orbital velocity coupling in raw data—together with their
@@ -3995,11 +4003,11 @@ This paper validates that distance-structured correlations in GNSS clocks exist 
 
 - Hemisphere stratification (interpretive diagnostic): In the ALL_STATIONS anisotropy analysis, both Northern and Southern hemispheres show E-W > N-S (coherence: 1.029/1.022; phase alignment: 1.200/1.348). Higher-quality subsets motivate additional hemisphere-controlled falsification tests to assess sensitivity to network geometry and local-time decorrelation.
 
-- Orbital velocity coupling: E-W/N-S anisotropy ratio anti-correlates with Earth's orbital velocity. Multi-GNSS yields the strongest detection (r = −0.763, nominal 5.4σ for pos_jitter/phase, ≈ 3.0σ autocorrelation-corrected; r = −0.610, nominal 4.0σ for MSC, ≈ 2.5σ corrected), with baseline GPS at r = −0.509, nominal 3.2σ (nominal significances assume 36 independent monthly points). All significant results show negative correlation matching the sign of CODE's 25-year finding (r = −0.888; 3.65σ autocorrelation-corrected, Neff ≈ 11). Signal persists under ionospheric removal (best ionofree: r = −0.416, 2.5σ), disfavoring an ionospheric origin. Fourier harmonic decomposition confirms that Multi-GNSS phase alignment is overwhelmingly dominated by a pure annual harmonic ($A_1/A_2 \approx 3.98$, $R^2 = 0.61$) phase-locked to perihelion (offset ~22–25 days), while semiannual equinoctial power is suppressed by >5.5× relative to single-frequency baseline GPS (which reflects Russell–McPherron and eclipse dynamics); the modulation is verified to be in-phase across hemispheres (Step 2.8, Δφ = +9°), refuting local insolation or instrumental geometric blind spots.
+- Orbital velocity coupling: E-W/N-S anisotropy ratio anti-correlates with Earth's orbital velocity. Multi-GNSS yields the strongest detection (r = −0.763, nominal 5.4σ for pos_jitter/phase, ≈ 2.8σ autocorrelation-corrected; r = −0.610, nominal 4.0σ for MSC, ≈ 2.3σ corrected), with baseline GPS at r = −0.509, nominal 3.2σ (nominal significances assume 36 independent monthly points). All significant results show negative correlation matching the sign of CODE's 25-year folded finding (r = −0.888; strictly non-overlapping 30-day subsets p = 1.19×10⁻⁵–7.51×10⁻⁴ [3.37–4.38σ], exact boxcar window-overlap Neff = 11.33 at p = 2.00×10⁻⁴ [3.72σ] with covariance Monte Carlo p2s = 1.5×10⁻⁵ [4.33σ], regression-residual AR(1) Monte Carlo p2s = 6.5×10⁻⁵ [3.99σ], conditional phase-only FFT directional p = 0.080 / IAAFT p = 0.051, Southern strata locking within 0.32–0.85° of perihelion anti-phase at exact circular-shift p = 0.0294; Paper 2 v0.23). Signal persists under ionospheric removal (best ionofree: r = −0.416, 2.5σ), disfavoring an ionospheric origin. Fourier harmonic decomposition confirms that Multi-GNSS phase alignment is overwhelmingly dominated by a pure annual harmonic ($A_1/A_2 \approx 3.98$, $R^2 = 0.61$) phase-locked to perihelion (offset ~22–25 days), while semiannual equinoctial power is suppressed by >5.5× relative to single-frequency baseline GPS (which reflects Russell–McPherron and eclipse dynamics); the modulation is verified to be in-phase across hemispheres (Step 2.8, Δφ = +9°), refuting local insolation or instrumental geometric blind spots.
 
 - Filter consistency: All three station filtering methods (DYNAMIC, OPTIMAL, ALL STATIONS) produce consistent negative correlations across all 6 metric/coherence combinations, suggesting the signal is network-wide and methodologically robust
 
-- Metric complementarity: MSC detects temporal modulation (orbital coupling: nominal 2.5–4.1σ; ≤ 2.9σ autocorrelation-corrected), phase alignment detects spatial structure (directional anisotropy: 1.35 ratio) and achieves strongest orbital coupling (nominal 5.4σ; ≈ 3.0σ corrected)—different aspects of the same underlying phenomenon
+- Metric complementarity: MSC detects temporal modulation (orbital coupling: nominal 2.5–4.1σ; ≤ 2.8σ autocorrelation-corrected), phase alignment detects spatial structure (directional anisotropy: 1.35 ratio) and achieves strongest orbital coupling (nominal 5.4σ; ≈ 2.8σ corrected)—different aspects of the same underlying phenomenon
 
 - Regional control tests (Step 2.1a): Exponential coherence decay is reproduced in Global, Non-Europe, and hemisphere-specific subsets with MSC Temporal Topology correlation lengths of order 700–900 km and phase-alignment lengths ≈2–3× larger. The only systematic deviation occurs in the dense Europe-only subset, where very short baselines amplify local atmospheric noise and slightly degrade the exponential fit, acting as a diagnostic of network-density artifacts rather than a failure of the TEP signal.
 
@@ -4250,7 +4258,7 @@ requests>=2.28.0
 
 #### 8.5.2 External Software
 
-- RTKLIB: v2.4.3 or later ([github.com/tomojitakasu/RTKLIB](https://github.com/tomojitakasu/RTKLIB))
+- RTKLIB (rtklibexplorer fork): pinned commit `b28b5ac55018f17d352b59bb73bb0951888885cb` (`v2.5.0-51-gb28b5ac`, [github.com/rtklibexplorer/RTKLIB](https://github.com/rtklibexplorer/RTKLIB)) — the exact solver version that produced the archived results in this paper
 
 - Python: 3.10 or later
 
@@ -4348,41 +4356,41 @@ Menvielle, M., & Berthelier, A. (1991). The K-derived planetary indices: Descrip
 
 Misra, P., & Enge, P. (2011). *Global Positioning System: Signals, Measurements, and Performance* (2nd ed.). Ganga-Jamuna Press.
 
-Wang, N., Li, Z., Yuan, Y., & Huo, X. (2022). On the global ionospheric diurnal double maxima based on GPS vertical total electron content. *Journal of Space Weather and Space Climate*, 12, 4. [doi:10.1051/swsc/2022002](https://doi.org/10.1051/swsc/2022002)
+Chen, P., Wang, R., Yao, Y., An, Z., & Wang, Z. (2022). On the global ionospheric diurnal double maxima based on GPS vertical total electron content. *Journal of Space Weather and Space Climate*, 12, 38. [doi:10.1051/swsc/2022035](https://doi.org/10.1051/swsc/2022035)
 
 Wcisło, P., et al. (2018). New bounds on dark matter coupling from a global network of optical atomic clocks. *Science Advances*, 4(12), eaau4869. [doi:10.1126/sciadv.aau4869](https://doi.org/10.1126/sciadv.aau4869)
 
 ### TEP-GNSS Research Series
 
-Smawfield, M. L. (2025). *Temporal Equivalence Principle: Dynamic Time & Emergent Light Speed*. Preprint v0.16 (Jakarta). Zenodo. DOI: [10.5281/zenodo.16921911](https://doi.org/10.5281/zenodo.16921911) (Paper 0)
+Smawfield, M. L. (2025). *Temporal Equivalence Principle: Dynamic Time & Emergent Light Speed*. Preprint v0.19 (Jakarta). Zenodo. DOI: [10.5281/zenodo.16921911](https://doi.org/10.5281/zenodo.16921911) (Paper 0)
 
-Smawfield, M. L. (2025). *Global Time Echoes: Distance-Structured Correlations in GNSS Clocks*. Preprint v0.28 (Jaipur). Zenodo. DOI: [10.5281/zenodo.17127229](https://doi.org/10.5281/zenodo.17127229) (Paper 1)
+Smawfield, M. L. (2025). *Global Time Echoes: Distance-Structured Correlations in GNSS Clocks*. Preprint v0.29 (Jaipur). Zenodo. DOI: [10.5281/zenodo.17127229](https://doi.org/10.5281/zenodo.17127229) (Paper 1)
 
-Smawfield, M. L. (2025). *Global Time Echoes: 25-Year Analysis of CODE Precise Clock Products*. Preprint v0.21 (Cairo). Zenodo. DOI: [10.5281/zenodo.17517141](https://doi.org/10.5281/zenodo.17517141) (Paper 2)
+Smawfield, M. L. (2025). *Global Time Echoes: 25-Year Analysis of CODE Precise Clock Products*. Preprint v0.23 (Cairo). Zenodo. DOI: [10.5281/zenodo.17517141](https://doi.org/10.5281/zenodo.17517141) (Paper 2)
 
-Smawfield, M. L. (2025). *Global Time Echoes: Raw RINEX Consistency Test*. Preprint v0.9 (Kathmandu). Zenodo. DOI: [10.5281/zenodo.17860166](https://doi.org/10.5281/zenodo.17860166) (Paper 3 — this work)
+Smawfield, M. L. (2025). *Global Time Echoes: Raw RINEX Consistency Test*. Preprint v0.10 (Kathmandu). Zenodo. DOI: [10.5281/zenodo.17860166](https://doi.org/10.5281/zenodo.17860166) (Paper 3 — this work)
 
-Smawfield, M. L. (2025). *Temporal-Spatial Coupling in Gravitational Lensing: A Reinterpretation of Dark Matter Observations*. Preprint v0.9 (Tortola). Zenodo. DOI: [10.5281/zenodo.17982540](https://doi.org/10.5281/zenodo.17982540) (Paper 4)
+Smawfield, M. L. (2025). *Temporal-Spatial Coupling in Gravitational Lensing: A Reinterpretation of Dark Matter Observations*. Preprint v0.11 (Tortola). Zenodo. DOI: [10.5281/zenodo.17982540](https://doi.org/10.5281/zenodo.17982540) (Paper 4)
 
-Smawfield, M. L. (2025). *Global Time Echoes: Empirical Synthesis*. Preprint v0.8 (Singapore). Zenodo. DOI: [10.5281/zenodo.18004832](https://doi.org/10.5281/zenodo.18004832) (Paper 5)
+Smawfield, M. L. (2025). *Global Time Echoes: Empirical Synthesis*. Preprint v0.9 (Singapore). Zenodo. DOI: [10.5281/zenodo.18004832](https://doi.org/10.5281/zenodo.18004832) (Paper 5)
 
-Smawfield, M. L. (2025). *Temporal Topology Saturation Scale: Cross-Scale Consistency of ρ_T*. Preprint v0.9 (New Delhi). Zenodo. DOI: [10.5281/zenodo.18064365](https://doi.org/10.5281/zenodo.18064365) (Paper 6)
+Smawfield, M. L. (2025). *Temporal Topology Saturation Scale: Cross-Scale Consistency of ρ_T*. Preprint v0.13 (New Delhi). Zenodo. DOI: [10.5281/zenodo.18064365](https://doi.org/10.5281/zenodo.18064365) (Paper 6)
 
-Smawfield, M. L. (2025). *The Soliton Wake: Exploring RBH-1 as a Temporal Topology Candidate*. Preprint v0.5 (Blantyre). Zenodo. DOI: [10.5281/zenodo.18059250](https://doi.org/10.5281/zenodo.18059250) (Paper 7)
+Smawfield, M. L. (2025). *The Soliton Wake: Exploring RBH-1 as a Temporal Topology Candidate*. Preprint v0.6 (Blantyre). Zenodo. DOI: [10.5281/zenodo.18059250](https://doi.org/10.5281/zenodo.18059250) (Paper 7)
 
-Smawfield, M. L. (2025). *Global Time Echoes: Optical-Domain Consistency Test via Satellite Laser Ranging*. Preprint v0.7 (Mombasa). Zenodo. DOI: [10.5281/zenodo.18064581](https://doi.org/10.5281/zenodo.18064581) (Paper 8)
+Smawfield, M. L. (2025). *Global Time Echoes: Optical-Domain Consistency Test via Satellite Laser Ranging*. Preprint v0.8 (Mombasa). Zenodo. DOI: [10.5281/zenodo.18064581](https://doi.org/10.5281/zenodo.18064581) (Paper 8)
 
-Smawfield, M. L. (2025). *What Do Precision Tests of General Relativity Actually Measure?*. Preprint v0.9 (Istanbul). Zenodo. DOI: [10.5281/zenodo.18109760](https://doi.org/10.5281/zenodo.18109760) (Paper 9)
+Smawfield, M. L. (2025). *What Do Precision Tests of General Relativity Actually Measure?*. Preprint v0.10 (Istanbul). Zenodo. DOI: [10.5281/zenodo.18109760](https://doi.org/10.5281/zenodo.18109760) (Paper 9)
 
-Smawfield, M. L. (2026). *Temporal Equivalence Principle: Suppressed Density Scaling in Globular Cluster Pulsars*. Preprint v0.10 (Caracas). Zenodo. DOI: [10.5281/zenodo.18165798](https://doi.org/10.5281/zenodo.18165798) (Paper 10)
+Smawfield, M. L. (2026). *Temporal Equivalence Principle: Suppressed Density Scaling in Globular Cluster Pulsars*. Preprint v0.11 (Caracas). Zenodo. DOI: [10.5281/zenodo.18165798](https://doi.org/10.5281/zenodo.18165798) (Paper 10)
 
-Smawfield, M. L. (2026). *The Cepheid Bias: Resolving the Hubble Tension*. Preprint v0.12 (Kingston upon Hull). Zenodo. DOI: [10.5281/zenodo.18209702](https://doi.org/10.5281/zenodo.18209702) (Paper 11)
+Smawfield, M. L. (2026). *The Cepheid Bias: Resolving the Hubble Tension*. Preprint v0.13 (Kingston upon Hull). Zenodo. DOI: [10.5281/zenodo.18209702](https://doi.org/10.5281/zenodo.18209702) (Paper 11)
 
-Smawfield, M. L. (2026). *Temporal Equivalence Principle: A Unified Resolution to the JWST High-Redshift Anomalies*. Preprint v0.8 (Kos). Zenodo. DOI: [10.5281/zenodo.19000827](https://doi.org/10.5281/zenodo.19000827) (Paper 12)
+Smawfield, M. L. (2026). *Temporal Equivalence Principle: A Unified Resolution to the JWST High-Redshift Anomalies*. Preprint v0.10 (Kos). Zenodo. DOI: [10.5281/zenodo.19000827](https://doi.org/10.5281/zenodo.19000827) (Paper 12)
 
-Smawfield, M. L. (2026). *Temporal Equivalence Principle: Temporal Shear Recovery in Gaia DR3 Wide Binaries*. Preprint v0.7 (Kilifi). Zenodo. DOI: [10.5281/zenodo.19102061](https://doi.org/10.5281/zenodo.19102061) (Paper 13)
+Smawfield, M. L. (2026). *Temporal Equivalence Principle: Temporal Shear Recovery in Gaia DR3 Wide Binaries*. Preprint v0.8 (Kilifi). Zenodo. DOI: [10.5281/zenodo.19102061](https://doi.org/10.5281/zenodo.19102061) (Paper 13)
 
-Smawfield, M. L. (2026). *Global Time Echoes: MGEX Multi-GNSS Clock Replication, 2025–2026*. Preprint v0.4 (Suva). Zenodo. DOI: [10.5281/zenodo.20572726](https://doi.org/10.5281/zenodo.20572726) (Paper 14)
+Smawfield, M. L. (2026). *Global Time Echoes: MGEX Multi-GNSS Clock Replication, 2025–2026*. Preprint v0.6 (Suva). Zenodo. DOI: [10.5281/zenodo.20572726](https://doi.org/10.5281/zenodo.20572726) (Paper 14)
 
 ### Supporting References
 
@@ -4392,7 +4400,7 @@ NASA CDDIS (2024). Crustal Dynamics Data Information System. NASA Goddard Space 
 
 International GNSS Service (IGS). Multi-GNSS Experiment (MGEX). [igs.org/mgex/](https://igs.org/mgex/)
 
-Takasu, T. (2013). RTKLIB: An Open Source Program Package for GNSS Positioning. [github.com/tomojitakasu/RTKLIB](https://github.com/tomojitakasu/RTKLIB)
+Takasu, T. (2013). RTKLIB: An Open Source Program Package for GNSS Positioning. [github.com/tomojitakasu/RTKLIB](https://github.com/tomojitakasu/RTKLIB). Processing in this paper used the rtklibexplorer fork, pinned commit `b28b5ac55018f17d352b59bb73bb0951888885cb` (`v2.5.0-51-gb28b5ac`; [github.com/rtklibexplorer/RTKLIB](https://github.com/rtklibexplorer/RTKLIB)).
 
 #### GNSS Processing
 
@@ -4414,19 +4422,21 @@ Hofmann-Wellenhof, B., Lichtenegger, H., & Wasle, E. (2007). *GNSS – Global Na
 
 Ray, J., Altamimi, Z., Collilieux, X., & van Dam, T. (2008). Anomalous harmonics in the spectra of GPS position estimates. *GPS Solutions*, 12(1), 55–64. [doi:10.1007/s10291-007-0067-7](https://doi.org/10.1007/s10291-007-0067-7)
 
-Rebischung, P., & Gobron, K. (2024). Modeling random isotropic vector fields on the sphere: theory and application to the noise in GNSS station position time series. *Journal of Geodesy*, 98, 79. [doi:10.1007/s00190-024-01859-z](https://doi.org/10.1007/s00190-024-01859-z)
+Rebischung, P., & Gobron, K. (2024). Modeling random isotropic vector fields on the sphere: theory and application to the noise in GNSS station position time series. *Journal of Geodesy*, 98, 79. [doi:10.1007/s00190-024-01886-7](https://doi.org/10.1007/s00190-024-01886-7)
+
+Russell, C. T., & McPherron, R. L. (1973). Semiannual variation of geomagnetic activity. *Journal of Geophysical Research*, 78(1), 92-108. [doi:10.1029/JA078i001p00092](https://doi.org/10.1029/JA078i001p00092)
 
 Saastamoinen, J. (1972). Atmospheric correction for the troposphere and stratosphere in radio ranging of satellites. *The Use of Artificial Satellites for Geodesy*, Geophysical Monograph 15, 247-251.
 
 Santamaría-Gómez, A., & Ray, J. (2021). Chameleonic Noise in GPS Position Time Series. *Journal of Geophysical Research: Solid Earth*, 126(2), e2020JB019541. [doi:10.1029/2020JB019541](https://doi.org/10.1029/2020JB019541)
 
-Gobron, K., Rebischung, P., Van Camp, M., Demoulin, A., & de Viron, O. (2024). Spatial correlations of GNSS position time series: Application to the EUREF network. *Journal of Geodesy*, 98, 48. [doi:10.1007/s00190-024-01848-3](https://doi.org/10.1007/s00190-024-01848-3)
+Gobron, K., Rebischung, P., Chanard, K., & Altamimi, Z. (2024). Anatomy of the spatiotemporally correlated noise in GNSS station position time series. *Journal of Geodesy*, 98, 34. [doi:10.1007/s00190-024-01848-z](https://doi.org/10.1007/s00190-024-01848-z)
 
-Niu, Y., Wei, N., Li, M., Rebischung, P., Shi, C., & Chen, G. (2023). Quantifying discrepancies in the geometric and physical components of GNSS station coordinate time series. *Journal of Geodesy*, 97, 68. [doi:10.1007/s00190-023-01756-4](https://doi.org/10.1007/s00190-023-01756-4)
+Niu, Y., Li, M., Wei, N., Rebischung, P., Shi, C., & Chen, G. (2022). Quantifying discrepancies in the three-dimensional seasonal variations between IGS station positions and ITRF2014 model predictions. *Journal of Geodesy*, 96, 31. [doi:10.1007/s00190-022-01618-9](https://doi.org/10.1007/s00190-022-01618-9)
 
 Kreemer, C., & Blewitt, G. (2021). Robust estimation of spatially varying common-mode components in GPS time-series. *Journal of Geodesy*, 95, 13. [doi:10.1007/s00190-020-01466-5](https://doi.org/10.1007/s00190-020-01466-5)
 
-He, X., Yu, K., Montillet, J.-P., Xiong, C., Lu, T., Zhou, S., Ma, X., Cui, H., & Ming, F. (2021). GNSS-TS-NRS: An Open-Source MATLAB-Based GNSS Time Series Noise Reduction Software. *Remote Sensing*, 13(21), 4392. [doi:10.3390/rs13214392](https://doi.org/10.3390/rs13214392)
+He, X., Yu, K., Montillet, J.-P., Xiong, C., Lu, T., Zhou, S., Ma, X., Cui, H., & Ming, F. (2020). GNSS-TS-NRS: An Open-Source MATLAB-Based GNSS Time Series Noise Reduction Software. *Remote Sensing*, 12(21), 3532. [doi:10.3390/rs12213532](https://doi.org/10.3390/rs12213532)
 
 Klobuchar, J. A. (1987). Ionospheric time-delay algorithm for single-frequency GPS users. *IEEE Transactions on Aerospace and Electronic Systems*, AES-23(3), 325-331.
 
@@ -4456,7 +4466,7 @@ GitHub: [github.com/matthewsmawfield](https://github.com/matthewsmawfield)
 
 License: This work is licensed under a [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/).
 
-Version: v0.9 (Kathmandu) · Last updated: 17 October 2026 · Originally published: 9 December 2025
+Version: v0.10 (Kathmandu) · Last updated: 15 December 2026 · Originally published: 9 December 2025
 
 ---
 

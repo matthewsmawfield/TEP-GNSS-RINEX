@@ -1,0 +1,338 @@
+{
+  "step": "2_13_bretherton_correction",
+  "purpose": "Reproducible Bretherton autocorrelation correction for the aggregate multi-GNSS orbital-coupling evidence, plus locked-replay disclosure (issues.md #20)",
+  "formula": "N_eff = N (1 - rho_x rho_y)/(1 + rho_x rho_y), rho_x/rho_y lag-1 autocorrelations of the monthly anisotropy ratio and the orbital-velocity series archived by step_2_5; corrected t on N_eff-2 dof",
+  "cells": {
+    "all_stations/clock_bias/msc": {
+      "pearson_r": -0.5810177601052543,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.29282513876174054,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 21.53629525750081,
+      "corrected_p": 0.005082097462278319,
+      "corrected_sigma": 2.80178344787975,
+      "bonferroni_18_sigma": 1.6876535444674683,
+      "bonferroni_family": "primary_18"
+    },
+    "all_stations/clock_bias/phase_alignment": {
+      "pearson_r": -0.10009464687695409,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.6167918855239661,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 11.074132860413599,
+      "corrected_p": 0.7686918394161882,
+      "corrected_sigma": 0.2940864568424463,
+      "bonferroni_18_sigma": 0.0,
+      "bonferroni_family": "primary_18"
+    },
+    "all_stations/pos_jitter/msc": {
+      "pearson_r": -0.6103031225539395,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.5099039390778104,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 14.078545407423821,
+      "corrected_p": 0.020031216360978935,
+      "corrected_sigma": 2.3257626468251464,
+      "bonferroni_18_sigma": 0.9142949289245562,
+      "bonferroni_family": "primary_18"
+    },
+    "all_stations/pos_jitter/phase_alignment": {
+      "pearson_r": -0.7626573388028475,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.6129776174740976,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 11.17512868781363,
+      "corrected_p": 0.005826129864352472,
+      "corrected_sigma": 2.7574097220925693,
+      "bonferroni_18_sigma": 1.621687215501506,
+      "bonferroni_family": "primary_18"
+    },
+    "all_stations/clock_drift/msc": {
+      "pearson_r": -0.4716938798091572,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.1537809451287509,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 27.60325160349282,
+      "corrected_p": 0.011928235067853545,
+      "corrected_sigma": 2.514260320472835,
+      "bonferroni_18_sigma": 1.2407226305718684,
+      "bonferroni_family": "primary_18"
+    },
+    "all_stations/clock_drift/phase_alignment": {
+      "pearson_r": 0.013091246170670645,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.5339862581423679,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 13.368644044475344,
+      "corrected_p": 0.9655554030029382,
+      "corrected_sigma": 0.04318331798485134,
+      "bonferroni_18_sigma": 0.0,
+      "bonferroni_family": "primary_18"
+    },
+    "dynamic_100/clock_bias/msc": {
+      "pearson_r": -0.5601251419229745,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.28635719049258773,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 21.792730935321526,
+      "corrected_p": 0.007003719309882181,
+      "corrected_sigma": 2.696667362499802,
+      "bonferroni_18_sigma": 1.529797148812354,
+      "bonferroni_family": "primary_18"
+    },
+    "dynamic_100/clock_bias/phase_alignment": {
+      "pearson_r": -0.13591269449512827,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.605758055401211,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 11.367482612466318,
+      "corrected_p": 0.6840435010367202,
+      "corrected_sigma": 0.4069516483477335,
+      "bonferroni_18_sigma": 0.0,
+      "bonferroni_family": "primary_18"
+    },
+    "dynamic_100/pos_jitter/msc": {
+      "pearson_r": -0.642331137374478,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.538945487556812,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 13.224947125732614,
+      "corrected_p": 0.016735845682968736,
+      "corrected_sigma": 2.3924601436272623,
+      "bonferroni_18_sigma": 1.033766743586327,
+      "bonferroni_family": "primary_18"
+    },
+    "dynamic_100/pos_jitter/phase_alignment": {
+      "pearson_r": -0.7752824817025064,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.6046827347579776,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 11.396267147949883,
+      "corrected_p": 0.0041371423816571554,
+      "corrected_sigma": 2.8675111408289395,
+      "bonferroni_18_sigma": 1.7837237628454299,
+      "bonferroni_family": "primary_18"
+    },
+    "dynamic_100/clock_drift/msc": {
+      "pearson_r": -0.4651336343374333,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.16406543744752003,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 27.111025981473553,
+      "corrected_p": 0.01427608945442854,
+      "corrected_sigma": 2.450240324957157,
+      "bonferroni_18_sigma": 1.1335827548351824,
+      "bonferroni_family": "primary_18"
+    },
+    "dynamic_100/clock_drift/phase_alignment": {
+      "pearson_r": -0.03764218016238552,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.5019106552000154,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 14.318706811031873,
+      "corrected_p": 0.8969529507337111,
+      "corrected_sigma": 0.12951146861829962,
+      "bonferroni_18_sigma": 0.0,
+      "bonferroni_family": "primary_18"
+    },
+    "optimal_100/clock_bias/msc": {
+      "pearson_r": -0.13700089670904797,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.38028365066129943,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 18.279597920772357,
+      "corrected_p": 0.5844154262915265,
+      "corrected_sigma": 0.546946589940827,
+      "bonferroni_18_sigma": 0.0,
+      "bonferroni_family": "primary_18"
+    },
+    "optimal_100/clock_bias/phase_alignment": {
+      "pearson_r": -0.25476173130115687,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.20498720126442418,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 25.225684456921947,
+      "corrected_p": 0.21677753704379904,
+      "corrected_sigma": 1.2351423320391264,
+      "bonferroni_18_sigma": 0.0,
+      "bonferroni_family": "primary_18"
+    },
+    "optimal_100/pos_jitter/msc": {
+      "pearson_r": -0.4080048280025859,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.41885938599007105,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 16.95746588206298,
+      "corrected_p": 0.1045052322673574,
+      "corrected_sigma": 1.6233938794711262,
+      "bonferroni_18_sigma": 0.0,
+      "bonferroni_family": "primary_18"
+    },
+    "optimal_100/pos_jitter/phase_alignment": {
+      "pearson_r": -0.12163404705108107,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.26215199710577514,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 22.773025559838747,
+      "corrected_p": 0.5824577640934159,
+      "corrected_sigma": 0.549798242719001,
+      "bonferroni_18_sigma": 0.0,
+      "bonferroni_family": "primary_18"
+    },
+    "optimal_100/clock_drift/msc": {
+      "pearson_r": -0.1730890128159104,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.3631425027524851,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 18.888510249030844,
+      "corrected_p": 0.4800402054949124,
+      "corrected_sigma": 0.7062378988908194,
+      "bonferroni_18_sigma": 0.0,
+      "bonferroni_family": "primary_18"
+    },
+    "optimal_100/clock_drift/phase_alignment": {
+      "pearson_r": -0.14834745862870596,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.43998153386745403,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 16.260461808745546,
+      "corrected_p": 0.5798791670684603,
+      "corrected_sigma": 0.5535612275872835,
+      "bonferroni_18_sigma": 0.0,
+      "bonferroni_family": "primary_18"
+    },
+    "dynamic_50_balanced/clock_bias/msc": {
+      "pearson_r": 0.07908515109566015,
+      "n_months": 36,
+      "lag1_autocorr_ratio": -0.024317972143373563,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 37.53515295268306,
+      "corrected_p": 0.6391632716191376,
+      "corrected_sigma": 0.4688690059640005,
+      "bonferroni_18_sigma": 0.0,
+      "bonferroni_family": "balanced_6"
+    },
+    "dynamic_50_balanced/clock_bias/phase_alignment": {
+      "pearson_r": -0.10025496828626684,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.5943958628436968,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 11.673407949581058,
+      "corrected_p": 0.7606348372742427,
+      "corrected_sigma": 0.3046472394149311,
+      "bonferroni_18_sigma": 0.0,
+      "bonferroni_family": "balanced_6"
+    },
+    "dynamic_50_balanced/pos_jitter/msc": {
+      "pearson_r": -0.30002435885517637,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.32843606775011364,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 20.16420829362602,
+      "corrected_p": 0.19662814154415018,
+      "corrected_sigma": 1.2912178662741844,
+      "bonferroni_18_sigma": 0.0,
+      "bonferroni_family": "balanced_6"
+    },
+    "dynamic_50_balanced/pos_jitter/phase_alignment": {
+      "pearson_r": -0.8643177157701976,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.6876155658712243,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 9.274390928075242,
+      "corrected_p": 0.0021547840019765403,
+      "corrected_sigma": 3.068025263798728,
+      "bonferroni_18_sigma": 2.0664489070450616,
+      "bonferroni_family": "balanced_6"
+    },
+    "dynamic_50_balanced/clock_drift/msc": {
+      "pearson_r": 0.04082064647861244,
+      "n_months": 36,
+      "lag1_autocorr_ratio": -0.042073167607376595,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 38.698009890762506,
+      "corrected_p": 0.805906047055767,
+      "corrected_sigma": 0.24571088294792948,
+      "bonferroni_18_sigma": 0.0,
+      "bonferroni_family": "balanced_6"
+    },
+    "dynamic_50_balanced/clock_drift/phase_alignment": {
+      "pearson_r": 0.027463771766103554,
+      "n_months": 36,
+      "lag1_autocorr_ratio": 0.4890403255607088,
+      "lag1_autocorr_velocity": 0.8584782479770194,
+      "bretherton_n_eff": 14.71027909246817,
+      "corrected_p": 0.9235002882481703,
+      "corrected_sigma": 0.09602554006846514,
+      "bonferroni_18_sigma": 0.0,
+      "bonferroni_family": "balanced_6"
+    }
+  },
+  "summary": {
+    "n_cells": 24,
+    "n_primary_cells": 18,
+    "n_eff_range": [
+      9.274390928075242,
+      38.698009890762506
+    ],
+    "n_cells_corrected_sigma_ge_2p5_primary": 5,
+    "n_cells_corrected_sigma_ge_2p5_all": 6,
+    "best_cell": "dynamic_50_balanced/pos_jitter/phase_alignment",
+    "best_cell_corrected_sigma": 3.068025263798728,
+    "best_cell_n_eff": 9.274390928075242,
+    "best_cell_bonferroni_18_sigma": 2.0664489070450616
+  },
+  "locked_replay_disclosure": {
+    "primary_all_multi_clock_phase": {
+      "status": "retrospective internal replay, not blind or independent replication",
+      "locked_2024_outcome": "fails fixed-template prediction",
+      "rmse_velocity_2024": 0.2597256606575581,
+      "rmse_constant_2024": 0.24958079970481142,
+      "rmse_calendar_twin_2024": 0.24690226340241794,
+      "correlation_2024": -0.20662456377618285,
+      "observed_ew_gt_ns_months_2024": 6,
+      "predicted_ew_gt_ns_months_2024": 0
+    },
+    "all_multi_position_phase": {
+      "status": "retrospective internal replay, not blind or independent replication",
+      "locked_2024_outcome": "mixed: correct sign/phase (positive correlation, negative same-year slope) and beats the calendar twin, but does not beat both comparators on RMSE",
+      "rmse_velocity_2024": 0.1496270566026175,
+      "rmse_constant_2024": 0.10140930934316897,
+      "rmse_calendar_twin_2024": 0.15106223860372647,
+      "correlation_2024": 0.6798316036226897,
+      "observed_ew_gt_ns_months_2024": 4,
+      "predicted_ew_gt_ns_months_2024": 6
+    },
+    "dynamic_multi_clock_msc": {
+      "status": "retrospective internal replay, not blind or independent replication",
+      "locked_2024_outcome": "mixed: correct sign/phase (positive correlation, negative same-year slope) and beats the constant model, but does not beat both comparators on RMSE",
+      "rmse_velocity_2024": 0.44919706693879186,
+      "rmse_constant_2024": 0.4602475978164183,
+      "rmse_calendar_twin_2024": 0.36664383001362255,
+      "correlation_2024": 0.23444864243170524,
+      "observed_ew_gt_ns_months_2024": 9,
+      "predicted_ew_gt_ns_months_2024": 7
+    },
+    "dynamic_baseline_clock_msc": {
+      "status": "retrospective internal replay, not blind or independent replication",
+      "locked_2024_outcome": "mixed: correct sign/phase (positive correlation, negative same-year slope) and beats the constant model, but does not beat both comparators on RMSE",
+      "rmse_velocity_2024": 0.2943953849918735,
+      "rmse_constant_2024": 0.3064448838919119,
+      "rmse_calendar_twin_2024": 0.21099946545449497,
+      "correlation_2024": 0.33763563678233083,
+      "observed_ew_gt_ns_months_2024": 9,
+      "predicted_ew_gt_ns_months_2024": 12
+    },
+    "dynamic_ionofree_clock_msc": {
+      "status": "retrospective internal replay, not blind or independent replication",
+      "locked_2024_outcome": "mixed: correct sign/phase (positive correlation, negative same-year slope) and beats the constant model, but does not beat both comparators on RMSE",
+      "rmse_velocity_2024": 0.4627178337825927,
+      "rmse_constant_2024": 0.4634808527606095,
+      "rmse_calendar_twin_2024": 0.421951502765726,
+      "correlation_2024": 0.22978762613587514,
+      "observed_ew_gt_ns_months_2024": 6,
+      "predicted_ew_gt_ns_months_2024": 12
+    }
+  },
+  "locked_primary_2024_outcome": "mixed: correct sign/phase (positive correlation, negative same-year slope) and beats the calendar twin, but does not beat both comparators on RMSE"
+}

@@ -87,29 +87,54 @@ STATION_FILTERS = [
 ]
 
 
-def haversine_azimuth(lat1, lon1, lat2, lon2):
-    """Compute distance and azimuth."""
+def baseline_axis_midpoint_chord(lat1, lon1, lat2, lon2):
+    """Compute great-circle distance, symmetric midpoint-chord axis azimuth in [0, 180), and |dlon|."""
     R = 6371.0
-    dlat = math.radians(lat2 - lat1)
-    dlon = math.radians(lon2 - lon1)
-    a = math.sin(dlat/2)**2 + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon/2)**2
-    c = 2 * math.asin(math.sqrt(a))
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    l1, l2 = math.radians(lon1), math.radians(lon2)
+    dlat = p2 - p1
+    dlon = l2 - l1
+    a = math.sin(dlat / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dlon / 2) ** 2
+    c = 2 * math.asin(min(1.0, math.sqrt(a)))
     dist = R * c
-    
-    y = math.sin(dlon) * math.cos(math.radians(lat2))
-    x = math.cos(math.radians(lat1)) * math.sin(math.radians(lat2)) - math.sin(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.cos(dlon)
-    az = math.degrees(math.atan2(y, x))
-    return dist, (az + 360) % 360
+
+    r1 = np.array([math.cos(p1) * math.cos(l1), math.cos(p1) * math.sin(l1), math.sin(p1)])
+    r2 = np.array([math.cos(p2) * math.cos(l2), math.cos(p2) * math.sin(l2), math.sin(p2)])
+    dr = r2 - r1
+    rm = r1 + r2
+    rm_norm = float(np.linalg.norm(rm))
+    if rm_norm < 1e-12:
+        az_axis = 0.0
+    else:
+        m_hat = rm / rm_norm
+        lm = math.atan2(m_hat[1], m_hat[0])
+        pm = math.asin(max(-1.0, min(1.0, float(m_hat[2]))))
+        e_east = np.array([-math.sin(lm), math.cos(lm), 0.0])
+        e_north = np.array([-math.sin(pm) * math.cos(lm), -math.sin(pm) * math.sin(lm), math.cos(pm)])
+        de = float(np.dot(dr, e_east))
+        dn = float(np.dot(dr, e_north))
+        az_axis = (math.degrees(math.atan2(de, dn)) + 180.0) % 180.0
+
+    dlon_deg = abs(((lon2 - lon1 + 180.0) % 360.0) - 180.0)
+    return dist, az_axis, dlon_deg
+
+
+def haversine_azimuth(lat1, lon1, lat2, lon2):
+    """Compute distance and symmetric midpoint-chord axis azimuth in [0, 180)."""
+    dist, az_axis, _ = baseline_axis_midpoint_chord(lat1, lon1, lat2, lon2)
+    return dist, az_axis
 
 
 def is_ew(az):
-    """E-W direction: ±22.5° from East (90°) or West (270°)."""
-    return (67.5 <= az < 112.5) or (247.5 <= az < 292.5)
+    """E-W axis: within ±22.5° of 90° on [0, 180)."""
+    az180 = az % 180.0
+    return 67.5 <= az180 < 112.5
 
 
 def is_ns(az):
-    """N-S direction: ±22.5° from North (0°) or South (180°)."""
-    return (az < 22.5) or (157.5 <= az < 202.5) or (az >= 337.5)
+    """N-S axis: within ±22.5° of 0°/180° on [0, 180)."""
+    az180 = az % 180.0
+    return (az180 < 22.5) or (az180 >= 157.5)
 
 
 def get_orbital_velocity(doy, year):
@@ -366,37 +391,44 @@ def run_orbital_analysis(filter_name, filter_config, processing_mode, mode_confi
             
             total_pairs += len(mc)
             
-            # Compute months (FIX: proper calendar month calculation)
+            # Compute months with exact leap-year DOY boundaries (2024 is a 366-day leap year)
             months = np.zeros(len(doys), dtype=int)
-            doy_bounds = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 366]
+            is_leap = (years % 4 == 0) & ((years % 100 != 0) | (years % 400 == 0))
+            doy_bounds_nonleap = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365]
+            doy_bounds_leap = [0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366]
             for m in range(1, 13):
-                mask = (doys > doy_bounds[m-1]) & (doys <= doy_bounds[m])
-                months[mask] = m
+                mask_nl = (~is_leap) & (doys > doy_bounds_nonleap[m-1]) & (doys <= doy_bounds_nonleap[m])
+                mask_lp = is_leap & (doys > doy_bounds_leap[m-1]) & (doys <= doy_bounds_leap[m])
+                months[mask_nl | mask_lp] = m
             
-            # Compute azimuths for unique pairs
+            # Compute symmetric midpoint-chord axis azimuths and |dlon| for unique pairs
             pairs = list(zip(s1, s2))
             unique_pairs = set(pairs)
             
             chunk_az_map = {}
+            chunk_dlon_map = {}
             for sta1, sta2 in unique_pairs:
                 if sta1 in coords_lla and sta2 in coords_lla:
                     c1 = coords_lla[sta1]
                     c2 = coords_lla[sta2]
-                    _, az = haversine_azimuth(c1[0], c1[1], c2[0], c2[1])
+                    _, az, dlon_deg = baseline_axis_midpoint_chord(c1[0], c1[1], c2[0], c2[1])
                     chunk_az_map[(sta1, sta2)] = az
+                    chunk_dlon_map[(sta1, sta2)] = dlon_deg
             
             azimuths = np.array([chunk_az_map.get((a, b), np.nan) for a, b in zip(s1, s2)])
+            dlons = np.array([chunk_dlon_map.get((a, b), np.nan) for a, b in zip(s1, s2)])
             
-            # Classify directions
+            # Classify symmetric baseline axes in [0, 180) and short-baseline (<500 km, |dlon| < 30°) TEP cut
             valid_az = ~np.isnan(azimuths)
             ew_mask = np.zeros(len(azimuths), dtype=bool)
             ns_mask = np.zeros(len(azimuths), dtype=bool)
             
-            az_v = azimuths[valid_az]
-            ew_mask[valid_az] = ((az_v >= 67.5) & (az_v < 112.5)) | ((az_v >= 247.5) & (az_v < 292.5))
-            ns_mask[valid_az] = ((az_v < 22.5) | (az_v >= 337.5)) | ((az_v >= 157.5) & (az_v < 202.5))
+            az_v = azimuths[valid_az] % 180.0
+            ew_mask[valid_az] = (az_v >= 67.5) & (az_v < 112.5)
+            ns_mask[valid_az] = (az_v < 22.5) | (az_v >= 157.5)
+            short_dlon_mask = (dists >= 50.0) & (dists < 500.0) & (dlons < 30.0)
             
-            # Bin data by year-month
+            # Bin data by year-month (and track short-baseline <500 km, |dlon|<30° EW-NS contrast)
             for coh_type in COHERENCE_TYPES:
                 col_name = 'coherence' if coh_type == 'msc' else 'phase_alignment'
                 if col_name not in mc.columns:
@@ -409,10 +441,11 @@ def run_orbital_analysis(filter_name, filter_config, processing_mode, mode_confi
                 df_subset = pd.DataFrame({
                     'y': years[valid], 'm': months[valid],
                     'ew': ew_mask[valid], 'ns': ns_mask[valid],
+                    'short': short_dlon_mask[valid],
                     'b': bin_indices[valid], 'v': vals[valid]
                 })
                 
-                # Group by Year, Month, Bin for E-W pairs
+                # Group by Year, Month, Bin for E-W and N-S pairs (plus short-baseline <500 km, |dlon|<30° contrast)
                 for direction, dir_mask in [('ew', df_subset['ew']), ('ns', df_subset['ns'])]:
                     dir_df = df_subset[dir_mask]
                     if dir_df.empty:
@@ -421,17 +454,28 @@ def run_orbital_analysis(filter_name, filter_config, processing_mode, mode_confi
                     g = dir_df.groupby(['y', 'm', 'b'])['v'].agg(['sum', 'count'])
                     for idx, row in g.iterrows():
                         y, m, b = idx
-                        # FIX: Use (year, month) tuple as key to track 36+ unique months
                         ym_key = (int(y), int(m))
                         if ym_key not in acc[coh_type]:
                             acc[coh_type][ym_key] = {
                                 'ew': np.zeros((N_BINS, 2)), 
                                 'ns': np.zeros((N_BINS, 2)),
+                                'short_ew': np.zeros(2),
+                                'short_ns': np.zeros(2),
                                 'year': int(y),
                                 'month': int(m)
                             }
                         acc[coh_type][ym_key][direction][b, 0] += row['sum']
                         acc[coh_type][ym_key][direction][b, 1] += row['count']
+
+                    dir_short = dir_df[dir_df['short']]
+                    if not dir_short.empty:
+                        gs = dir_short.groupby(['y', 'm'])['v'].agg(['sum', 'count'])
+                        for idx, row in gs.iterrows():
+                            y, m = idx
+                            ym_key = (int(y), int(m))
+                            if ym_key in acc[coh_type]:
+                                acc[coh_type][ym_key][f"short_{direction}"][0] += row['sum']
+                                acc[coh_type][ym_key][f"short_{direction}"][1] += row['count']
             
             gc.collect()
         
@@ -474,13 +518,22 @@ def run_orbital_analysis(filter_name, filter_config, processing_mode, mode_confi
                 
                 if fit_ew and fit_ns and fit_ns['lambda_km'] > 0:
                     ratio = fit_ew['lambda_km'] / fit_ns['lambda_km']
-                    mid_doy = 15 + (m-1)*30
+                    is_lp_y = (y % 4 == 0) and ((y % 100 != 0) or (y % 400 == 0))
+                    bounds_y = [0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366] if is_lp_y else [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365]
+                    mid_doy = 0.5 * (bounds_y[m - 1] + 1 + bounds_y[m])
                     vel = get_orbital_velocity(mid_doy, y)
+                    sew_n = data['short_ew'][1]
+                    sns_n = data['short_ns'][1]
+                    short_diff = (
+                        float(data['short_ew'][0] / sew_n - data['short_ns'][0] / sns_n)
+                        if sew_n >= 20 and sns_n >= 20 else None
+                    )
                     
                     monthly_data.append({
                         'year': y,
                         'month': m,
                         'ratio': ratio,
+                        'short_lt500km_dlon30_ew_minus_ns': short_diff,
                         'velocity': vel,
                         'ew_lambda': fit_ew['lambda_km'],
                         'ns_lambda': fit_ns['lambda_km'],

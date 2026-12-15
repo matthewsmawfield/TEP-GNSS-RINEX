@@ -8,12 +8,12 @@ Principle (TEP) framework.  All TEP papers should import from this module to ens
 consistency across the corpus.  Human-readable registry: parameter_registry.yaml
 in this directory.  Do not duplicate these values in project scripts.
 
-Version: TEP v0.16 (Jakarta)
+Version: TEP v0.19 (Jakarta)
 """
 
 import numpy as np
 
-VERSION = "0.15"
+VERSION = "0.19"
 VERSION_CODENAME = "Jakarta"
 VERSION_STRING = f"TEP v{VERSION} ({VERSION_CODENAME})"
 
@@ -53,12 +53,17 @@ BETA_SPIN_PHEN = 0.01          # Phenomenological screening coefficient beta_spi
 ILLUSTRATIVE_BETA_A = BETA_SPIN_PHEN  # deprecated alias, kept for backcompat
 
 # Solar-system PPN bound from the Cassini time-delay test (Bertotti et al.
-# 2003, |gamma-1| < 2.3e-5). Under the canonical linear source-charge map
-# gamma-1 = -4 beta_A^2 S_Sigma / (1 + 2 beta_A^2 S_Sigma), the bound applies
-# to the screened solar source-charge fraction: |beta_A * S_Sigma| < 5.75e-6
-# for beta_A = -1 (equivalently S_Sigma < 5.8e-6). It is NOT a bound on the
-# bare coupling beta_A itself.
-BETA_CASSINI_MAX = 5.75e-6       # bound on |beta_eff| = |beta_A * S_Sigma|
+# 2003, |gamma-1| < 2.3e-5). Under the canonical sigma = 1 Causal Area
+# Reciprocity matter metric at B = 0, Psi_sp === Phi_dyn so linear
+# gamma_PPN - 1 === 0 and second-order beta_PPN - 1 === 0 identically (Step 86).
+# On the historical sigma = 0 lapse-only diagnostic gamma-1 = -2 beta_A^2 S_Sigma /
+# (1 + 2 beta_A^2 S_Sigma), the bound on the screened solar source-charge fraction
+# at conjunction is |beta_A * S_Sigma| < 1.15e-5 for beta_A = -1
+# (BETA_CASSINI_MAX_UNSTRETCHED, where two-branch y_tb(1.6 R_sun) = 2.16e-8 gives
+# 4.32e-8). On the legacy isotropic-conformal benchmark (sigma = -1), the bound is
+# 5.75e-6 (BETA_CASSINI_MAX). Neither is a bound on the bare coupling beta_A itself.
+BETA_CASSINI_MAX = 5.75e-6               # legacy sigma=-1 isotropic diagnostic bound on |beta_A * S_Sigma|
+BETA_CASSINI_MAX_UNSTRETCHED = 1.15e-5   # sigma=0 lapse-only diagnostic bound on |beta_A * S_Sigma|
 
 # Phenomenological saturation scale for Temporal Topology screening.
 # rho_T is the geometric reference density of the R_T(M) law — the density
@@ -78,19 +83,28 @@ LAB_COHERENCE_LENGTH_M = 50000.0  # 50 km crustal column
 # Reference mass scale for geometric coupling beta_geom
 M_REF = 1.0e18                   # kg (threshold mass where phi_mass ~ beta_geom)
 
-# Temporal Topology coherence length — canonical value for all forward analysis
-# (25-year multi-center GNSS baseline, Papers 1–2/6). Do not substitute short-run
-# verification estimates (e.g. Paper 14 MGEX ~1862 km on a ~15-month span).
+# Temporal Topology coherence length — formal calibration convention for
+# downstream forward models (25-year multi-center GNSS baseline, Papers 1–2/6;
+# issue #138). Note that 4,200 km is the corpus calibration convention matching
+# the 8-sector cross-sector mean (4,201 km; cross-sector dispersion 1,967 km,
+# NOT a single-fit statistical error bar). Direct azimuth-averaged fits are
+# exported separately below; do not substitute short-run verification estimates
+# (e.g. Paper 14 MGEX ~1,862 km on a 462-day span).
 SCREENING_LENGTH_KM = 4200.0
+SCREENING_LENGTH_CALIBRATION_CONVENTION_KM = 4200.0
+GNSS_LAMBDA_T_AZIMUTH_AVG_EXP_KM = 3210.0
+GNSS_LAMBDA_T_AZIMUTH_AVG_EXP_ERR_KM = 389.0
+GNSS_LAMBDA_T_AZIMUTH_AVG_GAUSS_KM = 3768.0
+GNSS_LAMBDA_T_AZIMUTH_AVG_GAUSS_ERR_KM = 178.0
 
-# MGEX held-out verification only (Paper 14; TEP-GNSS-MGEX step_2_1, corrected
-# pooled 462-day estimate; the pre-correction ~1396 km figure for the original
-# ~1 yr span is superseded). Short-baseline corroboration of the canonical
-# anchor only — not used in NIST/UCD forward models or FEM dimensional
-# normalization.
-LAMBDA_T_MGEX_KM = 1861.63
-LAMBDA_T_MGEX_ERR_KM = 111.75
-LAMBDA_T_MGEX_R2 = 0.699
+# MGEX held-out verification only (Paper 14; TEP-GNSS-MGEX step_2_1, fixed-UTC-lattice
+# Welch estimate across 466 provenance-verified days; supersedes the pre-fix 1,862 km /
+# R^2 = 0.699 compressed-time archive and earlier ~1,396 km pilot). Short-baseline
+# corroboration of the canonical anchor only — not used in NIST/UCD forward models or
+# FEM dimensional normalization.
+LAMBDA_T_MGEX_KM = 1924.78
+LAMBDA_T_MGEX_ERR_KM = 123.39
+LAMBDA_T_MGEX_R2 = 0.731
 
 # Unit conversion: kg/m^3 <-> g/cm^3
 # 1 kg/m^3 = 1000 g / 1,000,000 cm^3 = 10^-3 g/cm^3
@@ -99,8 +113,10 @@ KG_M3_TO_G_CM3 = 1e-3   # multiply kg/m^3 by this to get g/cm^3
 G_CM3_TO_KG_M3 = 1e3    # multiply g/cm^3 by this to get kg/m^3
 
 # Multi-center GNSS exponential fits (Paper 1; TEP-GNSS step_2_0_correlation_analysis_summary.json)
+# NOTE: 1,967 km is cross-sector dispersion across 8 azimuthal sectors, not a statistical SEM (#138).
 GNSS_LAMBDA_T_LONGSPAN_CODE_KM = 4201
-GNSS_LAMBDA_T_LONGSPAN_CODE_ERR_KM = 1967
+GNSS_LAMBDA_T_LONGSPAN_CODE_SECTOR_DISPERSION_KM = 1967
+GNSS_LAMBDA_T_LONGSPAN_CODE_ERR_KM = GNSS_LAMBDA_T_LONGSPAN_CODE_SECTOR_DISPERSION_KM  # legacy alias
 GNSS_LAMBDA_T_EXPONENTIAL_BY_CENTER = {
     "CODE": {"lambda_km": 4549, "ci_low_km": 1198, "ci_high_km": 5918},
     "IGS": {"lambda_km": 3764, "ci_low_km": 3197, "ci_high_km": 4871},
@@ -181,16 +197,21 @@ G_CM3_TO_GEV4 = 1000.0 * KG_TO_GEV * HBAR_C_GEV_M**3
 # the TEP-corrected ladder output H0 = 67.83 reported in parameter_registry.
 H0_DRIFT_KM_S_MPC = 70.0
 # Transition shear/acceleration scale of the screening operator, derived from
-# the kinetic completion P(X) = X - V + X|X|/Lambda^4 with Lambda^4 = M_Pl^2 H0^2
-# (zero free parameters; Paper 0 Appendix E, step_27):
+# the selected two-branch kinetic sector P(X,phi) = -V(phi) + (2k/3) Lambda_X^2 xi^(3/2)
+# + 2 Lambda_X^4 xi^2 with Lambda_X^4 = M_Pl^2 H0^2 (zero per-system free parameters;
+# Paper 0 Appendix E, step_27 / step_54):
 #     g_t = c H0 / (2 |beta_A|)
 G_T_TRANSITION = C_LIGHT * (H0_DRIFT_KM_S_MPC * 1e3 / MPC_TO_M) / (2.0 * abs(BETA_A))
-# Kinetic scale Lambda = sqrt(M_Pl H0) ~ 1.9 meV (the dark-energy scale).
+A0_MOND_BENCHMARK = 1.20e-10
+K_TWO_BRANCH = 4.0 * np.sqrt(2.0) * abs(BETA_A) * G_T_TRANSITION / A0_MOND_BENCHMARK
+# Cosmic-drift chronometric gradient scale Lambda_T = sqrt(M_Pl H0) ~ 1.9 meV
+# (derived directly from H0_DRIFT_KM_S_MPC; historical code alias LAMBDA_KINETIC_MEV).
 # Conversion: H0 [s^-1] -> GeV via hbar = 6.582e-25 GeV s.
 HBAR_GEV_S = 6.582119569e-25
 LAMBDA_KINETIC_MEV = 1e12 * np.sqrt(
     M_PL_REDUCED_GEV * (H0_DRIFT_KM_S_MPC * 1e3 / MPC_TO_M) * HBAR_GEV_S
 )
+LAMBDA_CHRONOMETRIC_MEV = LAMBDA_KINETIC_MEV
 
 # Quartic self-coupling on the matter-hosting weak-field branch of the master
 # potential V(u) = V_matter(u) e^{-(u/u_s)^4} + V_0 e^{-(u_s/u)^4}.
@@ -231,11 +252,20 @@ LAMBDA_QUARTIC_NS_BOUND = (
     / (U_S_TRANSITION**3 * M_PL_REDUCED_GEV**4)
 )
 
-# Disformal envelope family B(u) = B0 * u^2/(1+u^2) * exp(-u^4/2), admissible
-# branch B0 >= 0. Canonical benchmark B0 = +1 (Paper 28 normalization);
-# GW170817 path bound on the galactic profile gives B0 <~ 77.7 (step_50).
+# Kinetically dressed disformal coupling anchored to Lambda_T = sqrt(M_Pl H_drift / c)
+# with zero extra mass scales or gating parameters (Paper 0 Step 88):
+#     B_eff(u, xi) = (B0 / Lambda_T^4) * [u^2/(1+u^2) * exp(-u^4/2)] / (1 + k*sqrt(xi) + 2*xi),
+# admissible branch B0 >= 0. Canonical order-unity Wilson benchmark B0 = +1 clears
+# ray-integrated Cassini Doppler by 498x (B0 <= 498; Shapiro B0 <= 18.1), Solar-circle
+# pointwise GW170817 (B0 <= 2.76), and 40 Mpc two-halo path-integrated GW170817 (B0 <= 86.6).
+# (Without canonical fluctuation-stiffness dressing Z(xi) = 1 + P_,X(xi), bare Cassini
+# conjunction caps undressed B0 <= 1.85e-5.)
 B0_DISFORMAL_CANONICAL = 1.0
-B0_DISFORMAL_GW170817_MAX = 77.7
+B0_DISFORMAL_GW170817_MAX = 86.6
+B0_DISFORMAL_SOLAR_POINTWISE_GW170817_MAX = 2.76
+B0_DISFORMAL_CASSINI_SHAPIRO_MAX = 18.1
+B0_DISFORMAL_CASSINI_DOPPLER_MAX = 498.0
+B0_DISFORMAL_CASSINI_UNDRESSED_MAX = 1.85e-5
 
 # Standard-siren distance error-budget parameters (Paper 22 / TEP-LVK):
 SIGMA_V_PEC_KM_S = 300.0         # host peculiar-velocity RMS, km/s

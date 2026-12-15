@@ -62,3 +62,7 @@ results/**/*.csv
 .devin
 
 manuscripts/
+
+# Cleanup / hygiene rules
+.pytest_cache/
+.venv*/

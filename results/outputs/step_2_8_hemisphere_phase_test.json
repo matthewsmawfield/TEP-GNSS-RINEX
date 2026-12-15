@@ -16,7 +16,7 @@
         "phase_rad": 2.897651576668079,
         "phase_deg": 166.02320584250958,
         "F": 11.380812311155383,
-        "p_value": 0.00017415887181020264,
+        "p_value": 0.00017415887181020242,
         "const": 0.9100312747222397
       },
       "south": {
@@ -25,13 +25,18 @@
         "phase_rad": 1.9873036101417507,
         "phase_deg": 113.86410947223425,
         "F": 0.3354913570480568,
-        "p_value": 0.7173968134812682,
+        "p_value": 0.7173968134812675,
         "const": 3.0449305018295023
       },
       "phase_difference_rad": 0.9103479665263281,
       "phase_difference_deg": 52.15909637027534,
       "monthly_correlation": 0.22561457652225755,
-      "in_phase": true
+      "in_phase_criteria": {
+        "both_hemispheres_significant": false,
+        "abs_phase_difference_lt_45deg": false,
+        "monthly_correlation_positive": true
+      },
+      "in_phase": false
     },
     "clock_bias/phase_alignment": {
       "n_months": 36,
@@ -41,7 +46,7 @@
         "phase_rad": 3.1336756037352043,
         "phase_deg": 179.54638645713737,
         "F": 5.7765107551271475,
-        "p_value": 0.007063286574329763,
+        "p_value": 0.0070632865743297775,
         "const": 0.9552868473459208
       },
       "south": {
@@ -50,13 +55,18 @@
         "phase_rad": -1.73167953717871,
         "phase_deg": 260.78207105049216,
         "F": 1.4319593686340142,
-        "p_value": 0.2532953797980348,
+        "p_value": 0.2532953797980351,
         "const": 1.522461240562027
       },
       "phase_difference_rad": -1.4178301662656718,
       "phase_difference_deg": -81.23568459335478,
       "monthly_correlation": -0.14972604182330068,
-      "in_phase": true
+      "in_phase_criteria": {
+        "both_hemispheres_significant": false,
+        "abs_phase_difference_lt_45deg": false,
+        "monthly_correlation_positive": false
+      },
+      "in_phase": false
     },
     "pos_jitter/msc": {
       "n_months": 36,
@@ -75,13 +85,18 @@
         "phase_rad": 3.04975347949337,
         "phase_deg": 174.73800293030774,
         "F": 1.6218569780877474,
-        "p_value": 0.21288279021481632,
+        "p_value": 0.21288279021481657,
         "const": 1.583428649898159
       },
       "phase_difference_rad": -0.2357681987271829,
       "phase_difference_deg": -13.508522730469249,
       "monthly_correlation": 0.24721573231053873,
-      "in_phase": true
+      "in_phase_criteria": {
+        "both_hemispheres_significant": false,
+        "abs_phase_difference_lt_45deg": true,
+        "monthly_correlation_positive": true
+      },
+      "in_phase": false
     },
     "pos_jitter/phase_alignment": {
       "n_months": 36,
@@ -91,7 +106,7 @@
         "phase_rad": 2.7819272047384986,
         "phase_deg": 159.39268774414245,
         "F": 4.353321041357796,
-        "p_value": 0.020993932448751362,
+        "p_value": 0.020993932448751355,
         "const": 1.0809225231645865
       },
       "south": {
@@ -106,6 +121,11 @@
       "phase_difference_rad": 0.14860349358728175,
       "phase_difference_deg": 8.514353003450639,
       "monthly_correlation": 0.13074068725823412,
+      "in_phase_criteria": {
+        "both_hemispheres_significant": true,
+        "abs_phase_difference_lt_45deg": true,
+        "monthly_correlation_positive": true
+      },
       "in_phase": true
     }
   },
@@ -490,171 +510,16 @@
   },
   "summary": {
     "n_channels": 4,
-    "n_in_phase": 4,
-    "locked_primary_2024_outcome": "fails fixed-template prediction",
-    "verdict": "4/4 channels have full-sample annual phase differences below 90 degrees; the Multi-GNSS position-phase series has a strong annual component, while clock MSC retains semiannual power. These are descriptive full-sample results, not a source identification: shared seasonal and processing effects can remain in phase across hemispheres. The separately reported fixed 2022 orbital-speed regression must pass the 2023 and 2024 constant, calendar-twin and phase-shift controls before predictive orbital support is claimed."
-  },
-  "pair_level_kernel_replay": {
-    "status": "retrospective sparse-day same-network estimator-shape pilot, not a source-spectrum inversion or blind test",
-    "station_selection": "40 deterministic farthest-point ECEF stations from sorted IDs with finite terrestrial radii, independent of clock data",
-    "excluded_invalid_coordinates": 0,
-    "station_ids": [
-      "ABMF",
-      "KARR",
-      "KOKR",
-      "ARUC",
-      "PALM",
-      "HRAO",
-      "RESO",
-      "OWMG",
-      "OSN3",
-      "SGOC",
-      "YKRO",
-      "DAV1",
-      "APO1",
-      "CHPI",
-      "POHN",
-      "GAMB",
-      "ENAO",
-      "GLPS",
-      "ADIS",
-      "URUM",
-      "KIRU",
-      "SAMO",
-      "PARK",
-      "LPOC",
-      "PPPC",
-      "VACS",
-      "ANTC",
-      "UCAG",
-      "CSTJ",
-      "SCTB",
-      "POVE",
-      "STHL",
-      "COCO",
-      "CMUM",
-      "YIBL",
-      "SALU",
-      "CPVG",
-      "URAL",
-      "YATE",
-      "KERG"
-    ],
-    "days": "15th of every month in 2022\u20132024",
-    "processing": "baseline SPP clock_bias_ns, unchanged step_2_0 phase-alignment estimator",
-    "field_kernel_source": "../TEP/results/step_04_gamma_derivation.json",
-    "field_kernel_sha256": "d6c0f18d0895567d17ea101454919b9d9e06e3a910a796ee7dbec8256ed96fb6",
-    "training_2022": {
-      "n_bins": 7,
-      "n_pair_days": 3364,
-      "n_sample_days": 12,
-      "bin_mean_distance_km": [
-        2295.6267982873505,
-        2832.283829665688,
-        3765.5985792447254,
-        4877.633569875883,
-        6557.13795823252,
-        8700.78179047902,
-        11405.09170078739
-      ],
-      "offset": 0.00929718057361049,
-      "amplitude": 0.14140056165814383,
-      "generic_exponential_fitted_length_km": 917.452271239758
+    "n_in_phase": 1,
+    "locked_primary_channel": "all_multi_position_phase = pos_jitter/phase_alignment (ALL_STATIONS multi-GNSS), the manuscript flagship coupling channel; the legacy-named record primary_all_multi_clock_phase (clock_bias/phase_alignment) has no significant coupling (corrected 0.29 sigma)",
+    "locked_primary_2024_outcome": "mixed: correct sign/phase (positive correlation, negative same-year slope) and beats the calendar twin, but does not beat both comparators on RMSE",
+    "locked_2024_outcome_by_record": {
+      "primary_all_multi_clock_phase": "fails fixed-template prediction",
+      "all_multi_position_phase": "mixed: correct sign/phase (positive correlation, negative same-year slope) and beats the calendar twin, but does not beat both comparators on RMSE",
+      "dynamic_multi_clock_msc": "mixed: correct sign/phase (positive correlation, negative same-year slope) and beats the constant model, but does not beat both comparators on RMSE",
+      "dynamic_baseline_clock_msc": "mixed: correct sign/phase (positive correlation, negative same-year slope) and beats the constant model, but does not beat both comparators on RMSE",
+      "dynamic_ionofree_clock_msc": "mixed: correct sign/phase (positive correlation, negative same-year slope) and beats the constant model, but does not beat both comparators on RMSE"
     },
-    "source_family_training_2022": {
-      "volume_white": {
-        "offset": 0.00929718057361049,
-        "amplitude": 0.14140056165814383,
-        "training_rmse": 0.05567439972442138
-      },
-      "core_only": {
-        "offset": 0.010344175387751432,
-        "amplitude": 0.09902283418150883,
-        "training_rmse": 0.05908469962569673
-      },
-      "mantle_only": {
-        "offset": 0.009322824944302331,
-        "amplitude": 0.14583365643245255,
-        "training_rmse": 0.05532072667260615
-      },
-      "surface_concentrated": {
-        "offset": 0.00929009108031558,
-        "amplitude": 0.17128329461150008,
-        "training_rmse": 0.05441204394299531
-      }
-    },
-    "angular_source_identifiability": {
-      "n_independent_training_bins": 7,
-      "n_angular_modes": 48,
-      "matrix_rank_upper_bound": 7,
-      "unconstrained_null_directions_at_least": 41,
-      "scope": "Unregularized Legendre basis before nonnegative-power constraints and offset/transfer degeneracies; source spectrum not uniquely invertible from this pilot."
-    },
-    "validation": {
-      "2023": {
-        "n_bins": 7,
-        "month_delete_improvement_linear_minus_kinetic": [
-          0.0034514199986997174,
-          0.003819929806009606,
-          0.00345242952823456,
-          0.0036787491445677695,
-          0.003723143374169874,
-          0.003301794225760893,
-          0.0033362814916700068,
-          0.003644112762263896,
-          0.003538159877367386,
-          0.004043457621292129,
-          0.0037080487572195148,
-          0.003627950138541766
-        ],
-        "n_pair_days": 3145,
-        "n_sample_days": 12,
-        "rmse_kinetic_shape": 0.10191547216100659,
-        "source_family_rmse": {
-          "volume_white": 0.10191547216100659,
-          "core_only": 0.10634934261236487,
-          "mantle_only": 0.10145031378007482,
-          "surface_concentrated": 0.10022585905003446
-        },
-        "rmse_constant": 0.11886838920274843,
-        "rmse_linear_distance": 0.10553573502801779,
-        "rmse_fixed_4200km_exponential": 0.09412217793310342,
-        "rmse_train_fitted_exponential": 0.07556505009008077,
-        "fitted_on_2022_amplitude": 0.14140056165814383
-      },
-      "2024": {
-        "n_bins": 7,
-        "month_delete_improvement_linear_minus_kinetic": [
-          0.003278864013914612,
-          0.0031979178903364103,
-          0.0040105855848667216,
-          0.00319462913494728,
-          0.0031981367723072085,
-          0.003047285387677706,
-          0.0031358369667149333,
-          0.0031312755996194402,
-          0.004058530535023072,
-          0.003415680630940429,
-          0.003061604950373095,
-          0.0030769891370351077
-        ],
-        "n_pair_days": 3524,
-        "n_sample_days": 12,
-        "rmse_kinetic_shape": 0.09294957157679187,
-        "source_family_rmse": {
-          "volume_white": 0.09294957157679187,
-          "core_only": 0.09703762401274266,
-          "mantle_only": 0.09254207649010954,
-          "surface_concentrated": 0.0914740877606822
-        },
-        "rmse_constant": 0.11445081856750669,
-        "rmse_linear_distance": 0.09628567190189609,
-        "rmse_fixed_4200km_exponential": 0.0866232708043358,
-        "rmse_train_fitted_exponential": 0.07535250931708487,
-        "fitted_on_2022_amplitude": 0.14140056165814383
-      }
-    },
-    "exploratory_controls": "The four radial source families were declared in TEP step_04; each offset and amplitude is trained only on 2022. Generic exponential length is trained only on 2022; fixed 4200 km is an existing GNSS calibration, not independent physical input.",
-    "caveat": "One day per month, shared stations, fitted offset/amplitude and no processing-chain injection; cannot identify the physical source or claim an absolute covariance amplitude."
+    "verdict": "1/4 channels pass the joint in-phase criteria (both-hemisphere significance, |phase difference| < 45 deg, positive monthly correlation); the Multi-GNSS position-phase series has a strong annual component, while clock MSC retains semiannual power. These are descriptive full-sample results, not a source identification: shared seasonal and processing effects can remain in phase across hemispheres. The separately reported fixed 2022 orbital-speed regression must pass the 2023 and 2024 constant, calendar-twin and phase-shift controls before predictive orbital support is claimed."
   }
 }

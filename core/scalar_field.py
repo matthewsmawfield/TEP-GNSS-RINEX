@@ -3,32 +3,31 @@
 TEP Scalar Field
 ================
 
-Version: TEP v0.16 (Jakarta)
+Version: TEP v0.19 (Jakarta)
 
-Shared scalar-sector implementations. The original screening/profile APIs
-retain the unit-term kinetic benchmark used by steps 27/30/50; they are
-not the selected two-branch low-gradient sector. screening_y_two_branch
-implements the selected isolated spherical flux law of step 57 explicitly.
+Shared scalar-sector implementations. screening_y_two_branch and
+phi_profile_spherical implement the selected two-branch low-gradient
+kinetic sector P_,X(xi) = k sqrt(xi) + 2 xi (Paper 0 Steps 57, 80, 86);
+screening_y retains the historical unit-term benchmark used by legacy
+comparison controls.
 
 All field values are dimensionless u = phi/M_Pl (reduced Planck
 convention).  The scalar sector is:
 
   * Potential: the master family
         V(u) = V_matter(u) e^{-(u/u_s)^4} + V_0 e^{-(u_s/u)^4}
-    which on the matter-hosting weak-field branch (u << u_s ~ 10) is the
-    quartic V = lambda u^4 / 4 with matter-sourced equilibrium
+    which on the matter-hosting weak-field branch (u << u_s ~ 10) has local
+    relative-excursion benchmark V_loc = lambda (delta u)^4 / 4 with
+    matter-sourced equilibrium
         lambda u^3 e^u = rho / M_Pl^4
     (quartic approximation u_min ~ (rho/(lambda M_Pl^4))^{1/3}).
-  * Unit-term kinetic benchmark (original APIs):
-    P(X, phi) = X - V + X|X|/Lambda^4, Lambda^4 = M_Pl^2 H0^2,
-    giving the screening operators
-        S_Sigma(g) = [1 + (g/g_t)^2]^-1 ,  g_t = c H0 / (2 |beta_A|)
-        S_eff(s)   = [1 + (R_s/s)^4]^-1 ,  R_s = sqrt(G M / g_t)
-    and the flux-conserving profile y(1 + y^2 (g/g_t)^2) = 1.
+  * Selected two-branch kinetic sector:
+        P(xi_grav) = (2k/3) xi_grav^{3/2} + xi_grav^2,  Lambda_T^4 = M_Pl^2 H0^2 / c^2,
+    giving the flux-conserving profile (k/sqrt(2)) q y^2 + q^2 y^3 = 1 with
+    q = g_N / g_t and g_t = c H0 / (2 |beta_A|).
   * Amplitude sector: S_A = min[1, (rho_bar/rho_T)^{1/3}].
-  * Disformal: B(u) = B0 u^2/(1+u^2) exp(-u^4/2), admissible branch
-    B0 >= 0; canonical benchmark B0 = +1 (GW170817 bounds B0 <~ 78 on
-    the galactic profile).
+  * Disformal: B_eff(u, xi) = B0 * [u^2/(1+u^2) exp(-u^4/2)] / (1 + k*sqrt(xi) + 2*xi),
+    admissible branch B0 >= 0; canonical benchmark B0 = +1 (Paper 0 Step 88).
 
 -----------------------------------------------------------------------------
 LEGACY: the functions solve_scalar_field_* and scalar_field_logarithmic
@@ -232,27 +231,37 @@ def master_potential(u, lam=None, u_s=None, V0=None):
     return quartic + floor
 
 
-def B_disformal(u, B0=None):
-    """Disformal envelope family B(u) = B0 u^2/(1+u^2) exp(-u^4/2).
+def B_disformal(u, B0=None, xi=0.0, k=None):
+    """Kinetically dressed disformal coupling envelope (Paper 0 Step 88):
+        B_eff(u, xi) = B0 * [u^2/(1+u^2) exp(-u^4/2)] / (1 + k*sqrt(xi) + 2*xi).
 
     Admissible branch B0 >= 0 (B < 0 produces elliptic counterexamples in
-    the perfect-fluid principal symbol; Paper 0 SS4).  Canonical benchmark
-    B0 = +1; GW170817 path bound B0 <~ 78 on the galactic profile
-    (step_50).
+    the perfect-fluid principal symbol; Paper 0 SS4). Canonical Wilson
+    benchmark B0 = +1 clears Cassini and GW170817 when dressed by canonical
+    fluctuation stiffness Z(xi) = 1 + P_,X(xi) (xi > 0). Calling with the
+    default xi=0.0 evaluates the bare field-space envelope f_env(u).
     """
     if B0 is None:
         B0 = tep_const.B0_DISFORMAL_CANONICAL
     u = np.asarray(u, dtype=float)
-    return B0 * u**2 / (1.0 + u**2) * np.exp(-0.5 * u**4)
+    env = B0 * u**2 / (1.0 + u**2) * np.exp(-0.5 * np.minimum(u**4, 500.0))
+    xi_arr = np.asarray(xi, dtype=float)
+    if np.any(xi_arr > 0.0):
+        if k is None:
+            k = tep_const.K_TWO_BRANCH
+        env = env / (1.0 + k * np.sqrt(np.maximum(xi_arr, 0.0)) + 2.0 * np.maximum(xi_arr, 0.0))
+    return env
 
 
-def phi_profile_spherical(r_m, mass_kg, radius_m, g_t=None):
+def phi_profile_spherical(r_m, mass_kg, radius_m, g_t=None, two_branch=True):
     """Screened scalar profile u(r) for a uniform sphere, integrated inward
-    from a flat infinity (u -> 0 as r -> infinity).
+    from flat infinity (u -> 0 as r -> infinity).
 
-    du/dr = -y(g) g/c^2 with y the flux-conserving screening factor.
-    Returns (u, u_unscreened, y) interpolated onto the input radii —
-    the same machinery as step_50 Gate A.
+    Canonical normalization (Paper 0 R9 / Step 86):
+        du/dr = -2 |beta_A| y(g) g / c^2
+    with y given by screening_y_two_branch (default two_branch=True) or the
+    legacy unit-term screening_y (two_branch=False). Returns (u, u_unscreened, y)
+    interpolated onto the input radii.
     """
     if g_t is None:
         g_t = tep_const.G_T_TRANSITION
@@ -264,16 +273,18 @@ def phi_profile_spherical(r_m, mass_kg, radius_m, g_t=None):
         x = np.asarray(x, dtype=float)
         g = np.empty_like(x)
         inn = x < radius_m
-        g[inn] = tep_const.G_NEWTON * mass_kg * x[inn] / radius_m**3
+        g[inn] = tep_const.G_NEWTON * mass_kg * np.maximum(x[inn], 1e-12 * radius_m) / radius_m**3
         g[~inn] = tep_const.G_NEWTON * mass_kg / x[~inn] ** 2
         return g
 
+    y_fn = screening_y_two_branch if two_branch else screening_y
+    fac = 2.0 * abs(tep_const.BETA_A)
     r_out = max(rr[-1] * 20.0, radius_m * 50.0)
-    grid = np.geomspace(max(rr[0], radius_m * 1e-4), r_out, 20000)
+    grid = np.geomspace(max(rr[0], radius_m * 1e-4), r_out, 4000)
     g = g_newton(grid)
-    y = screening_y(g, g_t)
-    integ = y * g / tep_const.C_LIGHT**2
-    integ_u = g / tep_const.C_LIGHT**2
+    y = y_fn(g, g_t)
+    integ = fac * y * g / tep_const.C_LIGHT**2
+    integ_u = fac * g / tep_const.C_LIGHT**2
     dr = np.diff(grid)
     u_grid = np.zeros_like(grid)
     uu_grid = np.zeros_like(grid)
@@ -281,7 +292,7 @@ def phi_profile_spherical(r_m, mass_kg, radius_m, g_t=None):
     uu_grid[:-1] = np.cumsum((0.5 * (integ_u[1:] + integ_u[:-1]) * dr)[::-1])[::-1]
     u_r = np.interp(rr, grid, u_grid)
     uu_r = np.interp(rr, grid, uu_grid)
-    y_r = screening_y(g_newton(rr), g_t)
+    y_r = y_fn(g_newton(rr), g_t)
     u_out = np.empty_like(r)
     uu_out = np.empty_like(r)
     y_out = np.empty_like(r)

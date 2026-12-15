@@ -5,8 +5,8 @@
 ![Global Time Echoes: Raw RINEX Consistency Test](site/public/og-image.jpg)
 
 **Author:** Matthew Lukin Smawfield  
-**Version:** v0.9 (Kathmandu)  
-**First published:** 9 December 2025 · **Last updated:** 17 October 2026  
+**Version:** v0.10 (Kathmandu)  
+**First published:** 9 December 2025 · **Last updated:** 15 December 2026
 **Status:** Preprint  
 **DOI:** [10.5281/zenodo.17860166](https://doi.org/10.5281/zenodo.17860166)  
 **Website:** [https://mlsmawfield.com/tep/gnss-iii/](https://mlsmawfield.com/tep/gnss-iii/)  
@@ -16,11 +16,13 @@
 
 <!-- Generated from site/components/abstract.html; update the manuscript source, then run tools/sync_current_corpus_readmes.py. -->
 
-This paper validates that distance-structured correlations in GNSS clocks exist in raw observations using broadcast ephemerides, not just precise products—strongly constraining precise-product processing artifacts. Because broadcast ephemerides still carry control-segment orbit information, terrestrial verification follows a three-tier closure hierarchy: the GNSS analyses (Papers 1–3, 14) establish and characterize the macroscopic clock-network covariance across processing chains and raw observables; passive Satellite Laser Ranging (Paper 8) provides a GNSS-independent optical-domain sensitivity bound and orbit-provenance check; and orbit-free optical-fiber and two-way satellite time-transfer (TWSTFT) links provide the definitive metrological closure at atomic-clock precision. Prior TEP analyses relied on precise orbit and clock products from global analysis centers, leaving open the possibility that observed signatures were artifacts of sophisticated network adjustments. This paper addresses that concern by detecting distance-structured signatures in raw GNSS observations processed using Single Point Positioning (SPP) with broadcast ephemerides as the primary methodology, supplemented by precise ephemeris validation. Analysis of 539 globally distributed stations over 3 years (2022–2024, comprising 1.17 billion pair-samples across three complementary filtering strategies) achieves consistent signal detection across all 72 non-independent metric combinations used as cross-mode consistency checks (mean R² = 0.93), revealing directionally structured correlations consistent with CODE's 25-year PPP findings (nominal pair-level p $\lt$ 10⁻¹⁵ under the standard white-noise null across ≈1.7×10⁸ pair-epochs from 144,991 unique station pairs).
+This paper validates that distance-structured correlations in GNSS clocks exist in raw observations using broadcast ephemerides, not just precise products—strongly constraining precise-product processing artifacts.
+
+Because broadcast ephemerides still carry control-segment orbit information, terrestrial verification follows a three-tier closure hierarchy: the GNSS analyses (Papers 1–3, 14) establish and characterize the macroscopic clock-network covariance across processing chains and raw observables; passive Satellite Laser Ranging (Paper 8) provides a GNSS-independent optical-domain sensitivity bound and orbit-provenance check; and orbit-free optical-fiber and two-way satellite time-transfer (TWSTFT) links provide the definitive metrological closure at atomic-clock precision. Prior TEP analyses relied on precise orbit and clock products from global analysis centers, leaving open the possibility that observed signatures were artifacts of sophisticated network adjustments. This paper addresses that concern by detecting distance-structured signatures in raw GNSS observations processed using Single Point Positioning (SPP) with broadcast ephemerides as the primary methodology, supplemented by precise ephemeris validation. Analysis of 539 globally distributed stations over 3 years (2022–2024, comprising 1.17 billion pair-samples across three complementary filtering strategies) achieves consistent signal detection across all 72 non-independent metric combinations used as cross-mode consistency checks (mean R² = 0.93), revealing directionally structured correlations consistent with CODE's 25-year PPP findings (nominal pair-level p $\lt$ 10⁻¹⁵ under the standard white-noise null across ≈1.7×10⁸ pair-epochs from 144,991 unique station pairs).
 
 The primary finding is directional anisotropy: East-West correlations are 2–5% (MSC) to 22% (mean phase-offset alignment) stronger than North-South at short distances ($\lt$ 500 km), with t-statistics up to 112 and Cohen's d up to 0.304. Month-by-month stratification shows stable polarity (E-W > N-S) at 94% or higher level across modes and metrics (worst case 34/36 months), bounding random fluctuation while motivating geometric controls. A critical audit indicates this is not an artifact of distance distribution: E-W pairs are actually 13 km longer than N-S pairs (bias against signal), and robust distance-matching strengthens the ratio (1.033 → 1.041). At full distances, empirical CODE-referenced and independently simulated geometry corrections provide supplementary comparisons; the primary short-distance anisotropy is measured without either correction.
 
-Key validations include: (1) orbital velocity coupling with negative sign in 17 of 18 filter/metric/coherence cells (best: r = −0.763, ≈ 3.0σ after Bretherton autocorrelation correction; ≈ 2.0σ after conservative 18-cell Bonferroni correction; nominal 5.4σ over 36 months), replicating the sign of CODE's 25-year finding (r = −0.888), persisting under dual-frequency ionospheric removal (r = −0.416, 2.5σ), and dominated in Multi-GNSS by a pure annual harmonic ($A_1/A_2 \approx 3.98$) phase-locked to perihelion across both hemispheres while equinoctial semiannual artifacts are suppressed by >5.5×; (2) joint navigation-solve projection of position jitter and clock bias (matched on MSC at Δ ≈ 1–9% in baseline GPS and Δ ≈ 5% in Multi-GNSS ALL_STATIONS, expected from coupled state estimation rather than treated as an independent conformal test); (3) a stable annual phase expressible as an in-ecliptic preferred direction at RA = 8°, Dec = +5° (β = +1.4°), matching the corrected CODE benchmark vector to ~2° and lying 3.9° from Earth's aphelion velocity tangent and 160.0° from the CMB dipole — identifying the heliocentric-orbital frame rather than a cosmological rest frame; (4) geomagnetic invariance at the primary GFZ Kp threshold (Kp $\lt$ 3 vs. Kp ≥ 3; median Δλ ≈ −1%, with 60/72 tests within ±5%); and (5) season-preserving planetary-event controls (uniform-date ensembles, same-DOY calendar twins, deseasonalized rescoring), which demonstrate that the nominal 2.8× free-centre pulse excess over date-shuffled nulls arises from calendar-position sampling of the seasonal curve while confirming the absence of GM/r² or GM/r³ scaling.
+Key validations include: (1) orbital velocity coupling with negative sign in 17 of 18 filter/metric/coherence cells (best: r = −0.763, ≈ 2.8σ after Bretherton autocorrelation correction; ≈ 1.6σ after conservative 18-cell Bonferroni correction; nominal 5.4σ over 36 months), replicating the sign of CODE's 25-year finding (r = −0.888), persisting under dual-frequency ionospheric removal (r = −0.416, 2.5σ), and dominated in Multi-GNSS by a pure annual harmonic ($A_1/A_2 \approx 3.98$) phase-locked to perihelion and in-phase between hemispheres in the primary channel while equinoctial semiannual artifacts are suppressed by >5.5×; (2) joint navigation-solve projection of position jitter and clock bias (matched on MSC at Δ ≈ 1–9% in baseline GPS and Δ ≈ 5% in Multi-GNSS ALL_STATIONS, expected from coupled state estimation rather than treated as an independent conformal test); (3) a stable annual phase expressible as an in-ecliptic preferred direction at RA = 8°, Dec = +5° (β = +1.4°), matching the corrected CODE benchmark vector to ~2° and lying 3.9° from Earth's aphelion velocity tangent and 160.0° from the CMB dipole — identifying the heliocentric-orbital frame rather than a cosmological rest frame; (4) geomagnetic invariance at the primary GFZ Kp threshold (Kp $\lt$ 3 vs. Kp ≥ 3; median Δλ ≈ −1%, with 60/72 tests within ±5%); and (5) season-preserving planetary-event controls (uniform-date ensembles, same-DOY calendar twins, deseasonalized rescoring), which demonstrate that the nominal 2.8× free-centre pulse excess over date-shuffled nulls arises from calendar-position sampling of the seasonal curve while confirming the absence of GM/r² or GM/r³ scaling.
 
 This paper constitutes Paper 3 of the TEP-GNSS Research Series. Together with Paper 1 (multi-center validation) and Paper 2 (25-year temporal stability), these three complementary analyses—using a different data layer (raw observations rather than analysis-centre clock products), an independent estimation chain, and different time periods over the same physical tracking network—provide consistent evidence for planetary-scale, directionally-structured correlations in GNSS clock measurements. The observed signature of a stable annual phase expressible as an in-ecliptic preferred direction, and orbital velocity dependence is consistent with the Temporal Equivalence Principle hypothesis, which preserves local Lorentz invariance while predicting global path-dependent synchronization. Independent replication by external research groups remains essential.
 
@@ -78,10 +80,9 @@ This project uses publicly available GNSS data from the following sources:
 > Johnston, G., Riddell, A., & Hausler, G. (2017). The International GNSS Service. In P.J.G. Teunissen & O. Montenbruck (Eds.), *Springer Handbook of Global Navigation Satellite Systems* (1st ed., pp. 967-982). Springer International Publishing. DOI: [10.1007/978-3-319-42928-1](https://doi.org/10.1007/978-3-319-42928-1)
 
 ### RTKLIB Processing Software
-- **Software**: RTKLIB v2.4.3 (demo5 branch)
-- **Author**: Tomoji Takasu
-- **Repository**: https://github.com/tomojitakasu/RTKLIB
-- **Note**: RTKLIB is not tracked in this repository (a local `RTKLIB/` checkout may exist but is gitignored). Install independently and ensure `rnx2rtkp` binary is in your PATH or at a configurable location.
+- **Software**: RTKLIB (rtklibexplorer fork), exact archived commit `b28b5ac55018f17d352b59bb73bb0951888885cb` (`git describe`: `v2.5.0-51-gb28b5ac`, main branch, 2025-10-12)
+- **Repository**: https://github.com/rtklibexplorer/RTKLIB
+- **Note**: RTKLIB is not tracked in this repository (a local `RTKLIB/` checkout exists but is gitignored; no submodule pin). The archived results in `results/` were produced with the checkout recorded above — earlier documentation named the upstream tomojitakasu v2.4.3 demo5 branch, which is **not** the solver that generated the data. To reproduce exactly, clone the fork and check out the pinned commit; the build is documented in the RTKLIB fork's own README. A cross-version sensitivity check (v2.4.3-demo5 vs the pinned v2.5.0 checkout) is registered as a robustness follow-up for any future regeneration.
 
 **Required Citation:**
 > Takasu, T. (2009). RTKLIB: Open Source Program Package for RTK-GPS. FOSS4G 2009 Tokyo, Japan, November 2, 2009.
@@ -198,14 +199,14 @@ TEP-GNSS-RINEX/
 ├── run_full_analysis.py            # One-command pipeline driver
 ├── env.example                     # Environment variable template (CDDIS credentials)
 ├── CITATION.cff                    # Citation metadata
-├── B3-TEP-GNSS-RINEX-v0.9-Kathmandu.md  # Auto-generated markdown
+├── B3-TEP-GNSS-RINEX-v0.10-Kathmandu.md  # Auto-generated markdown
 ├── version.txt                     # Version changelog
 └── VERSION.json                    # Version metadata
 ```
 
 ## Requirements
 
-- RTKLIB v2.4.3 (demo5 branch) installed independently; ensure `rnx2rtkp` binary is in your PATH or specify its location in the environment/config.
+- RTKLIB (rtklibexplorer fork, pinned commit `b28b5ac55018f17d352b59bb73bb0951888885cb` = `v2.5.0-51-gb28b5ac`) installed independently; ensure `rnx2rtkp` binary is in your PATH or specify its location in the environment/config. This is the exact solver that produced the archived results; see the RTKLIB section above.
 - Python packages: see [requirements.txt](requirements.txt) — core stack includes numpy, scipy, pandas, xarray, matplotlib, cartopy, georinex, gnssrefl, gnss-lib-py, h5py, netCDF4, tqdm, requests, psutil, pyyaml
 - CDDIS authentication credentials (set `CDDIS_USER`/`CDDIS_PASS` or configure `.netrc`)
 
@@ -226,7 +227,7 @@ TEP-GNSS-RINEX/
   journal={Zenodo},
   year={2025},
   doi={10.5281/zenodo.17860166},
-  note={Preprint v0.9 (Kathmandu)}
+  note={Preprint v0.10 (Kathmandu)}
 }
 ```
 

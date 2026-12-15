@@ -160,7 +160,7 @@
                 <td>59.1</td>
                 <td>1.019</td>
                 <td>1.180</td>
-                <td>Ionosphere: removes 45.2% MSC / 22.6% PA; non-ionospheric residuals (54.8% MSC, 77.4% PA) persist ($p \lt 10^{-15}$)</td>
+                <td>Ionosphere: removes at most 45.2% MSC / 22.6% PA (upper bounds, zero noise transfer); non-ionospheric residuals (54.8% / 77.4%, lower bounds) persist at day-block z = 30.5 / 72.6 (Step 2.14)</td>
             </tr>
             <tr>
                 <td>Precise (IGS SP3)</td>
@@ -178,7 +178,7 @@
             </tr>
         </table>
         <p style="margin-top: 15px">
-            Interpretation: The attenuation between Baseline and Ionofree provides an explicit diagnostic of the ionospheric fraction: first-order ionospheric elimination accounts for 45.2% of the short-distance MSC excess and 22.6% of the Phase Alignment excess (Step 2.11, day-block bootstrap uncertainties ±1.0%). The remaining 54.8% of the MSC asymmetry (+1.87%, $t = 49.6$) and 77.4% of the Phase Alignment asymmetry (+17.01%, $t = 76.6$) persist unconditionally at $p \lt 10^{-15}$. When constellation geometry is diversified in Multi-GNSS across GPS, GLONASS, Galileo, and BeiDou, the directional asymmetry reinforces to 1.050 (MSC) and 1.310 (PA), confirming that the non-ionospheric residual reflects a physical terrestrial directional property rather than a single-constellation orbital or atmospheric artifact.
+            Interpretation: The attenuation between Baseline and Ionofree provides an explicit diagnostic of the ionospheric fraction: first-order ionospheric elimination accounts for 45.2% of the short-distance MSC excess and 22.6% of the Phase Alignment excess (Step 2.11, day-block bootstrap uncertainties ±1.0%). The remaining 54.8% of the MSC asymmetry (+1.87%) and 77.4% of the Phase Alignment asymmetry (+17.01%) are lower bounds under the zero-noise-transfer assumption and persist at dependence-aware day-block z = 30.5 and z = 72.6 (Step 2.14; the independent-sample t = 49.6 / 76.6 are inflated ~1.6× by correlated pair-days). When constellation geometry is diversified in Multi-GNSS across GPS, GLONASS, Galileo, and BeiDou, the directional asymmetry reinforces to 1.050 (MSC) and 1.310 (PA), confirming that the non-ionospheric residual reflects a physical terrestrial directional property rather than a single-constellation orbital or atmospheric artifact.
         </p>
     </div>
 
@@ -206,8 +206,8 @@
     </p>
     <ul>
         <li>
-            Precise Products (Papers 1 &amp; 2): $\lambda \approx 1,500 - 2,000$
-            km
+            Precise Products (Papers 1, 2 &amp; 14): $\lambda \approx 3,210\text{–}4,549$
+            km in single-constellation PPP ($\lambda = 1,925 \pm 123$ km in multi-GNSS MGEX)
         </li>
         <li>
             Raw SPP (Paper 3): $\lambda_T \approx 700 - 900$ km (MSC), $\lambda_T
@@ -230,9 +230,9 @@
     </ul>
     <p>
         The convergence of ionofree phase alignment (3,485 km) with
-        precise-product analyses (~1,500–2,000 km) suggests that the same
-        underlying correlation structure may be probed at different levels of
-        atmospheric contamination. The shorter MSC scales in baseline mode are
+        precise-product PPP analyses (3,210–4,549 km; MGEX multi-GNSS 1,925 ± 123 km) indicates that the same
+        underlying correlation structure is recovered once first-order
+        ionospheric contamination is removed. The shorter MSC scales in baseline mode are
         consistent with atmospheric masking rather than the absence of a signal.
         Across methodologies, the same directional polarity (E-W &gt; N-S) is
         observed.
@@ -380,7 +380,7 @@
             <tr>
                 <td>CODE (25-year PPP)</td>
                 <td>−0.888</td>
-                <td>3.65σ (autocorr.-corrected, N<sub>eff</sub> ≈ 11)</td>
+                <td>non-overlap 30d p = 1.19×10⁻⁵–7.51×10⁻⁴ (3.37–4.38σ); boxcar N<sub>eff</sub> = 11.33 p = 2.00×10⁻⁴ (3.72σ), MC p<sub>2s</sub> = 1.5×10⁻⁵ (4.33σ); AR(1) MC p<sub>2s</sub> = 6.5×10⁻⁵ (3.99σ); cond. FFT dir. 0.080 / IAAFT 0.051</td>
                 <td>Reference</td>
             </tr>
             <tr>
@@ -390,7 +390,7 @@
                     (baseline)
                 </td>
                 <td>
-                    6.8σ nominal / ≈3.3σ corr.<br />5.4σ nominal / ≈3.0σ corr.<br />3.2σ nominal
+                    6.8σ nominal / ≈3.1σ corr.<br />5.4σ nominal / ≈2.8σ corr.<br />3.2σ nominal
                 </td>
                 <td>All significant results negative</td>
             </tr>
@@ -399,8 +399,8 @@
         <ul>
             <li>
                 Observed coupling: Multi-GNSS pos_jitter/phase yields r =
-                −0.763 (nominal 5.4σ, ≈ 3.0σ autocorrelation-corrected); MSC
-                yields r = −0.610 (nominal 4.0σ, ≈ 2.5σ corrected); baseline
+                −0.763 (nominal 5.4σ, ≈ 2.8σ autocorrelation-corrected); MSC
+                yields r = −0.610 (nominal 4.0σ, ≈ 2.3σ corrected); baseline
                 GPS yields r = −0.509 (nominal 3.2σ)
             </li>
             <li>

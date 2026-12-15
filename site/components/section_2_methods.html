@@ -177,6 +177,7 @@ for each RINEX file:
     else:
         exclude (noisy day for this station)
     </pre>
+    <p><em>Unit-scale disclosure:</em> RTKLIB's <code>$CLK</code> record already reports the receiver clock bias in nanoseconds (<code>sol.dtr[0]*1E9</code>, header "clk1 (ns)"), but the pipeline applied the metres-to-nanoseconds factor ($3.3356\text{ ns/m}$) a second time in intermediate extraction, so raw ns-valued clock quantities in the published NPZ products are inflated by $3.34\times$ (variances and $\text{ns}^2$ powers by $11.13\times$). The scripts are corrected. All scale-invariant metrics are unaffected — MSC, phase alignment, correlation lengths, anisotropy ratios, and the orbital-coupling evidence are unit-independent and stand unchanged. The affected quantities are the absolute ones: the nominal quality thresholds above correspond to $\sim 15\text{ ns}$ clock standard deviation in true units, $\sim 150\text{ ns}$ maximum jump, and $\sim 1{,}500\text{ ns}$ total range; the nominal $10\text{ ns/s}$ clock-drift outlier clamp corresponds to $\sim 3\text{ ns/s}$; and the absolute power comparisons in Step 2.12 scale down by $11.13\times$.</p>
     <p>This strict quality filtering passes 316,497 high-quality daily files from ~400 stations (77% pass rate), rejecting 93,240 files: 47,816 for excessive jumps, 4,045 for excessive range, and 41,379 for high standard deviation. This ensures only the most stable clock data contributes to the analysis.</p>
 </div>
 
@@ -386,7 +387,7 @@ $$C_{ij} = \frac{\left| \sum_{t} A_i(t) \cdot A_j(t) \cdot e^{i\Delta\phi_{ij}(t
 
 <div>
     <h5>Metric 2: Mean Phase-Offset Alignment Index</h5>
-    <p>$$\text{PA} = \cos\left(\arg\left(\frac{\sum_f w_f \cdot e^{i\phi_f}}{\sum_f w_f}\right)\right)$$</p>
+    <p>$$\text{PA} = \cos\!\left(\arg\sum_f S_{ij}(f)\right), \qquad S_{ij}(f) = w_f e^{i\phi_f}$$</p>
     <p>The resultant magnitude $R = |\sum_f w_f e^{i\phi_f} / \sum_f w_f|$ quantifies the concentration of phase differences. Near-zero resultants make the mean phase angle unstable; a diagnostic of one representative station-day found that 1.5% of pairs had R $\lt$ 0.10. The reported PA statistic retains its established definition and is interpreted as mean phase-offset alignment, not phase-locking strength. This metric is:</p>
     <ul>
         <li>The <em>primary metric used by CODE longspan</em> (Paper 2)</li>
@@ -418,8 +419,8 @@ $$C_{ij} = \frac{\left| \sum_{t} A_i(t) \cdot A_j(t) \cdot e^{i\Delta\phi_{ij}(t
         </tr>
         <tr>
             <td>Orbital Velocity Coupling<br>(temporal modulation)</td>
-            <td>nominal 2.5–4.1σ; ≤ 2.9σ autocorrelation-corrected</td>
-            <td style="color: #999;">nominal 5.4σ; ≈ 3.0σ corrected</td>
+            <td>nominal 2.5–4.1σ; ≤ 2.8σ autocorrelation-corrected</td>
+            <td style="color: #999;">nominal 5.4σ; ≈ 2.8σ corrected</td>
             <td>MSC measures power correlation; orbital velocity modulates the <em>amplitude</em> of coupling month-to-month. Multi-GNSS phase alignment achieves strongest detection</td>
         </tr>
         <tr>
@@ -974,7 +975,7 @@ $$\text{E-W/N-S Ratio} = \frac{\overline{C}_{EW}}{\overline{C}_{NS}}$$
 
 <p>All analysis code is open source and available in the TEP-GNSS-RINEX repository:</p>
 <ul>
-    <li>RTKLIB: Version 2.4.3 (BSD-2-Clause license)</li>
+    <li>RTKLIB (rtklibexplorer fork): pinned commit <code>b28b5ac55018f17d352b59bb73bb0951888885cb</code> (<code>v2.5.0-51-gb28b5ac</code>; BSD-2-Clause license) — the exact solver version that produced the archived results in this paper</li>
     <li>Python: NumPy, SciPy, Matplotlib</li>
     <li>Repository: <a href="https://github.com/matthewsmawfield/TEP-GNSS-RINEX">github.com/matthewsmawfield/TEP-GNSS-RINEX</a></li>
 </ul>

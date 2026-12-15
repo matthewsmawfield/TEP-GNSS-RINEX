@@ -1,0 +1,61 @@
+{
+  "step": "2_14_dependence_aware_anisotropy",
+  "purpose": "Day-block dependence-aware EW/NS significance for the short-distance anisotropy, plus ionofree noise-transfer identifiability constants (issues.md #34)",
+  "n_boot": 4000,
+  "n_days": 1096,
+  "n_pair_days": 1160688,
+  "cells": {
+    "baseline/msc": {
+      "ew_mean": 0.6770837381681941,
+      "ns_mean": 0.6547312440846218,
+      "ew_minus_ns": 0.022352494083572316,
+      "ratio": 1.0341399532793387,
+      "dayblock_std_diff": 0.000493578029765905,
+      "dayblock_std_ratio": 0.0007523122052107175,
+      "dayblock_z_diff": 45.28664716736621,
+      "dayblock_p_signflip": 0.0,
+      "independent_sample_t_stat_overstated": true
+    },
+    "baseline/phase_alignment": {
+      "ew_mean": 0.7750179850013968,
+      "ns_mean": 0.6354617167520269,
+      "ew_minus_ns": 0.13955626824936995,
+      "ratio": 1.2196139666173287,
+      "dayblock_std_diff": 0.0020483477384773395,
+      "dayblock_std_ratio": 0.0039017208739910818,
+      "dayblock_z_diff": 68.13114083505693,
+      "dayblock_p_signflip": 0.0,
+      "independent_sample_t_stat_overstated": true
+    },
+    "ionofree/msc": {
+      "ew_mean": 0.6349662709023663,
+      "ns_mean": 0.6233096951711278,
+      "ew_minus_ns": 0.011656575731238572,
+      "ratio": 1.0187010980601519,
+      "dayblock_std_diff": 0.0003816257984570386,
+      "dayblock_std_ratio": 0.0006113642857341472,
+      "dayblock_z_diff": 30.544517111703616,
+      "dayblock_p_signflip": 0.0,
+      "independent_sample_t_stat_overstated": true
+    },
+    "ionofree/phase_alignment": {
+      "ew_mean": 0.7828315253668741,
+      "ns_mean": 0.6690511946589381,
+      "ew_minus_ns": 0.11378033070793592,
+      "ratio": 1.1700622188798835,
+      "dayblock_std_diff": 0.0015681554596422257,
+      "dayblock_std_ratio": 0.0026486286104141343,
+      "dayblock_z_diff": 72.5567927645993,
+      "dayblock_p_signflip": 0.0,
+      "independent_sample_t_stat_overstated": true
+    }
+  },
+  "noise_transfer": {
+    "ionofree_coefficients_gps_l1_l2": [
+      2.54572778,
+      -1.54572778
+    ],
+    "noise_amplitude_amplification": 2.9782552442205916,
+    "identifiability_note": "Ionofree processing removes first-order ionospheric delay but amplifies stochastic noise ~2.98x in amplitude; attenuation of the directional contrast is therefore not uniquely attributable to ionosphere removal. f_iono is an upper bound on the first-order ionospheric share under the assumption of zero noise transfer; the non-ionospheric residual is a lower bound under the same assumption. A precise share requires a noise-transfer forward model."
+  }
+}

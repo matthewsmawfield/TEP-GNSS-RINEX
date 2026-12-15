@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mlsmawfield.com/tep/gnss-iii/</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://mlsmawfield.com/tep/gnss-iii/public/docs/B3-TEP-GNSS-RINEX-v0.9-Kathmandu.pdf</loc>
-    <lastmod>2026-09-30</lastmod>
+    <loc>https://mlsmawfield.com/tep/gnss-iii/public/docs/B3-TEP-GNSS-RINEX-v0.10-Kathmandu.pdf</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

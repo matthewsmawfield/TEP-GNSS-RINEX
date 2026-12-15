@@ -42,32 +42,46 @@ def stationary_clock_rate(metric):
     return float(np.sqrt(-metric[0,0]))
 
 
-def unstretched_temporal_metric(metric, u, beta_A=-1.0):
-    """Construct the unstretched-space temporal metric
-        g_tilde_mn = g_mn - (A^2(u) - 1) U_m U_n
+def unstretched_temporal_metric(metric, u, beta_A=-1.0, sigma=1.0):
+    """Construct the canonical Causal Area Reciprocity matter metric (default sigma=1)
+        g_tilde_mn = -A_loc^2(u) U_m U_n + A_loc^{-2 sigma}(u) Pi_mn
     in the cosmic temporal rest frame U_m = (-sqrt(-g_00), 0, 0, 0), where
-    clock rate scales by A(u) = exp(beta_A u) while spatial rulers g_ij do
-    not stretch. Preserves local Lorentz invariance dl_proper/dtau_proper = c
-    at every point while retaining intermediate temporal depth u(x) along
-    null rays in coordinate time.
+    clock rate scales by A_loc(u) = exp(beta_A u) and local spatial components
+    scale reciprocally by A_loc^{-2 sigma}(u). At canonical sigma=1, local 1+1
+    light-cone phase-space area is preserved (Phi_lens == Phi_dyn, M_lens/M_dyn == 1,
+    and linear gamma_PPN - 1 == 0). Setting sigma=0 recovers the historical
+    lapse-only diagnostic.
     """
     metric = np.asarray(metric, dtype=float).copy()
     if metric.shape != (4, 4) or not np.all(np.isfinite(metric)) or metric[0, 0] >= 0:
         raise ValueError('Valid 4x4 stationary timelike metric required')
-    a2 = float(np.exp(2.0 * float(beta_A) * float(u)))
-    metric[0, 0] *= a2
+    u_val = float(u)
+    b_val = float(beta_A)
+    s_val = float(sigma)
+    metric[0, 0] *= float(np.exp(2.0 * b_val * u_val))
+    if s_val != 0.0:
+        sp_fac = float(np.exp(-2.0 * s_val * b_val * u_val))
+        metric[1:, 1:] *= sp_fac
     return metric
 
 
-def unstretched_refractive_index(u, phi_N_over_c2=0.0, beta_A=-1.0):
+reciprocal_temporal_metric = unstretched_temporal_metric
+
+
+def unstretched_refractive_index(u, phi_N_over_c2=0.0, beta_A=-1.0, sigma=1.0):
     """Effective coordinate refractive index n(x) = c dt / dl along a null
-    ray in the unstretched-space temporal metric:
-        n(x) = exp(-beta_A u(x)) * sqrt((1 - 2 Phi_N/c^2) / (1 + 2 Phi_N/c^2))
-             ~ 1 - 2 Phi_N(x)/c^2 - beta_A u(x).
+    ray in the native temporal-foliation matter metric (default canonical sigma=1):
+        n(x) = exp(-(1 + sigma) * beta_A * u(x))
+               * sqrt((1 - 2 Phi_N/c^2) / (1 + 2 Phi_N/c^2))
+             ~ 1 - 2 Phi_N(x)/c^2 - (1 + sigma) * beta_A * u(x).
+    At canonical sigma=1 and beta_A=-1, n(x) ~ 1 - 2 Phi_N/c^2 + 2 u(x) = 1 - 2 Phi_dyn/c^2.
     """
     u_arr = np.asarray(u, dtype=float)
     phi_arr = np.asarray(phi_N_over_c2, dtype=float)
-    return np.exp(-beta_A * u_arr) * np.sqrt(
+    return np.exp(-(1.0 + float(sigma)) * float(beta_A) * u_arr) * np.sqrt(
         (1.0 - 2.0 * phi_arr) / (1.0 + 2.0 * phi_arr)
     )
+
+
+reciprocal_refractive_index = unstretched_refractive_index
 

@@ -797,7 +797,9 @@ def process_station_rtklib(args):
         dr_filtered = apply_bandpass_filter(dr, SAMPLING_PERIOD_SEC, LOW_PERIOD_SEC, HIGH_PERIOD_SEC)
         
         # --- 2. True Clock Bias Analysis (Time) ---
-        clock_ns = np.array(clock_data[:L]) * 3.33564095  # Convert meters to nanoseconds
+        # $CLK clk1 is already nanoseconds (RTKLIB rtkpos.c:
+        # rtk->sol.dtr[0]*1E9); no meters->ns conversion (issues.md #18).
+        clock_ns = np.array(clock_data[:L])
         bias_filtered = apply_bandpass_filter(clock_ns, SAMPLING_PERIOD_SEC, LOW_PERIOD_SEC, HIGH_PERIOD_SEC)
         
         # --- 3. Clock Drift Analysis (Freq) ---

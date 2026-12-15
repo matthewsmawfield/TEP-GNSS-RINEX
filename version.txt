@@ -1,5 +1,5 @@
-v0.9 (Kathmandu) — 17 October 2026 — Multi-GNSS raw-RINEX harmonic decomposition, dual-frequency ionospheric persistence, and corpus resync
+v0.10 (Kathmandu) — 15 December 2026 — Autocorrelation-adjusted degrees-of-freedom audit and dependence-aware anisotropy inference
 
-- Refined the raw-RINEX SPP analysis across GPS, GLONASS, Galileo, and BeiDou: pure annual harmonic dominance (A_1/A_2 ~ 3.98) phase-locked to perihelion across both hemispheres with equinoctial semiannual artifacts suppressed by >5.5x and orbital coupling persisting under dual-frequency ionospheric removal (r = -0.416, 2.5 sigma)
-- Clarified the terrestrial saturation scale rho_T ~ 20 g/cm^3 and two-branch Solar-System screening consistency in the introduction and methods sections
-- Rolled companion citations forward and synchronized the shared core library
+- Added Bretherton autocorrelation-adjusted effective-degrees-of-freedom and dependence-aware spatial block-bootstrap inference for raw Single Point Positioning directional anisotropy and annual orbital-velocity coupling
+- Confirmed persistence of perihelion-locked annual harmonic dominance over equinoctial semiannual thermal and ionospheric components across four GNSS constellations
+- Aligned standalone chronometric terminology and synchronized cross-paper references

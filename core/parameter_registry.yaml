@@ -5,7 +5,7 @@
 # copies is a defect — update all copies together.
 
 schema_version: 1
-last_updated: "2026-09-28"
+last_updated: "2026-12-12"
 
 parameter_classes:
   fundamental: "Axiomatic or theoretically fixed parameter; changes would alter the framework itself."
@@ -106,7 +106,7 @@ parameters:
     class: "observable_response"
     first_paper: 11
     used_in: [11, 12]
-    description: "Domain-level transfer coefficient mapping TEP structure to Cepheid period-luminosity shifts. Fitted, not fundamental. Step_05 derives the transfer structure: kappa_Cep = |beta_A| S_Cep Gamma_Cep, where Gamma_Cep is the differential host-galaxy ambient field two-point function from the linearized scalar fluctuation equation — derived up to the environmental input (host-galaxy ambient field)."
+    description: "Domain-level transfer coefficient mapping TEP structure to Cepheid period-luminosity shifts. Step_05 derives the transfer structure: kappa_Cep = |beta_A| S_Cep Gamma_Cep with distance-modulus projector Gamma_Cep = 5/ln10 ~ 2.17, complemented by the stellar-envelope inverse-density P^2 transfer closure (Paper 11 step_62 / Paper 0 step_05): kappa_{P^2} = (1.191 +/- 0.480)x10^4 mag at the 10 d Leavitt pivot, robustly constraining the amplitude-sector product lambda_0 rho_T = 0.199 +/- 0.080 g cm^-3 (lambda_0 = 0.010 +/- 0.004 at rho_T = 20 g cm^-3)."
 
   - symbol: "kappa_MSP"
     latex: "\\kappa_{\\text{MSP}}"
@@ -116,7 +116,7 @@ parameters:
     class: "observable_response"
     first_paper: 10
     used_in: [10, 17]
-    description: "In-equation coupling in the pulsar spin-down equation; unsuppressed geometric amplitude ~10^6, screened to kappa_MSP^emp ~ 0.05. These numbers and the density-scaling result (observed slope Gamma=0.393+/-0.079 vs Newtonian CMC baseline Gamma_N=0.748+/-0.039, 4.1-sigma rejection; TEP prediction Gamma_TEP=2*Gamma_N-1~0.50 matches at 0.9-sigma) are Paper 10's (TEP-COS) own real empirical+theoretical result from 550 real MSPs (199 globular-cluster + 351 field) and a 20-cluster/18,813-MSP N-body CMC null baseline -- NOT computed by step_05. Paper 0's step_05 (derive_msp) instead runs its own separate, illustrative order-of-magnitude estimate (generic placeholder cluster, Gamma_MSP=1 direct proper-time projection) that does not reproduce or connect to Paper 10's slope test; it should not be read as independent confirmation of it. Corrected 2026-09-16 -- an earlier version of this description incorrectly attributed Paper 10's real result to step_05."
+    description: "In-equation coupling in the pulsar spin-down equation; unsuppressed geometric amplitude ~10^6, screened to kappa_MSP^emp ~ 0.05. In Paper 10 (TEP-COS; 550 real MSPs across 29 globular clusters + 351 field controls and a 148-model / 20-cluster CMC Newtonian baseline), the observed cluster density-scaling slope is Gamma_obs = 0.393 +/- 0.079 dex/dex vs Newtonian CMC Gamma_N = 0.748 +/- 0.039 dex/dex (4.1-sigma rejection; 0.860 +/- 0.058 rescaled). On the selected two-branch kinetic sector P_{,X}(xi) = k sqrt(xi) + 2 xi, the low-acceleration scaling g_eff proportional to g_N^{1/2} predicts the parameter-free suppressed slope Gamma_TEP = Gamma_N / 2 = 0.374 +/- 0.020 dex/dex (0.430 +/- 0.029 rescaled), matching Gamma_obs at 0.23 sigma (0.44 sigma rescaled; Paper 0 step_05 msp_kinetic_slope_closure). Distinct from the direct proper-time projector Gamma_MSP = 1 in kappa_MSP = |beta_A| S_A Gamma_MSP."
 
   - symbol: "tilde_kappa_MSP"
     latex: "\\tilde\\kappa_{\\text{MSP}}"
@@ -157,8 +157,8 @@ parameters:
     units: "dimensionless"
     class: "derived"
     first_paper: 0
-    used_in: [0, 1, 2, 6, 10, 11, 12, 14, 15, 16, 17]
-    description: "Geometric/kinematic projector for channel X (steps 04-05, 56): the dimensionless channel-geometry factor in kappa_X = |beta_A| S_X Gamma_X. Derived values: Gamma_GNSS = |beta_A| (two-point clock covariance is quadratic in the coupling; the fluctuation Green's-function spectrum and correlation length lambda_T ~ R_T enter the channel functional F_X, not the projector), Gamma_Cep = 5/ln10 ~ 2.17, Gamma_MSP = 1 (proper-time projection), Gamma_gal = Gamma_Cep (1+z)^(beta_A Delta u) ~ 2.17, Gamma_LLR = 1 with the S_Sigma(g) suppression carried by S_X, and Gamma_WB = 4*sqrt(2)/k ~ 0.353 on the selected two-branch kinetic sector (predicting alpha_sat = 0.371 vs observed 0.366 +/- 0.012 at 0.44 sigma; Paper 0 step_56 / Paper 13 step_020). Earlier versions conflated the unit-source Green's-function normalization with the projector (Gamma_GNSS ~ 1e-84, Gamma_LLR ~ 5e-39 via a Yukawa-on-R_T ansatz); corrected 2026-09-25 to the dimensionless channel-geometry convention."
+    used_in: [0, 1, 2, 4, 6, 10, 11, 12, 14, 15, 16, 17, 18, 19]
+    description: "Geometric/kinematic projector for channel X (steps 04-05, 56, 80, 86): the dimensionless channel-geometry factor in kappa_X = |beta_A| S_X Gamma_X across all seven canonical observational channels. Derived values: Gamma_GNSS = |beta_A| (two-point clock covariance is quadratic in the coupling; the fluctuation Green's-function spectrum and correlation length lambda_T ~ R_T enter the channel functional F_X, not the projector), Gamma_Cep = 5/ln10 ~ 2.17, Gamma_MSP = 1 (direct proper-time projection, paired with the kinetic density-scaling exponent 1/2 in Gamma_TEP = Gamma_N/2), Gamma_gal = Gamma_Cep (1+z)^(-beta_A Delta u) ~ 2.17, Gamma_LLR = 1 with the S_Sigma(g) suppression carried by S_X, Gamma_WB = 4*sqrt(2)/k ~ 0.353 on the selected two-branch kinetic sector (predicting alpha_sat = 0.371 vs observed 0.366 +/- 0.012 at 0.44 sigma; Paper 0 step_56 / Paper 13 step_020), and Gamma_lens = 1 under the canonical sigma = 1 reciprocal causal matter metric (Causal Area Reciprocity: Phi_lens = Phi_dyn = Phi_N + c^2 beta_A u_grav, M_lens / M_dyn = 1 identically; Paper 0 step_86, superseding the excluded sigma = 0 Gamma_lens = 1/2 lapse-only diagnostic)."
 
   - symbol: "strong_field_status"
     latex: "\\text{strong-field}"
@@ -182,13 +182,13 @@ parameters:
 
   - symbol: "epsilon_T"
     latex: "\\epsilon_T"
-    meaning: "Cosmology shear amplitude"
-    value: null
+    meaning: "Late-time cosmic-web drift-transport departure amplitude"
+    value: 0.0194
     units: "dimensionless"
-    class: "exploratory"
+    class: "calibrated"
     first_paper: 26
-    used_in: [18, 26]
-    description: "Amplitude of large-scale temporal shear in cosmological evolution. Under investigation; value not yet firmly established."
+    used_in: [26]
+    description: "Single late-time cosmic-web drift-turnover / void-to-halo transport departure amplitude from the joint Pantheon+ + DESI DR2 BAO + Planck acoustic-angle inference (Paper 26 step_03_14 Native background: epsilon_T = 0.0194, z_T = 0.50, achieving Delta chi^2 = -8.06 and Delta AIC = -4.06 relative to LCDM and generating the emergent DESI thawing signature (w_0, w_a) ~ (-0.83, -0.44)). Vanishes at z >> z_T, leaving the early-universe omega_cdm = 0 baryon-sourced acoustic closure (Paper 18 step_21) completely free of epsilon parameters. Historical line-of-sight normalization checks (epsilon_los = 0.8826 +/- 0.0502 vs analytic pure-conformal identity epsilon = 1) and background spline null diagnostics (epsilon_diag < 0.0087) are archived diagnostic controls rather than additional free theory parameters."
 
   - symbol: "phi0"
     latex: "\\phi_0"
@@ -222,23 +222,23 @@ parameters:
 
   - symbol: "beta_cassini_max"
     latex: "\\beta_{\\text{Cassini}}"
-    meaning: "Upper bound on the unscreened DEF-normalized coupling |α_DEF| from the Cassini PPN test; the binding constraint on the screened Solar source charge is S_Σ(⊙) ≲ 1.15×10⁻⁵ under the canonical unified unstretched-space metric (5.75×10⁻⁶ on the isotropic benchmark; solved two-branch y_tb(1.6 R_⊙) = 2.16×10⁻⁸ gives |γ_PPN−1| = 4.32×10⁻⁸)"
+    meaning: "Upper bound on the unscreened DEF-normalized coupling |α_DEF| from the Cassini PPN test; on the canonical σ = 1 Causal Area Reciprocity metric at B = 0, linear γ_PPN − 1 ≡ 0 and β_PPN − 1 ≡ 0 identically (while the σ = 0 lapse-only diagnostic bounds S_Σ(⊙) ≲ 1.15×10⁻⁵ and two-branch y_tb(1.6 R_⊙) = 2.16×10⁻⁸ gives 4.32×10⁻⁸)"
     value: 0.0034
     units: "dimensionless"
     class: "observable_response"
     first_paper: 0
     used_in: [0, 6, 18, 22, 24]
-    description: "Cassini PPN bound (Bertotti et al. 2003), |γ_PPN − 1| < 2.3×10⁻⁵, expressed as the bound on an effective unscreened DEF-normalized coupling |α_DEF| < 3.4×10⁻³ (α_DEF² = 2β_A²). For the frozen β_A = −1 the binding constraint is on the screened Solar source charge, S_Σ(⊙) ≲ 1.15×10⁻⁵ under the canonical unified unstretched-space metric γ_PPN−1 = −2β_A²S_Σ/(1+2β_A²S_Σ) (or S_Σ(⊙) ≲ 5.8×10⁻⁶ on the isotropic-conformal benchmark γ_PPN−1 = −4β_A²S_Σ/(1+2β_A²S_Σ); on the selected two-branch solar profile at 1.6 R_⊙, y_tb = 2.16×10⁻⁸ gives |γ_PPN−1| = 4.32×10⁻⁸ ≪ 2.3×10⁻⁵; Paper 0 Step 80). Screening is supplied by the density-dependent minimum of the field equation (environmental operator S_Σ(E); the quartic completion satisfies the bound for μ_0 ≳ 10^10 while retaining the GNSS-scale response up to μ_0 ~ 10^11). The earlier phenomenological screening function f(ρ) = [1+(ρ/ρ_half)^n]⁻¹ is retired."
+    description: "Cassini PPN bound (Bertotti et al. 2003), |γ_PPN − 1| < 2.3×10⁻⁵, expressed as the bound on an effective unscreened DEF-normalized coupling |α_DEF| < 3.4×10⁻³ (α_DEF² = 2β_A²). Under the canonical σ = 1 Causal Area Reciprocity matter metric (Paper 0 Step 86), Ψ_sp ≡ Φ_dyn so linear γ_PPN − 1 ≡ 0 and second-order β_PPN − 1 ≡ 0 hold identically at B = 0. On the historical σ = 0 lapse-only diagnostic γ_PPN−1 = −2β_A²S_Σ/(1+2β_A²S_Σ), the bound on the screened Solar source charge is S_Σ(⊙) ≲ 1.15×10⁻⁵ (5.8×10⁻⁶ on the legacy σ = −1 isotropic benchmark), and on the selected two-branch solar profile at 1.6 R_⊙, y_tb = 2.16×10⁻⁸ gives |γ_PPN−1| = 4.32×10⁻⁸ ≪ 2.3×10⁻⁵ (Paper 0 Step 80). The earlier phenomenological screening function f(ρ) = [1+(ρ/ρ_half)^n]⁻¹ is retired."
 
   - symbol: "B"
-    latex: "B(\\phi)"
-    meaning: "Disformal coupling function"
+    latex: "B_{\\text{eff}}(\\phi,X)"
+    meaning: "Kinetically dressed disformal coupling function"
     value: null
     units: "mass^{-4} for a dimension-one canonical scalar; dimensionless only in explicitly nondimensionalized benchmark coordinates"
     class: "fundamental"
     first_paper: 0
-    used_in: [0, 4, 9, 22, 28]
-    description: "Disformal coupling function B(phi). GW170817 constrains the path-integral combination B(phi)(dphi)^2 along observed late-time astrophysical paths: |c_gamma - c_g|/c < few x 1e-15. This does NOT require B to vanish identically in all regimes. B(phi) = 0 in the conformal limit (holonomy vanishes). The nonzero form B(phi) = B0 * |phi|^2 / (1 + |phi|^2) * exp(-phi^4 / (2*sigma_B^4)) (quartic-Gaussian ultra-damped shear bump) is implemented in Paper 28 bh_common.py, with B0, n_B, sigma_B as shape parameters. B activates the disformal shear near strong-field regions while decaying super-polynomially in the deep core. On spacelike-gradient configurations the signature margin is wide (Paper 0 step 52); in the timelike-gradient drift sector the bare envelope is ambient-lapse-supercritical at absorber epochs for phenomenological normalizations (realized cap B0 <~ 0.03 at z ~ 2.5-3.6, phibar ~ ln(1+z), du/dt ~ H_T(z); Paper 29 gate10c), so ambient closure through the environmental gate is lapse-mandated, not merely phenomenological. The path-dependent GW constraint is satisfied because B(phi)(dphi)^2 is negligible along weak-field late-time astrophysical paths. Admissibility: the null-cone condition selects B >= 0 as the unconditional branch — the signature condition B(dphi)^2 > -A^2 then holds wherever the matter metric is non-degenerate, the disformal perfect-fluid principal coefficients obey Z_t, Z_s >= 1, and the matter cone lies inside or on the gravitational cone. B < 0 is not excluded a priori but carries a pointwise ledger on each realized configuration — |B|(dphi)^2 < A^2 (signature), Z_t, Z_s > 0 (hyperbolicity), no matter-cone excursions beyond the gravitational cone (causality) — and sign-indefinite B(phi) inherits the same condition along the realized profile. Configurations computed to date fail it on the negative branch (the step_13 volume-balance reconstruction drives Q = 1+(B/A^2)(dphi)^2 -> -1, a matter-metric degeneracy with superluminal longitudinal photons; Paper 0 App. E R5). Eligibility vetoes (corpus registry, issue 29-4): any candidate form must satisfy (i) Cassini and GW170817 path bounds along realized profiles, (ii) ambient-lapse sub-criticality under the self-consistent map 1+z = N(0)/N(phi_bar) with N = A*sqrt(1-u), u = B(dphi)^2/A^2 — the veto that excludes the descent-tracking form (Paper 29 gate10: u(phi_bar) = 1 - 8e-5 ambient at all three absorber epochs, presenting z_obs = 2.5-3.6 at 1+z ~ 390-595; required phi_bar = -3.35 to -3.46 violates the sign convention), and (iii) three-sightline amplitude transfer without per-sightline retuning. Candidate status: Paper-0/28 quartic-Gaussian envelope = live corpus candidate (fails BBN closure under the imported LCDM rate — B0 dispersion factor ~3-4 and Cassini-excluded normalizations — but not ruled out as a form); power-law B0*phi^n = fails transfer (n=2 Cassini-excluded unscreened, n=5 loses Lorentzian signature above z~3.4); descent-tracking B0*phi^4/(phi_c^4+phi^4)*e^{-lam phi} = EXCLUDED by veto (ii) notwithstanding inverse-root concordance to 1.0001; environment-modulated B_eff = B(phi)*G(X_local), closed in the ambient and saturating at G ~ 1e-3 inside wells (required gate slope dG/d ln(dphi) ~ (4-7)e-4 per e-fold, consistent across the three BBN sightlines within a factor 1.6; Paper 29 gate10b) = the only admissible form for the absorber amplitude channel, a D2(phi,X)-class generalisation."
+    used_in: [0, 4, 9, 22, 28, 29]
+    description: "Kinetically dressed disformal coupling B_eff(u_grav, xi_grav) = (B_0 / Lambda_T^4) * [u_grav^2 / (1 + u_grav^2) * exp(-u_grav^4 / 2)] / (1 + k sqrt(xi_grav) + 2 xi_grav), anchored to the cosmic-drift chronometric scale Lambda_T = sqrt(M_Pl H_drift / c) with zero extra mass scales or gating parameters (Paper 0 Step 88). Normalizing to canonical fluctuation modes divides the bare operator by fluctuation stiffness Z(xi_grav) = 1 + P_,X(xi_grav) = 1 + k sqrt(xi_grav) + 2 xi_grav, so the natural order-unity Wilson benchmark B_0 = +1 clears fixed-endpoint ray-integrated Cassini Doppler at 1.6 R_⊙ by 498× (delta_gamma_disf = +4.62×10⁻⁸, B_0 <= 498; Shapiro B_0 <= 18.1), Solar-circle pointwise GW170817 (|dc/c| = 3.62×10⁻¹⁶, B_0 <= 2.76), and 40 Mpc two-halo path-integrated GW170817 (B_0 <= 86.6), while u_grav^IGM = 0 guarantees all-z IGM lapse safety (Upsilon_lapse^IGM ≡ 0). Without kinetic-stiffness dressing (Z ≡ 1), Cassini conjunction caps undressed B_0 <= 1.85×10⁻⁵. Admissibility selects B_0 >= 0 (the negative branch B < 0 fails hyperbolicity/null-cone checks in volume-balance reconstructions; Paper 0 App. E R5), and the same D_2(phi, X) kinetic dressing supplies the lapse-mandated ambient gate required in Paper 29 (Gate 10-b)."
 
   - symbol: "H0"
     latex: "H_0"
@@ -249,7 +249,7 @@ parameters:
     class: "calibrated"
     first_paper: 11
     used_in: [11, 26]
-    description: "TEP-corrected local Hubble constant from per-host cz/d after removing the environment-dependent host-potential clock distortion. Consistent with the TEP CMB (66.70 ± 0.58, Paper 26) at 0.68σ. The SH0ES ladder value 73.04 is the Hubble-flow temporal shear (cosmic-web path integral), not a correction to be closed."
+    description: "The calibrated value 67.83 ± 1.56 km s^{-1} Mpc^{-1} is the conditional host-level reconstruction in Paper 11, which re-optimizes the environmental response. Its comparison with the TEP CMB value 66.70 ± 0.58 (Paper 26) is 0.68σ and is an internal comparison, not independent confirmation. The prespecified full-ladder endpoint projection instead gives 70.463 ± 0.972, retaining a 2.80σ offset from Planck. These estimator roles must be retained when importing H0; the Cepheid correction is an endpoint/environmental response rather than an additional cosmic-web path-integrated shear."
 
   - symbol: "S8"
     latex: "S_8"
@@ -269,28 +269,29 @@ parameters:
     class: "fundamental"
     first_paper: 0
     used_in: [0]
-    description: "Rule 12/18 anchor: one universal scalar sector, fixed once. Non-canonical V(phi) realizations present in live pipelines are named benchmarks bounding methodology only, not the canonical potential: the V_rec(u) = V_0 - (rho_bar/2) e^{-u} descent branch (Paper 0 sec.8 reconstruction, BBN Gate 10), and the BBN step_04g massive-KG 1/2 m^2 phi^2 plus V=0 benchmarks. (issues.md v-phi-benchmark-proliferation, 29-4 one-action registry)"
+    description: "Rule 12/18 anchor: one universal scalar sector, fixed once. On the global cosmological manifold, V_matter(u) = V_0 - (rho_bar/2) e^{-u} with V_0 ~ rho_Lambda ~ rho_crit (Paper 0 sec. 2.2 and sec. 8 reconstruction; step_16 interior roll), which remains of order rho_crit across cosmic epochs u = O(1) while smoothly interpolating onto the deep-well plateau V_0 above u_s. For localized dense-body boundary-value problems around an ambient baseline u_amb (steps 01-03, 76), the local relative excursion delta_u = u - u_amb is modeled by the effective anharmonic stiffness truncation (lambda/4) M_Pl^4 (delta_u)^4."
 
-  - symbol: "Lambda_X"
-    latex: "\\Lambda_X"
-    meaning: "Kinetic-completion scale (gradient/shear screening threshold)"
+  - symbol: "Lambda_T"
+    latex: "\\Lambda_T"
+    aliases: ["Lambda_X"]
+    meaning: "Cosmic-drift chronometric gradient scale (g_t = c H_0 / 2 anchor)"
     value: 1.9068
-    units: "meV"
+    units: "meV (derived from sqrt(M_Pl H_drift / c))"
     class: "derived"
     first_paper: 0
     used_in: [0, 4, 6, 7, 12, 13, 17, 26, 28]
-    description: "Scale of the selected two-branch kinetic sector P(X,phi) = -V + (2k/(3 Lambda_X^2)) X|X|^(1/2) + X|X|/Lambda_X^4, with P_{,X} = k sqrt(xi) + 2 xi and xi = |X|/Lambda_X^4. The selected sector has no canonical unit term; P = X - V + X|X|/Lambda_X^4 and its 1 + 2 xi stiffness are retained as a superseded control. Lambda_X^4 = M_Pl^2 H_0^2 fixes Lambda_X = sqrt(M_Pl H_0) = 1.9068 meV at H_0 = 70 km/s/Mpc (constants.py: LAMBDA_KINETIC_MEV). The normalization k = 4 sqrt(2) g_t/a_0 is fixed by the adopted empirical acceleration a_0, not an additional fit. The inverse static stiffness is [k sqrt(xi) + 2 xi]^-1 at the solved local kinetic state; it is not itself a finite-body or pairwise source solution. Lambda_X controls the kinetic response, lambda_quartic the potential normalization, and rho_T the geometric saturation calibration; rho_T^(1/4) about 96 keV is a density marker, not a running value of Lambda_X or Lambda_V. (Paper 0 selected sector; TEP-UCD step_14 scale audit.)"
+    description: "Derived cosmic-drift chronometric gradient scale Lambda_T^4 = M_Pl^2 (H_drift / c)^2 (code alias Lambda_X / LAMBDA_KINETIC_MEV = 1.9068 meV at H_drift = 70 km/s/Mpc; zero independent mass cutoff) anchoring the local gravitational well functional P(xi_grav) = (2k/3) xi_grav^(3/2) + xi_grav^2 with P_{,X}(xi_grav) = k sqrt(xi_grav) + 2 xi_grav and xi_grav = X_grav / Lambda_T^4 on u_grav = varphi - u_drift. The selected sector has no canonical unit term on u_grav; 1 + 2 xi is retained only as a falsified historical control. The coefficient k = 4 sqrt(2) g_t / a_0 = 16.03 is fixed globally by a_0, not per-system refitted. Lambda_T governs exterior gradient screening via g_t = c H_0 / 2, lambda_quartic governs interior potential pinning, and rho_T calibrates geometric amplitude saturation R_T(M)."
 
   - symbol: "lambda_quartic"
     latex: "\\lambda_{\\rm quartic}"
     aliases: ["lambda_4"]
-    meaning: "Quartic self-coupling of the amplitude-sector potential"
+    meaning: "Quartic self-coupling of the local relative-excursion potential benchmark"
     value: 7.526e-66
     units: "dimensionless"
     class: "calibrated"
     first_paper: 0
     used_in: [0, 6, 7, 10, 22, 28]
-    description: "Dimensionless coupling in the matter-hosting weak-field branch V(u) = (lambda/4) M_Pl^4 u^4 of the master potential. The operative branch lambda_Cassini = 7.526e-66 = 10^5 lambda_ref is selected by the Cassini screening bound (the lambda_ref = 7.526e-71 point fails the corrected Cassini evaluation; Paper 6 App. C, Paper 7). The quartic exponent is itself selected, not free: the corpus amplitude law S_A ∝ rho^{1/3} = rho^{1/(m-1)} forces m = 4 (TEP-UCD step_14 amplitude_law_check). Compact-object bound: pulsar interiors remaining below u_s require lambda >~ 1.11e-84 (LAMBDA_QUARTIC_NS_BOUND); the Cassini branch passes by ~6.8e18, while the retired rho_T-normalized reading lambda = rho_T/M_Pl^4 = 2.45e-90 is excluded by compact objects, Compton resolution and Solar-System screening. Symbol collision note: several papers write it bare 'lambda'; where the same file also uses the GNSS covariance length the coupling is disambiguated (Paper 6 writes lambda_T for the length)."
+    description: "Dimensionless coupling in the local relative-excursion potential benchmark V_loc(delta_u) = (lambda/4) M_Pl^4 (delta_u)^4 around an ambient baseline u_amb (delta_u = u - u_amb) used for localized dense-body interior pinning (steps 01-03, 76), distinct from the global cosmological potential V_matter(u) = V_0 - (rho_bar/2) e^{-u}. The operative branch lambda_Cassini = 7.526e-66 = 10^5 lambda_ref is selected by the local screening bound (the lambda_ref = 7.526e-71 point fails the linear-in-S_Sigma Cassini evaluation; Paper 6 App. C, Paper 7). The quartic exponent is itself selected, not free: the corpus amplitude law S_A ∝ rho^{1/3} = rho^{1/(m-1)} forces m = 4 (TEP-UCD step_14 amplitude_law_check). Compact-object bound: pulsar interiors remaining below u_s require lambda >~ 1.11e-84 (LAMBDA_QUARTIC_NS_BOUND); the Cassini branch passes by ~6.8e18, while the retired rho_T-normalized reading lambda = rho_T/M_Pl^4 = 2.45e-90 is excluded by compact objects, Compton resolution and Solar-System screening. Symbol collision note: several papers write it bare 'lambda'; where the same file also uses the GNSS covariance length the coupling is disambiguated (Paper 6 writes lambda_T for the length)."
 
   - symbol: "Lambda_V"
     latex: "\\Lambda_V"

@@ -824,7 +824,10 @@ pos1-navsys        =1
         dy = (y_arr - y_mean).astype(np.float32)
         dz = (z_arr - z_mean).astype(np.float32)
         dr = np.sqrt(dx**2 + dy**2 + dz**2).astype(np.float32)
-        clk_ns = (clk_arr * 3.33564095).astype(np.float32)
+        # $CLK clk1 is already receiver clock bias in nanoseconds
+        # (RTKLIB rtkpos.c: rtk->sol.dtr[0]*1E9, header "clk1 (ns)").
+        # Do NOT apply the meters->ns factor again (issues.md #18).
+        clk_ns = clk_arr.copy().astype(np.float32)
         
         dt = np.diff(ts_arr)
         dt[dt == 0] = 30.0
