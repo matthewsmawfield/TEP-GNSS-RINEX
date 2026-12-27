@@ -104,51 +104,51 @@ python scripts/steps/step_2_0_raw_spp_analysis.py
 <h3>8.4 Key Parameters</h3>
 
 <table>
-    <tr>
-        <th>Parameter</th>
-        <th>Value</th>
-        <th>Description</th>
-    </tr>
-    <tr>
-        <td><code>SAMPLING_PERIOD_SEC</code></td>
-        <td>300</td>
-        <td>Analysis processing interval (5 min)</td>
-    </tr>
-    <tr>
-        <td><code>TEP_BAND_LOW_HZ</code></td>
-        <td>10×10⁻⁶</td>
-        <td>Low frequency cutoff (28 hours)</td>
-    </tr>
-    <tr>
-        <td><code>TEP_BAND_HIGH_HZ</code></td>
-        <td>500×10⁻⁶</td>
-        <td>High frequency cutoff (33 minutes)</td>
-    </tr>
-    <tr>
-        <td><code>MIN_DISTANCE_KM</code></td>
-        <td>50</td>
-        <td>Minimum station separation</td>
-    </tr>
-    <tr>
-        <td><code>MAX_DISTANCE_KM</code></td>
-        <td>13,000</td>
-        <td>Maximum station separation</td>
-    </tr>
-    <tr>
-        <td><code>N_BINS</code></td>
-        <td>40</td>
-        <td>Number of distance bins</td>
-    </tr>
-    <tr>
-        <td><code>MIN_BIN_COUNT</code></td>
-        <td>10</td>
-        <td>Minimum pairs per bin</td>
-    </tr>
-    <tr>
-        <td><code>NOISE_THRESHOLD_NS</code></td>
-        <td>50</td>
-        <td>Station quality filter</td>
-    </tr>
+ <tr>
+ <th>Parameter</th>
+ <th>Value</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td><code>SAMPLING_PERIOD_SEC</code></td>
+ <td>300</td>
+ <td>Analysis processing interval (5 min)</td>
+ </tr>
+ <tr>
+ <td><code>TEP_BAND_LOW_HZ</code></td>
+ <td>10×10⁻⁶</td>
+ <td>Low frequency cutoff (28 hours)</td>
+ </tr>
+ <tr>
+ <td><code>TEP_BAND_HIGH_HZ</code></td>
+ <td>500×10⁻⁶</td>
+ <td>High frequency cutoff (33 minutes)</td>
+ </tr>
+ <tr>
+ <td><code>MIN_DISTANCE_KM</code></td>
+ <td>50</td>
+ <td>Minimum station separation</td>
+ </tr>
+ <tr>
+ <td><code>MAX_DISTANCE_KM</code></td>
+ <td>13,000</td>
+ <td>Maximum station separation</td>
+ </tr>
+ <tr>
+ <td><code>N_BINS</code></td>
+ <td>40</td>
+ <td>Number of distance bins</td>
+ </tr>
+ <tr>
+ <td><code>MIN_BIN_COUNT</code></td>
+ <td>10</td>
+ <td>Minimum pairs per bin</td>
+ </tr>
+ <tr>
+ <td><code>NOISE_THRESHOLD_NS</code></td>
+ <td>50</td>
+ <td>Station quality filter</td>
+ </tr>
 </table>
 
 <h3>8.5 Dependencies</h3>
@@ -169,9 +169,9 @@ requests>=2.28.0
 <h4>8.5.2 External Software</h4>
 
 <ul>
-    <li>RTKLIB (rtklibexplorer fork): pinned commit <code>b28b5ac55018f17d352b59bb73bb0951888885cb</code> (<code>v2.5.0-51-gb28b5ac</code>, <a href="https://github.com/rtklibexplorer/RTKLIB">github.com/rtklibexplorer/RTKLIB</a>) — the exact solver version that produced the archived results in this paper</li>
-    <li>Python: 3.10 or later</li>
-    <li>Node.js: 18+ (for site building only)</li>
+ <li>RTKLIB (rtklibexplorer fork): pinned commit <code>b28b5ac55018f17d352b59bb73bb0951888885cb</code> (<code>v2.5.0-51-gb28b5ac</code>, <a href="https://github.com/rtklibexplorer/RTKLIB">github.com/rtklibexplorer/RTKLIB</a>) — the exact solver version that produced the archived results in this paper</li>
+ <li>Python: 3.10 or later</li>
+ <li>Node.js: 18+ (for site building only)</li>
 </ul>
 
 <h3>8.6 Output Files</h3>
@@ -205,24 +205,24 @@ requests>=2.28.0
 
 <p>Generated figures are saved to <code>results/figures/</code>:</p>
 <ul>
-    <li><code>step_2_0_clock_bias.png</code> — Clock bias coherence vs distance</li>
-    <li><code>step_2_0_clock_drift.png</code> — Clock drift coherence vs distance</li>
-    <li><code>step_2_0_pos_jitter.png</code> — Position jitter coherence vs distance</li>
-    <li><code>step_2_0_clock_bias_all_stations.png</code> — Per-station clock-bias coherence panels (all-stations and optimal-100 variants)</li>
+ <li><code>step_2_0_clock_bias.png</code> — Clock bias coherence vs distance</li>
+ <li><code>step_2_0_clock_drift.png</code> — Clock drift coherence vs distance</li>
+ <li><code>step_2_0_pos_jitter.png</code> — Position jitter coherence vs distance</li>
+ <li><code>step_2_0_clock_bias_all_stations.png</code> — Per-station clock-bias coherence panels (all-stations and optimal-100 variants)</li>
 </ul>
 
 <h3>8.7 Quick Start</h3>
 
 <div class="experimental-section">
-    <h4>Reproduce in 5 Steps</h4>
-    <ol>
-        <li>Clone the repository: <code>git clone https://github.com/matthewsmawfield/TEP-GNSS-RINEX</code></li>
-        <li>Install dependencies: <code>pip install -r requirements.txt</code></li>
-        <li>Install RTKLIB and ensure <code>rnx2rtkp</code> is in PATH</li>
-        <li>Run data acquisition: <code>python scripts/steps/step_1_0_data_acquisition.py</code></li>
-        <li>Run analysis: <code>python scripts/steps/step_2_0_raw_spp_analysis.py</code></li>
-    </ol>
-    <p>Results will be generated in <code>results/outputs/</code> and <code>results/figures/</code>.</p>
+ <h4>Reproduce in 5 Steps</h4>
+ <ol>
+ <li>Clone the repository: <code>git clone https://github.com/matthewsmawfield/TEP-GNSS-RINEX</code></li>
+ <li>Install dependencies: <code>pip install -r requirements.txt</code></li>
+ <li>Install RTKLIB and ensure <code>rnx2rtkp</code> is in PATH</li>
+ <li>Run data acquisition: <code>python scripts/steps/step_1_0_data_acquisition.py</code></li>
+ <li>Run analysis: <code>python scripts/steps/step_2_0_raw_spp_analysis.py</code></li>
+ </ol>
+ <p>Results will be generated in <code>results/outputs/</code> and <code>results/figures/</code>.</p>
 </div>
 
 <h3>8.8 Citation</h3>

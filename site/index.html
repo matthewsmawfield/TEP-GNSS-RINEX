@@ -71,7 +71,7 @@
     <link rel="alternate" href="https://mlsmawfield.com/tep/gnss-iii/">
     
     <!-- Alternate PDF Version (for Google Scholar) -->
-    <link rel="alternate" type="application/pdf" title="Global Time Echoes: Raw RINEX Consistency Test" href="https://mlsmawfield.com/tep/gnss-iii/public/docs/B3-TEP-GNSS-RINEX-v0.10-Kathmandu.pdf">
+    <link rel="alternate" type="application/pdf" title="Global Time Echoes: Raw RINEX Consistency Test" href="https://mlsmawfield.com/tep/gnss-iii/public/docs/B3-TEP-GNSS-RINEX-v0.11-Kathmandu.pdf">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="article">
@@ -87,8 +87,8 @@
     <meta property="og:site_name" content="TEP-GNSS-RINEX">
     <meta property="article:author" content="Matthew Lukin Smawfield">
     <meta property="article:published_time" content="2025-12-09T00:00:00Z">
-    <meta property="article:modified_time" content="2026-12-15T00:00:00Z">
-    <meta property="og:updated_time" content="2026-12-15T00:00:00Z">
+    <meta property="article:modified_time" content="2026-12-27T00:00:00Z">
+    <meta property="og:updated_time" content="2026-12-27T00:00:00Z">
     <meta property="article:section" content="Physics">
     <meta property="article:tag" content="GNSS">
     <meta property="article:tag" content="RINEX">
@@ -127,7 +127,7 @@
     <meta name="citation_online_date" content="2025/12/09">
     <meta name="citation_journal_title" content="Preprint">
     <meta name="citation_doi" content="10.5281/zenodo.17860166">
-    <meta name="citation_pdf_url" content="https://mlsmawfield.com/tep/gnss-iii/public/docs/B3-TEP-GNSS-RINEX-v0.10-Kathmandu.pdf">
+    <meta name="citation_pdf_url" content="https://mlsmawfield.com/tep/gnss-iii/public/docs/B3-TEP-GNSS-RINEX-v0.11-Kathmandu.pdf">
     <meta name="citation_keywords" content="Temporal Equivalence Principle; GNSS; RINEX; Raw Observations; SPP; clock synchronization; empirical validation; pseudorange; carrier phase; geodesy; satellite navigation; independent confirmation; relativistic effects; modified gravity">
     <meta name="citation_abstract_html_url" content="https://mlsmawfield.com/tep/gnss-iii/">
     <meta name="citation_fulltext_html_url" content="https://mlsmawfield.com/tep/gnss-iii/">
@@ -212,6 +212,7 @@
     <script>
         window.MathJax = {
             tex: {
+                tags: 'all',
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
                 displayMath: [['$$', '$$'], ['\\[', '\\]']],
                 processEscapes: true,
@@ -772,6 +773,34 @@
                 break-after: avoid;
             }
         }
+    
+        /* TEP-STD-EQUATION-BOX */
+        .equation, pre.equation, p.equation {
+            position: relative;
+            text-align: center;
+            margin: 18px 0;
+            padding: 12px 18px;
+            background-color: rgba(28, 46, 74, 0.035);
+            border: 1px solid rgba(28, 46, 74, 0.12);
+            border-radius: 4px;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-x: auto;
+            overflow-y: hidden;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .equation mjx-container[display="true"] {
+            margin: 0 !important;
+            max-width: 100%;
+        }
+        @media print {
+            .equation, pre.equation, p.equation {
+                overflow: visible !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+        }
     </style>
   </head>
 <body>
@@ -779,9 +808,9 @@
         <img src="public/image.webp" alt="Global Time Echoes: Conceptual Visualization of Temporal Correlations" class="header-image">
         <h1 class="title">Global Time Echoes: Raw RINEX Consistency Test</h1>
         <div class="author">Matthew Lukin Smawfield</div>
-        <div class="version">Version: v0.10 (Kathmandu)</div>
-        <div class="date">First published: 9 December 2025 · Last updated: 15 December 2026</div>
-        <div class="doi">DOI: <a href="https://doi.org/10.5281/zenodo.17860166">10.5281/zenodo.17860166</a><a class="pdf-link no-print" href="public/docs/B3-TEP-GNSS-RINEX-v0.10-Kathmandu.pdf" aria-label="Download PDF (v0.9)" title="Download PDF (v0.9)">
+        <div class="version">Version: v0.11 (Kathmandu)</div>
+        <div class="date">First published: 9 December 2025 · Last updated: 27 December 2026</div>
+        <div class="doi">DOI: <a href="https://doi.org/10.5281/zenodo.17860166">10.5281/zenodo.17860166</a><a class="pdf-link no-print" href="public/docs/B3-TEP-GNSS-RINEX-v0.11-Kathmandu.pdf" aria-label="Download PDF (v0.9)" title="Download PDF (v0.9)">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
                 <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
             </svg>
@@ -903,9 +932,56 @@
         
         // Change title for PDF filename when printing
         const originalTitle = document.title;
-        const pdfTitle = 'B3-TEP-GNSS-RINEX-v0.9-Kathmandu';
+        const pdfTitle = 'B3-TEP-GNSS-RINEX-v0.11-Kathmandu';
         window.addEventListener('beforeprint', () => { document.title = pdfTitle; });
         window.addEventListener('afterprint', () => { document.title = originalTitle; });
     </script>
-  </body>
+  
+    <script>
+    /* TEP-FIT-WIDE-EQUATIONS */
+    (function() {
+        function fitWideEquations() {
+            var boxes = document.querySelectorAll('.equation');
+            for (var i = 0; i < boxes.length; i++) {
+                var box = boxes[i];
+                var mjx = box.querySelector('mjx-container[display="true"]');
+                if (!mjx) continue;
+                mjx.style.fontSize = '';
+                var cs = window.getComputedStyle(box);
+                var pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+                var avail = box.clientWidth - pad - 8;
+                var inner = mjx.querySelector('mjx-math, svg') || mjx;
+                var w = inner.getBoundingClientRect().width;
+                if (avail > 100 && w > avail) {
+                    var pct = Math.max(68, Math.floor((avail / w) * 990) / 10);
+                    mjx.style.fontSize = pct + '%';
+                }
+            }
+        }
+        window.tepFitWideEquations = fitWideEquations;
+        function scheduleFit() {
+            if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+                window.MathJax.startup.promise.then(function() {
+                    fitWideEquations();
+                    setTimeout(fitWideEquations, 300);
+                });
+            } else {
+                setTimeout(fitWideEquations, 600);
+            }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', scheduleFit);
+        } else {
+            scheduleFit();
+        }
+        window.addEventListener('load', scheduleFit);
+        window.addEventListener('resize', fitWideEquations);
+        window.addEventListener('beforeprint', fitWideEquations);
+        if (window.matchMedia) {
+            var mql = window.matchMedia('print');
+            if (mql.addEventListener) mql.addEventListener('change', fitWideEquations);
+        }
+    })();
+    </script>
+</body>
 </html>

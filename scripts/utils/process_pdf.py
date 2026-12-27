@@ -139,7 +139,7 @@ def build_metadata(cff_data):
     metadata = {
         'Title': title,
         'Author': author_name,
-        'Creator': author_name,
+        'PDF:Creator': author_name,
         'Subject': abstract,
         'Keywords': keywords,
         'Producer': producer_label,

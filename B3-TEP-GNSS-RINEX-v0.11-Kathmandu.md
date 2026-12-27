@@ -1,7 +1,7 @@
 # Global Time Echoes: Raw RINEX Consistency Test
 **Matthew Lukin Smawfield**
-Version: v0.10 (Kathmandu)
-First published: 9 December 2025 · Last updated: 15 December 2026
+Version: v0.11 (Kathmandu)
+First published: 9 December 2025 · Last updated: 27 December 2026
 DOI: 10.5281/zenodo.17860166
 
 ---
@@ -111,7 +111,7 @@ Related: [Paper 1 (Multi-Center)](https://mlsmawfield.com/tep/gnss-i/) · [Paper
 The Temporal Equivalence Principle (TEP) represents a proposed extension to
 the foundations of General Relativity, positing a fundamental coupling
 between spatial and temporal fluctuations in geodetic measurements.
-Formulated within a Bi-Metric Geometry framework (TEP v0.19, Jakarta;
+Formulated within a Bi-Metric Geometry framework (TEP, Jakarta;
 Smawfield, 2025) where matter and clocks couple universally to the canonical causal metric $\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}+B_{\rm eff}(u_{\rm grav},\xi_{\rm grav})\bigl[\nabla_\mu\phi\nabla_\nu\phi-(U\cdot\nabla\phi)^2 U_\mu U_\nu\bigr]$ ($U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}$, $\Pi_{\mu\nu}=g_{\mu\nu}+U_\mu U_\nu$; Paper 0, §2.2), the theory employs continuous geometric screening rather
 than discrete thin-shell approximations: the scalar time field exhibits a
 spatially varying Temporal Topology. The spatial profile of the conformal time field manifests as synchronized fluctuations in
@@ -333,9 +333,9 @@ The `dynamic:50` filter applies strict per-file quality thresholds:
 ```
 
 for each RINEX file:
-    if clock_bias_std $\lt$ 50 ns AND
-       max_jump $\lt$ 500 ns AND
-       total_range $\lt$ 5000 ns:
+    if clock_bias_std < 50 ns AND
+       max_jump < 500 ns AND
+       total_range < 5000 ns:
         include in analysis
     else:
         exclude (noisy day for this station)
@@ -350,28 +350,23 @@ This strict quality filtering passes 316,497 high-quality daily files from ~400 
 
 The processing chain transforms raw GNSS observations into signal detection results:
 
+```mermaid
 flowchart LR
-A[("CDDIS
-RINEX 3")] &ndash;> B["RTKLIB SPP
-4 modes"]
-B &ndash;> C["3 Metrics
-bias · jitter · drift"]
-C &ndash;> D[(".npz
-per station-day")]
-D &ndash;> E["Pair Coherence
-MSC + Phase"]
-E &ndash;> F["Exp Fit
-C(r) = A·exp(-r/λ) + C_0"]
-F &ndash;> G{{"λ, R²
-Signal Detection"}}
-
-style A fill:#eceff1,stroke:#455a64,stroke-width:2px,color:#263238
-style B fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1
-style C fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1
-style D fill:#e1f5fe,stroke:#0277bd,stroke-width:2px,color:#01579b
-style E fill:#e0f7fa,stroke:#0097a7,stroke-width:2px,color:#006064
-style F fill:#e0f2f1,stroke:#00897b,stroke-width:2px,color:#004d40
-style G fill:#ffffff,stroke:#2962ff,stroke-width:3px,color:#2962ff
+ A[("CDDIS / RINEX 3")] --> B["RTKLIB SPP / 4 modes"]
+ B --> C["3 Metrics / bias · jitter · drift"]
+ C --> D[(".npz / per station-day")]
+ D --> E["Pair Coherence / MSC + Phase"]
+ E --> F["Exp Fit / C(r) = A·exp(-r/λ) + C_0"]
+ F --> G{{"λ, R² / Signal Detection"}}
+ 
+ style A fill:#eceff1,stroke:#455a64,stroke-width:2px,color:#263238
+ style B fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1
+ style C fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1
+ style D fill:#e1f5fe,stroke:#0277bd,stroke-width:2px,color:#01579b
+ style E fill:#e0f7fa,stroke:#0097a7,stroke-width:2px,color:#006064
+ style F fill:#e0f2f1,stroke:#00897b,stroke-width:2px,color:#004d40
+ style G fill:#ffffff,stroke:#2962ff,stroke-width:3px,color:#2962ff
+```
 
 *Figure 2.4.1: Processing pipeline. Four modes: Baseline (broadcast), Ionofree (dual-freq), Multi-GNSS (all constellations), Precise (IGS SP3). Station pairs: 50–13,000 km. TEP frequency band: 10–500 µHz (periods 33 min–28 hr). Two coherence metrics enable cross-validation: MSC (amplitude) and Phase Alignment (timing).*
 
@@ -393,7 +388,7 @@ Raw RINEX observations were processed using RTKLIB's `rnx2rtkp` utility in Singl
 
 ##### Multi-Mode Processing Strategy
 
-Each RINEX file is processed in four modes to enable comprehensive cross-validation. This multi-mode approach is a validation strategy: if TEP is real, ALL modes should show similar Temporal Topology correlation lengths (λT). If TEP were an artifact of a specific processing method, different modes would produce different signatures. Outcome: modes do not return similar λT — fitted scales range from ~0.6×103 km (MSC) to ~4.8×103 km (ionofree phase), so this criterion is not met as stated. The mode dependence is attributed to noise-floor projection in the single-frequency and MSC channels. What stays consistent across modes is the sign of the E-W > N-S ordering and of the orbital-velocity coupling, not the scale.
+Each RINEX file is processed in four modes to enable comprehensive cross-validation. This multi-mode approach is a validation strategy: if TEP is real, ALL modes should show similar Temporal Topology correlation lengths (λT). If TEP were an artifact of a specific processing method, different modes would produce different signatures.
 
 **Outcome:** modes do not return similar λT. Fitted scales range from ~0.6×103 km (MSC) to ~4.8×103 km (ionofree phase), so this criterion is not met as stated. The mode dependence is attributed to noise-floor projection in the single-frequency and MSC channels (§3.7). What stays consistent across modes is the sign of the E-W > N-S ordering and of the orbital-velocity coupling, not the scale.
 
@@ -424,7 +419,7 @@ where $f_1 = 1575.42$ MHz (L1) and $f_2 = 1227.60$ MHz (L2). This combination re
 
 $$\sigma_{IF} = \sqrt{(2.546)^2 + (1.546)^2} \, \sigma_{L1} \approx 2.98 \, \sigma_{L1}$$
 
-This noise penalty is a fundamental trade-off in dual-frequency GNSS processing. The ionofree mode is critical for validation: if correlations were purely ionospheric, they would disappear in this mode. Instead, longer Temporal Topology correlation lengths are observed (λT = 1,072 km vs 727 km), which is less consistent with a purely ionospheric artifact.
+This noise penalty is a fundamental trade-off in dual-frequency GNSS processing. The ionofree mode is critical for validation: if correlations were purely ionospheric, they would disappear in this mode. Instead, longer Temporal Topology correlation lengths are observed (λT = 1,073 km vs 727 km), which is less consistent with a purely ionospheric artifact.
 
 #### 2.4.2 Time Series Extraction
 
@@ -1173,7 +1168,7 @@ Southern Hemisphere shows systematically longer correlation lengths than Norther
 
 3. The Europe Anomaly as a Negative Control
 
-The Europe-only subset shows a reduced long-range signature, consistent with a sensitivity-limited negative control: Europe's dense network overweights short baselines ($\lt$ 200 km) toward local tropospheric correlations, and its elongated North&ndash;South geometry preferentially samples the suppressed direction (mechanism discussion in the synthesis section).
+The Europe-only subset shows a reduced long-range signature, consistent with a sensitivity-limited negative control: Europe's dense network overweights short baselines ($\lt$ 200 km) toward local tropospheric correlations, and its elongated North–South geometry preferentially samples the suppressed direction (mechanism discussion in the synthesis section).
 
 4. Clock ≈ Position Behavior (spacetime coupling interpretation)
 
@@ -1422,7 +1417,7 @@ Comparison of Processing Modes
 
 The ionofree mode has the largest λ (1,073 km) and largest R² (0.972), but the lowest amplitude (0.110). This pattern is consistent with reduced first-order ionospheric delay combined with increased noise:
 
-- Longer λ: Removing ionospheric delay can increase the inferred correlation scale by ~47% relative to baseline.
+- Longer λ: Removing ionospheric delay can increase the inferred correlation scale by ~48% relative to baseline.
 
 - Lower amplitude: The ionosphere can contribute short-range coherence that inflates the amplitude at close distances. Removing it reduces this contribution and can leave a lower-amplitude residual.
 
@@ -1488,12 +1483,12 @@ The analysis of the *Multi-GNSS* dataset (GPS + GLONASS + Galileo + BeiDou) show
 | Paper 2 (25-year) | CODE 2000-2025 | 4,201 (cross-sector mean) | 0.95+ | Long-term directional-family comparison |
 | Current (2024 Ionofree) | Raw SPP (L1+L2) | 4,767 | 0.957 | Successful replication |
 | This Paper (Raw SPP) | Baseline (GPS L1) | 727 | 0.971 | Includes ionosphere |
-| Ionofree (L1+L2) | 1,072 | 0.973 | Ionosphere removed |
-| Multi-GNSS (MGEX) | 815 | 0.928 | All constellations |
+| Ionofree (L1+L2) | 1,073 | 0.972 | Ionosphere removed |
+| Multi-GNSS (MGEX) | 821 | 0.926 | All constellations |
 
 ### Processing Independence
 
-Raw SPP results (λ = 727–1,072 km) are comparable to precise-product analyses (λ ≈ 3,330–4,549 km, Papers 1, 2, 5), demonstrating that the observed correlation structure is present directly in raw pseudorange observations. The baseline GPS-only mode exhibits a shorter apparent length (727 km) because uncorrected ionospheric fluctuations introduce short-range spatial noise. When removed via dual-frequency linear combination, the longer-range correlation (1,072 km) is recovered. The Multi-GNSS mode (815 km) provides a cross-constellation verification across GPS, GLONASS, Galileo, and BeiDou.
+Raw SPP results (λ = 727–1,073 km) are comparable to precise-product analyses (λ ≈ 3,330–4,549 km, Papers 1, 2, 5), demonstrating that the observed correlation structure is present directly in raw pseudorange observations. The baseline GPS-only mode exhibits a shorter apparent length (727 km) because uncorrected ionospheric fluctuations introduce short-range spatial noise. When removed via dual-frequency linear combination, the longer-range correlation (1,073 km) is recovered. The Multi-GNSS mode (821 km) provides a cross-constellation verification across GPS, GLONASS, Galileo, and BeiDou.
 
 ## 3.6 Seasonal Anisotropy Oscillation and Harmonic Decomposition
 
@@ -1514,7 +1509,7 @@ The monthly anisotropy ratio varies systematically throughout the year, as docum
 
 To establish whether the monthly modulation reflects local seasonal/instrumental effects or a global heliocentric driver, the 36-month anisotropy ratio series was decomposed into annual ($A_1$) and semiannual ($A_2$) Fourier harmonics (Step 2.8):
 
-y(t) = c_0 + A_1 cos(ω t - φ_1) + A_2 cos(2ω t - φ_2),  ω = (2π)/(12 months)
+y(t) = c_0 + A_1 cos(ω t - φ_1) + A_2 cos(2ω t - φ_2), ω = (2π)/(12 months)
 
 This harmonic decomposition yields decisive physical results:
 
@@ -1621,7 +1616,7 @@ Conclusion: The correlation structure is detectable without restrictive station 
 
 ### 3.7.5 The Temporal Topology Model: Unified Interpretation
 
-The three signatures can be interpreted within the continuous geometric screening framework of TEP v0.19:
+The three signatures can be interpreted within the continuous geometric screening framework of TEP:
 
 #### Observed Seasonal Stability and Propagation Bounds
 
@@ -1924,7 +1919,7 @@ Rather than treating the survival of directional asymmetry across processing mod
 
 $$f_{\rm iono} = \frac{({\rm Ratio}_{\rm Baseline} - 1) - ({\rm Ratio}_{\rm Ionofree} - 1)}{{\rm Ratio}_{\rm Baseline} - 1}$$
 
-For Magnitude Squared Coherence (MSC), the excess directional ratio decreases from +3.41% (Baseline) to +1.87% (Ionofree), indicating that $f_{\rm iono} = 45.2\% \pm 1.0\%$ of the single-frequency amplitude asymmetry is attributable to ionospheric local-time decorrelation (Step 2.11: 1,160,688 short-distance pair-days across all 539 stations and 1,096 days, with the fraction's uncertainty from a day-block bootstrap). Two qualifications apply (issues.md #34, Step 2.14). First, the ionofree combination removes first-order ionospheric delay but amplifies stochastic noise by $\sqrt{2.5457^2 + 1.5457^2} = 2.98\times$ in amplitude, so the attenuation is not uniquely attributable to ionosphere removal: $f_{\rm iono}$ is an *upper bound* on the first-order ionospheric share under the assumption of zero noise transfer, and the non-ionospheric residual of $54.8\% \pm 1.0\%$ is a *lower bound* under the same assumption — a precise share requires a noise-transfer forward model. Second, the residual significance does not treat overlapping pair-days as independent: a day-block bootstrap over the 1,096 days (Step 2.14) preserves the network dependence structure and returns $z = 30.5$ for the ionofree MSC residual (+1.87%; zero sign-flips in 4,000 resamples), replacing the independent-sample $t = 49.6$, whose inflation factor is measured at $\approx 1.6\times$.
+For Magnitude Squared Coherence (MSC), the excess directional ratio decreases from +3.41% (Baseline) to +1.87% (Ionofree), giving a relative attenuation of $f_{\rm iono} = 45.2\% \pm 1.0\%$ under the baseline-to-ionofree contrast (Step 2.11: 1,160,688 short-distance pair-days across all 539 stations and 1,096 days, with the fraction's uncertainty from a day-block bootstrap). Two qualifications apply (Step 2.14). First, the ionofree combination removes first-order ionospheric delay but amplifies stochastic noise by $\sqrt{2.5457^2 + 1.5457^2} = 2.98\times$ in amplitude, so the attenuation is not uniquely attributable to ionosphere removal: $f_{\rm iono}$ is an *upper bound* on the first-order ionospheric share under the assumption of zero noise transfer, and the non-ionospheric residual of $54.8\% \pm 1.0\%$ is a *lower bound* under the same assumption — a precise share requires a noise-transfer forward model. Second, the residual significance does not treat overlapping pair-days as independent: a day-block bootstrap over the 1,096 days (Step 2.14) preserves the network dependence structure and returns $z = 30.5$ for the ionofree MSC residual (+1.87%; zero sign-flips in 4,000 resamples), replacing the independent-sample $t = 49.6$, whose inflation factor is measured at $\approx 1.6\times$.
 
 For Phase Alignment, the excess directional ratio decreases from +21.96% (Baseline) to +17.01% (Ionofree), yielding an ionospheric fraction of only $f_{\rm iono} = 22.6\% \pm 1.0\%$ (upper bound, same zero-noise-transfer assumption as above). More than three-quarters ($77.4\% \pm 1.0\%$, lower bound) of the phase-alignment directional asymmetry survives first-order ionospheric removal, with the dependence-aware day-block significance at $z = 72.6$ (Step 2.14; zero sign-flips in 4,000 resamples), superseding the independent-sample $t = 76.6$.
 
@@ -1932,7 +1927,7 @@ In Multi-GNSS processing, where four constellations (GPS, GLONASS, Galileo, BeiD
 
 #### Bounding Diurnal-TEC and Tropospheric Gradient Hypotheses
 
-Diurnal-TEC local-time decorrelation bounds: As demonstrated by the synthetic simulation in Section 4.4 and Section 6.3.3, unconstrained continental baselines can exhibit an apparent East-West enhancement of 19.59× because East-West station pairs span different local solar times while North-South pairs share the same local solar time. However, at short baselines ($\lt$ 500 km), the maximum longitudinal difference is $\Delta\lambda_{\rm lon} \le 6.4^\circ$ at mid-latitudes, corresponding to a local solar time separation of $\Delta{\rm LST} \le 25.5\ {\rm minutes}$. Across a 24-hour diurnal cycle, $\Delta{\rm LST} / 24\ {\rm hr} \le 1.8\%$, suppressing differential diurnal TEC variations by more than a factor of 50 relative to transcontinental baselines. The ionospheric fraction diagnostic directly confirms this: diurnal-TEC decorrelation accounts for at most 45.2% of the short-distance MSC excess and 22.6% of the phase-alignment excess, leaving the 54.8% and 77.4% residuals unexplainable by ionospheric mechanisms. The direct $\Delta{\rm LST}$ stratification (Step 2.11) strengthens the bound: within $|\Delta\lambda_{\rm lon}|$ bins at matched distance, the local-time channel is detected only where it must operate—at $\Delta{\rm LST} = 8\text{--}16$ min the distance-matched E-W/N-S Phase Alignment ratio falls to $0.67$ ($t = -21.7$, E-W phase *suppressed* by the diurnal phase lag)—the opposite sign from the observed excess. The local-time channel therefore masks rather than produces the measured anisotropy, and the residual at small $\Delta{\rm LST}$ remains positive ($1.036$, $t = 9.8$).
+Diurnal-TEC local-time decorrelation bounds: As demonstrated by the synthetic simulation in Section 4.4 and Section 6.3.3, unconstrained continental baselines can exhibit an apparent East-West enhancement of 19.59× because East-West station pairs span different local solar times while North-South pairs share the same local solar time. However, at short baselines ($\lt$ 500 km), the maximum longitudinal difference is $\Delta\lambda_{\rm lon} \le 6.4^\circ$ at mid-latitudes, corresponding to a local solar time separation of $\Delta{\rm LST} \le 25.5\ {\rm minutes}$. Across a 24-hour diurnal cycle, $\Delta{\rm LST} / 24\ {\rm hr} \le 1.8\%$, suppressing differential diurnal TEC variations by more than a factor of 50 relative to transcontinental baselines. The ionospheric fraction diagnostic directly confirms this: under the zero-noise-transfer assumption, the measured attenuation places upper bounds of 45.2% and 22.6% on the first-order ionospheric contribution to the short-distance MSC and phase-alignment excesses, respectively. The direct $\Delta{\rm LST}$ stratification (Step 2.11) strengthens the bound: within $|\Delta\lambda_{\rm lon}|$ bins at matched distance, the local-time channel is detected only where it must operate—at $\Delta{\rm LST} = 8\text{--}16$ min the distance-matched E-W/N-S Phase Alignment ratio falls to $0.67$ ($t = -21.7$, E-W phase *suppressed* by the diurnal phase lag)—the opposite sign from the observed excess. The local-time channel therefore masks rather than produces the measured anisotropy, and the residual at small $\Delta{\rm LST}$ remains positive ($1.036$, $t = 9.8$).
 
 Tropospheric delay gradients and latitudinal separation: Phase Alignment measures proximity of the circular mean phase offset to zero ($1 - |\Delta\bar{\phi}| / \pi$). Because North-South pairs span latitudinal differences ($\Delta{\rm lat}$ up to $4.5^\circ$ at 500 km) while East-West pairs lie along nearly constant latitude ($\Delta{\rm lat} \approx 0^\circ$), a potential systematic is that latitudinal tropospheric delay gradients (differential Zenith Wet Delay, ZWD) introduce a static or slowly varying phase offset that drives $|\Delta\bar{\phi}|$ higher on North-South baselines, mechanically depressing North-South Phase Alignment.
 
@@ -2165,7 +2160,7 @@ The analysis examined 18 combinations of station filters, metrics, and coherence
 
 - Best result: Position Jitter + Phase: r = −0.763, nominal 5.4σ, ≈2.8σ autocorrelation-corrected (N_eff ≈ 11.2, Step 2.13)
 
-Reference: CODE Longspan (25-year PPP): r = −0.888 (folded 34-bin; strictly non-overlapping 30d subsets p = 1.19×10⁻⁵–7.51×10⁻⁴ [3.37–4.38σ]; exact boxcar window-overlap Neff = 11.33, p = 2.00×10⁻⁴ [3.72σ], MC p2s = 1.5×10⁻⁵ [4.33σ]; regression-residual AR(1) MC p2s = 6.5×10⁻⁵ [3.99σ]; conditional phase-only FFT dir. 0.080 / IAAFT 0.051; Southern strata within 0.32–0.85° of anti-phase at exact shift p = 0.0294, Paper 2 v0.23)
+Reference: CODE Longspan (25-year PPP): r = −0.888 (folded 34-bin; strictly non-overlapping 30d subsets p = 1.19×10⁻⁵–7.51×10⁻⁴ [3.37–4.38σ]; exact boxcar window-overlap Neff = 11.33, p = 2.00×10⁻⁴ [3.72σ], MC p2s = 1.5×10⁻⁵ [4.33σ]; regression-residual AR(1) MC p2s = 6.5×10⁻⁵ [3.99σ]; conditional phase-only FFT dir. 0.080 / IAAFT 0.051; Southern strata within 0.32–0.85° of anti-phase at exact shift p = 0.0294, Paper 2)
 
 #### Position Jitter and Clock Bias
 
@@ -2456,7 +2451,7 @@ Interpretation: The absence of mass scaling is consistent with the CODE longspan
 | Parameter | RINEX (3 years) | CODE (25 years) | Agreement |
 | --- | --- | --- | --- |
 | Events Analyzed | 37 | 156 | — |
-| Detection Rate | 59–68% | 35.9% | RINEX higher*† |
+| Detection Rate | 59–68% | Historical free-centre scan only; not an event-detection rate | Not comparable |
 | Mean σ Level | 2.5–4.3 | ~2.5 | Consistent |
 | Mass Scaling | None (p = 0.57–0.83) | None (p > 0.5) | Consistent |
 | Null Control Rate | 20–26% (flat null); 53–66% (season-preserving) | ~20% | Flat-null only |
@@ -2941,7 +2936,7 @@ If the methodology artificially created exponential decay, all metrics would sho
 | Position Jitter | 883 | 0.979 | Spatial proxy |
 | Clock Drift | 702 | 0.974 | Derivative preserves structure |
 
-Key observation: The ionofree mode shows λT = 1,072 km, which is 47% longer than baseline (727 km). Removing ionospheric effects increases the Temporal Topology correlation length because ionospheric decorrelation was shortening the apparent λT. An artificial methodology effect would not "know" to respond this way to ionospheric correction. This physically meaningful response is consistent with a real signal rather than a fitting artifact.
+Key observation: The ionofree mode shows λT = 1,073 km, which is 48% longer than baseline (727 km). Removing ionospheric effects increases the Temporal Topology correlation length because ionospheric decorrelation was shortening the apparent λT. An artificial methodology effect would not "know" to respond this way to ionospheric correction. This physically meaningful response is consistent with a real signal rather than a fitting artifact.
 
 ### 4.4 Systematic Effect Discrimination
 
@@ -3013,7 +3008,7 @@ Comparison with CODE longspan reference values (from Paper 2):
 | E-W/N-S λ ratio | 2.16 | 1.03–1.22 (raw short-dist)
 1.80–1.86 (geometry-corrected) | Within 17% after correction |
 | Phase alignment λ | ~2,000–3,500 km | 1,788–3,485 km | Consistent scale |
-| Planetary detection rate | 35.9% (56/156) | Comparable | Same methodology |
+| Planetary detection rate | 56/128 historical fits; 68/156 replay (descriptive, not event detections) | Comparable | Same methodology |
 
 Interpretation: The agreement between completely independent processing pipelines provides strong evidence that the TEP signal is a physical phenomenon, not a processing artifact. The raw SPP ratios are lower due to GPS orbital geometry suppression of E-W baselines, but once this geometric effect is accounted for, the underlying anisotropy matches CODE's 25-year result.
 
@@ -3042,8 +3037,8 @@ The exponential decay signature satisfies all validation criteria. Table 4.8.1 s
 | Validation Test | Artifact Expectation | Observed |
 | --- | --- | --- |
 | Shuffled null test | Decay present | No decay (flat) |
-| Multi-metric comparison | Identical λ | Distinct λ values (702–1,072 km) |
-| Ionofree control | λT unchanged | λT increases 47% |
+| Multi-metric comparison | Identical λ | Distinct λ values (702–1,073 km) |
+| Ionofree control | λT unchanged | λT increases 48% |
 | Regional subsets | Single region | All 5 regions consistent |
 | Kp stratification | Geomagnetic dependence | Near-invariant (median Δλ ≈ −1%; 60/72 within ±5%) |
 | Directional sectors | Isotropic | All 8 sectors show decay |
@@ -3145,7 +3140,7 @@ modes:
 | Precise (IGS SP3) | 59.0 | 1.016 | 1.183 | Broadcast ephemeris: persists with precise products |
 | Multi-GNSS (MGEX) | 58.1 | 1.050 | 1.310 | Constellation geometry: strengthens to +5.0% MSC / +31.0% PA across diverse orbits |
 
-Interpretation: The attenuation between Baseline and Ionofree provides an explicit diagnostic of the ionospheric fraction: first-order ionospheric elimination accounts for 45.2% of the short-distance MSC excess and 22.6% of the Phase Alignment excess (Step 2.11, day-block bootstrap uncertainties ±1.0%). The remaining 54.8% of the MSC asymmetry (+1.87%) and 77.4% of the Phase Alignment asymmetry (+17.01%) are lower bounds under the zero-noise-transfer assumption and persist at dependence-aware day-block z = 30.5 and z = 72.6 (Step 2.14; the independent-sample t = 49.6 / 76.6 are inflated ~1.6× by correlated pair-days). When constellation geometry is diversified in Multi-GNSS across GPS, GLONASS, Galileo, and BeiDou, the directional asymmetry reinforces to 1.050 (MSC) and 1.310 (PA), confirming that the non-ionospheric residual reflects a physical terrestrial directional property rather than a single-constellation orbital or atmospheric artifact.
+Interpretation: The attenuation between Baseline and Ionofree provides an explicit diagnostic of the ionospheric fraction: under the zero-noise-transfer assumption, the attenuations of 45.2% for MSC and 22.6% for Phase Alignment give upper bounds on the first-order ionospheric share (Step 2.11, day-block bootstrap uncertainties ±1.0%). The remaining 54.8% of the MSC asymmetry (+1.87%) and 77.4% of the Phase Alignment asymmetry (+17.01%) are lower bounds under the zero-noise-transfer assumption and persist at dependence-aware day-block z = 30.5 and z = 72.6 (Step 2.14; the independent-sample t = 49.6 / 76.6 are inflated ~1.6× by correlated pair-days). When constellation geometry is diversified in Multi-GNSS across GPS, GLONASS, Galileo, and BeiDou, the directional asymmetry reinforces to 1.050 (MSC) and 1.310 (PA), confirming that the non-ionospheric residual reflects a physical terrestrial directional property rather than a single-constellation orbital or atmospheric artifact.
 
 ### 5.4 Consistency of Form vs. Scale
 
@@ -3521,10 +3516,10 @@ PPP-derived λ (Paper 1: CODE 4,549 km, IGS Combined 3,764 km, ESA Final
 108 matched comparisons, raw-SPP λ is *shorter* than PPP λ (sign-test
 p = 2.6 × 10−20; the 108 comparisons share the same
 underlying station data, so this p-value bounds the direction of the shift,
-not its independence).  This is precisely the direction
+not its independence). This is precisely the direction
 predicted by a noise-dilution model: higher uncorrelated noise in raw SPP
 should shorten the apparent correlation length because the exponential
-signal is buried in a larger incoherent background.  The mean ratio
+signal is buried in a larger incoherent background. The mean ratio
 λraw/λPPP = 0.52 ± 0.26, with a median of 0.47.
 The fact that the shift is directional and predictable constrains the
 forward-model space: a software artifact would not necessarily produce this
@@ -3532,9 +3527,9 @@ systematic shortening, whereas a physical signal attenuated by noise would.
 
 **Multiplicity is bounded by the physical prediction.** The
 TEP theoretical framework specifies a single search range (1,000–10,000
-km) and a single functional form (exponential decay).  The 72 combinations
+km) and a single functional form (exponential decay). The 72 combinations
 do not scan 72 independent hypotheses; they are 72 realizations of the
-*same* hypothesis under different noise conditions.  Treating them
+*same* hypothesis under different noise conditions. Treating them
 as independent tests would be a methodological error; treating them as
 consistency checks, as done here, is the correct statistical framing.
 
@@ -3755,7 +3750,7 @@ A notable feature is that TEP-related signatures remain detectable despite
 the substantially higher noise floor of SPP solutions. Single-frequency SPP
 yields meter-level position noise and nanosecond-level clock noise—orders of
 magnitude worse than PPP—yet the spatial coherence function maintains R²
-    > 0.97 across multiple metrics. This suggests that the relevant
+ > 0.97 across multiple metrics. This suggests that the relevant
 correlation structure is not confined to ultra-clean precise products and is
 present in the raw observables at a level detectable with the current
 methodology.
@@ -3972,7 +3967,7 @@ invariance; Kp geomagnetic independence (1.2% variation) | Supported |
 months | Supported |
 
 Across the sixteen comparisons summarized above, the observations are
-broadly consistent with the expectations of TEP v0.19 (Jakarta), which posits
+broadly consistent with the expectations of TEP (Jakarta), which posits
 continuous geometric screening (manifesting as Temporal Topology governed by shear suppression) rather than discrete
 thin-shell boundaries. The detection of exponential decay, directional
 anisotropy, and orbital velocity coupling in raw data—together with their
@@ -4003,7 +3998,7 @@ This paper validates that distance-structured correlations in GNSS clocks exist 
 
 - Hemisphere stratification (interpretive diagnostic): In the ALL_STATIONS anisotropy analysis, both Northern and Southern hemispheres show E-W > N-S (coherence: 1.029/1.022; phase alignment: 1.200/1.348). Higher-quality subsets motivate additional hemisphere-controlled falsification tests to assess sensitivity to network geometry and local-time decorrelation.
 
-- Orbital velocity coupling: E-W/N-S anisotropy ratio anti-correlates with Earth's orbital velocity. Multi-GNSS yields the strongest detection (r = −0.763, nominal 5.4σ for pos_jitter/phase, ≈ 2.8σ autocorrelation-corrected; r = −0.610, nominal 4.0σ for MSC, ≈ 2.3σ corrected), with baseline GPS at r = −0.509, nominal 3.2σ (nominal significances assume 36 independent monthly points). All significant results show negative correlation matching the sign of CODE's 25-year folded finding (r = −0.888; strictly non-overlapping 30-day subsets p = 1.19×10⁻⁵–7.51×10⁻⁴ [3.37–4.38σ], exact boxcar window-overlap Neff = 11.33 at p = 2.00×10⁻⁴ [3.72σ] with covariance Monte Carlo p2s = 1.5×10⁻⁵ [4.33σ], regression-residual AR(1) Monte Carlo p2s = 6.5×10⁻⁵ [3.99σ], conditional phase-only FFT directional p = 0.080 / IAAFT p = 0.051, Southern strata locking within 0.32–0.85° of perihelion anti-phase at exact circular-shift p = 0.0294; Paper 2 v0.23). Signal persists under ionospheric removal (best ionofree: r = −0.416, 2.5σ), disfavoring an ionospheric origin. Fourier harmonic decomposition confirms that Multi-GNSS phase alignment is overwhelmingly dominated by a pure annual harmonic ($A_1/A_2 \approx 3.98$, $R^2 = 0.61$) phase-locked to perihelion (offset ~22–25 days), while semiannual equinoctial power is suppressed by >5.5× relative to single-frequency baseline GPS (which reflects Russell–McPherron and eclipse dynamics); the modulation is verified to be in-phase across hemispheres (Step 2.8, Δφ = +9°), refuting local insolation or instrumental geometric blind spots.
+- Orbital velocity coupling: E-W/N-S anisotropy ratio anti-correlates with Earth's orbital velocity. Multi-GNSS yields the strongest detection (r = −0.763, nominal 5.4σ for pos_jitter/phase, ≈ 2.8σ autocorrelation-corrected; r = −0.610, nominal 4.0σ for MSC, ≈ 2.3σ corrected), with baseline GPS at r = −0.509, nominal 3.2σ (nominal significances assume 36 independent monthly points). All significant results show negative correlation matching the sign of CODE's 25-year folded finding (r = −0.888; strictly non-overlapping 30-day subsets p = 1.19×10⁻⁵–7.51×10⁻⁴ [3.37–4.38σ], exact boxcar window-overlap Neff = 11.33 at p = 2.00×10⁻⁴ [3.72σ] with covariance Monte Carlo p2s = 1.5×10⁻⁵ [4.33σ], regression-residual AR(1) Monte Carlo p2s = 6.5×10⁻⁵ [3.99σ], conditional phase-only FFT directional p = 0.080 / IAAFT p = 0.051, Southern strata locking within 0.32–0.85° of perihelion anti-phase at exact circular-shift p = 0.0294; Paper 2). Signal persists under ionospheric removal (best ionofree: r = −0.416, 2.5σ), disfavoring an ionospheric origin. Fourier harmonic decomposition confirms that Multi-GNSS phase alignment is overwhelmingly dominated by a pure annual harmonic ($A_1/A_2 \approx 3.98$, $R^2 = 0.61$) phase-locked to perihelion (offset ~22–25 days), while semiannual equinoctial power is suppressed by >5.5× relative to single-frequency baseline GPS (which reflects Russell–McPherron and eclipse dynamics); the modulation is verified to be in-phase across hemispheres (Step 2.8, Δφ = +9°), refuting local insolation or instrumental geometric blind spots.
 
 - Filter consistency: All three station filtering methods (DYNAMIC, OPTIMAL, ALL STATIONS) produce consistent negative correlations across all 6 metric/coherence combinations, suggesting the signal is network-wide and methodologically robust
 
@@ -4362,35 +4357,35 @@ Wcisło, P., et al. (2018). New bounds on dark matter coupling from a global net
 
 ### TEP-GNSS Research Series
 
-Smawfield, M. L. (2025). *Temporal Equivalence Principle: Dynamic Time & Emergent Light Speed*. Preprint v0.19 (Jakarta). Zenodo. DOI: [10.5281/zenodo.16921911](https://doi.org/10.5281/zenodo.16921911) (Paper 0)
+Smawfield, M. L. (2025). *Temporal Equivalence Principle: Dynamic Time & Emergent Light Speed*. Preprint (Jakarta). Zenodo. DOI: [10.5281/zenodo.16921911](https://doi.org/10.5281/zenodo.16921911) (Paper 0)
 
-Smawfield, M. L. (2025). *Global Time Echoes: Distance-Structured Correlations in GNSS Clocks*. Preprint v0.29 (Jaipur). Zenodo. DOI: [10.5281/zenodo.17127229](https://doi.org/10.5281/zenodo.17127229) (Paper 1)
+Smawfield, M. L. (2025). *Global Time Echoes: Distance-Structured Correlations in GNSS Clocks*. Preprint (Jaipur). Zenodo. DOI: [10.5281/zenodo.17127229](https://doi.org/10.5281/zenodo.17127229) (Paper 1)
 
-Smawfield, M. L. (2025). *Global Time Echoes: 25-Year Analysis of CODE Precise Clock Products*. Preprint v0.23 (Cairo). Zenodo. DOI: [10.5281/zenodo.17517141](https://doi.org/10.5281/zenodo.17517141) (Paper 2)
+Smawfield, M. L. (2025). *Global Time Echoes: 25-Year Analysis of CODE Precise Clock Products*. Preprint (Cairo). Zenodo. DOI: [10.5281/zenodo.17517141](https://doi.org/10.5281/zenodo.17517141) (Paper 2)
 
-Smawfield, M. L. (2025). *Global Time Echoes: Raw RINEX Consistency Test*. Preprint v0.10 (Kathmandu). Zenodo. DOI: [10.5281/zenodo.17860166](https://doi.org/10.5281/zenodo.17860166) (Paper 3 — this work)
+Smawfield, M. L. (2025). *Global Time Echoes: Raw RINEX Consistency Test*. Preprint (Kathmandu). Zenodo. DOI: [10.5281/zenodo.17860166](https://doi.org/10.5281/zenodo.17860166) (Paper 3 — this work)
 
-Smawfield, M. L. (2025). *Temporal-Spatial Coupling in Gravitational Lensing: A Reinterpretation of Dark Matter Observations*. Preprint v0.11 (Tortola). Zenodo. DOI: [10.5281/zenodo.17982540](https://doi.org/10.5281/zenodo.17982540) (Paper 4)
+Smawfield, M. L. (2025). *Temporal-Spatial Coupling in Gravitational Lensing: A Reinterpretation of Dark Matter Observations*. Preprint (Tortola). Zenodo. DOI: [10.5281/zenodo.17982540](https://doi.org/10.5281/zenodo.17982540) (Paper 4)
 
-Smawfield, M. L. (2025). *Global Time Echoes: Empirical Synthesis*. Preprint v0.9 (Singapore). Zenodo. DOI: [10.5281/zenodo.18004832](https://doi.org/10.5281/zenodo.18004832) (Paper 5)
+Smawfield, M. L. (2025). *Global Time Echoes: Empirical Synthesis*. Preprint (Singapore). Zenodo. DOI: [10.5281/zenodo.18004832](https://doi.org/10.5281/zenodo.18004832) (Paper 5)
 
-Smawfield, M. L. (2025). *Temporal Topology Saturation Scale: Cross-Scale Consistency of ρ_T*. Preprint v0.13 (New Delhi). Zenodo. DOI: [10.5281/zenodo.18064365](https://doi.org/10.5281/zenodo.18064365) (Paper 6)
+Smawfield, M. L. (2025). *Temporal Topology Saturation Scale: Cross-Scale Consistency of ρ_T*. Preprint (New Delhi). Zenodo. DOI: [10.5281/zenodo.18064365](https://doi.org/10.5281/zenodo.18064365) (Paper 6)
 
-Smawfield, M. L. (2025). *The Soliton Wake: Exploring RBH-1 as a Temporal Topology Candidate*. Preprint v0.6 (Blantyre). Zenodo. DOI: [10.5281/zenodo.18059250](https://doi.org/10.5281/zenodo.18059250) (Paper 7)
+Smawfield, M. L. (2025). *The Soliton Wake: Exploring RBH-1 as a Temporal Topology Candidate*. Preprint (Blantyre). Zenodo. DOI: [10.5281/zenodo.18059250](https://doi.org/10.5281/zenodo.18059250) (Paper 7)
 
-Smawfield, M. L. (2025). *Global Time Echoes: Optical-Domain Consistency Test via Satellite Laser Ranging*. Preprint v0.8 (Mombasa). Zenodo. DOI: [10.5281/zenodo.18064581](https://doi.org/10.5281/zenodo.18064581) (Paper 8)
+Smawfield, M. L. (2025). *Global Time Echoes: Optical-Domain Consistency Test via Satellite Laser Ranging*. Preprint (Mombasa). Zenodo. DOI: [10.5281/zenodo.18064581](https://doi.org/10.5281/zenodo.18064581) (Paper 8)
 
-Smawfield, M. L. (2025). *What Do Precision Tests of General Relativity Actually Measure?*. Preprint v0.10 (Istanbul). Zenodo. DOI: [10.5281/zenodo.18109760](https://doi.org/10.5281/zenodo.18109760) (Paper 9)
+Smawfield, M. L. (2025). *What Do Precision Tests of General Relativity Actually Measure?*. Preprint (Istanbul). Zenodo. DOI: [10.5281/zenodo.18109760](https://doi.org/10.5281/zenodo.18109760) (Paper 9)
 
-Smawfield, M. L. (2026). *Temporal Equivalence Principle: Suppressed Density Scaling in Globular Cluster Pulsars*. Preprint v0.11 (Caracas). Zenodo. DOI: [10.5281/zenodo.18165798](https://doi.org/10.5281/zenodo.18165798) (Paper 10)
+Smawfield, M. L. (2026). *Temporal Equivalence Principle: Suppressed Density Scaling in Globular Cluster Pulsars*. Preprint (Caracas). Zenodo. DOI: [10.5281/zenodo.18165798](https://doi.org/10.5281/zenodo.18165798) (Paper 10)
 
-Smawfield, M. L. (2026). *The Cepheid Bias: Resolving the Hubble Tension*. Preprint v0.13 (Kingston upon Hull). Zenodo. DOI: [10.5281/zenodo.18209702](https://doi.org/10.5281/zenodo.18209702) (Paper 11)
+Smawfield, M. L. (2026). *The Cepheid Bias: Resolving the Hubble Tension*. Preprint (Kingston upon Hull). Zenodo. DOI: [10.5281/zenodo.18209702](https://doi.org/10.5281/zenodo.18209702) (Paper 11)
 
-Smawfield, M. L. (2026). *Temporal Equivalence Principle: A Unified Resolution to the JWST High-Redshift Anomalies*. Preprint v0.10 (Kos). Zenodo. DOI: [10.5281/zenodo.19000827](https://doi.org/10.5281/zenodo.19000827) (Paper 12)
+Smawfield, M. L. (2026). *Temporal Equivalence Principle: A Unified Resolution to the JWST High-Redshift Anomalies*. Preprint (Kos). Zenodo. DOI: [10.5281/zenodo.19000827](https://doi.org/10.5281/zenodo.19000827) (Paper 12)
 
-Smawfield, M. L. (2026). *Temporal Equivalence Principle: Temporal Shear Recovery in Gaia DR3 Wide Binaries*. Preprint v0.8 (Kilifi). Zenodo. DOI: [10.5281/zenodo.19102061](https://doi.org/10.5281/zenodo.19102061) (Paper 13)
+Smawfield, M. L. (2026). *Temporal Equivalence Principle: Temporal Shear Recovery in Gaia DR3 Wide Binaries*. Preprint (Kilifi). Zenodo. DOI: [10.5281/zenodo.19102061](https://doi.org/10.5281/zenodo.19102061) (Paper 13)
 
-Smawfield, M. L. (2026). *Global Time Echoes: MGEX Multi-GNSS Clock Replication, 2025–2026*. Preprint v0.6 (Suva). Zenodo. DOI: [10.5281/zenodo.20572726](https://doi.org/10.5281/zenodo.20572726) (Paper 14)
+Smawfield, M. L. (2026). *Global Time Echoes: MGEX Multi-GNSS Clock Replication, 2025–2026*. Preprint (Suva). Zenodo. DOI: [10.5281/zenodo.20572726](https://doi.org/10.5281/zenodo.20572726) (Paper 14)
 
 ### Supporting References
 
@@ -4466,7 +4461,7 @@ GitHub: [github.com/matthewsmawfield](https://github.com/matthewsmawfield)
 
 License: This work is licensed under a [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/).
 
-Version: v0.10 (Kathmandu) · Last updated: 15 December 2026 · Originally published: 9 December 2025
+Version: v0.11 (Kathmandu) · Last updated: 27 December 2026 · Originally published: 9 December 2025
 
 ---
 

@@ -20,6 +20,7 @@ credentials.json
 *.tar
 *.tar.gz
 *.npz
+!results/**/*.npz
 *.zip
 *.7z
 
@@ -46,7 +47,6 @@ data/
 RTKLIB/
 
 # Ignore massive CSV data dumps in results
-results/**/*.csv
 
 # Allow keeping the directory structure (optional)
 # !data/.gitkeep

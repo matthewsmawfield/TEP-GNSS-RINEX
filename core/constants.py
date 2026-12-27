@@ -8,12 +8,12 @@ Principle (TEP) framework.  All TEP papers should import from this module to ens
 consistency across the corpus.  Human-readable registry: parameter_registry.yaml
 in this directory.  Do not duplicate these values in project scripts.
 
-Version: TEP v0.19 (Jakarta)
+Version: TEP v0.20 (Jakarta)
 """
 
 import numpy as np
 
-VERSION = "0.19"
+VERSION = "0.20"
 VERSION_CODENAME = "Jakarta"
 VERSION_STRING = f"TEP v{VERSION} ({VERSION_CODENAME})"
 

@@ -1,5 +1,4 @@
-v0.10 (Kathmandu) — 15 December 2026 — Autocorrelation-adjusted degrees-of-freedom audit and dependence-aware anisotropy inference
+v0.11 (Kathmandu) — 27 December 2026 — Ionofree scale harmonization and equation formatting
 
-- Added Bretherton autocorrelation-adjusted effective-degrees-of-freedom and dependence-aware spatial block-bootstrap inference for raw Single Point Positioning directional anisotropy and annual orbital-velocity coupling
-- Confirmed persistence of perihelion-locked annual harmonic dominance over equinoctial semiannual thermal and ionospheric components across four GNSS constellations
-- Aligned standalone chronometric terminology and synchronized cross-paper references
+- Harmonized the reported ionofree correlation length (1,073 km, +48% relative to single-frequency baseline) consistently across text and summary tables.
+- Fixed code-block comparison rendering, aligned cross-paper references across the series, and standardized equation boxing and numbering.

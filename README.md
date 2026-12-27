@@ -5,8 +5,8 @@
 ![Global Time Echoes: Raw RINEX Consistency Test](site/public/og-image.jpg)
 
 **Author:** Matthew Lukin Smawfield  
-**Version:** v0.10 (Kathmandu)  
-**First published:** 9 December 2025 · **Last updated:** 15 December 2026
+**Version:** v0.11 (Kathmandu)  
+**First published:** 9 December 2025 · **Last updated:** 27 December 2026
 **Status:** Preprint  
 **DOI:** [10.5281/zenodo.17860166](https://doi.org/10.5281/zenodo.17860166)  
 **Website:** [https://mlsmawfield.com/tep/gnss-iii/](https://mlsmawfield.com/tep/gnss-iii/)  
@@ -141,8 +141,8 @@ Utility: `refit_existing_csvs.py` (re-fit existing CSV outputs without reprocess
 | Mode | λ<sub>T</sub> (km) | R² | Interpretation |
 |------|--------|-----|----------------|
 | **Baseline (GPS L1)** | 727 | 0.971 | Ionosphere included |
-| **Ionofree (L1+L2)** | 1,072 | 0.973 | Ionosphere removed |
-| **Multi-GNSS** | 815 | 0.928 | All constellations |
+| **Ionofree (L1+L2)** | 1,073 | 0.972 | Ionosphere removed |
+| **Multi-GNSS** | 821 | 0.926 | All constellations |
 | **CODE Cross-Validation** | 4,811 | — | Matches 25-year benchmark |
 
 ### Four Pillars of Validation
@@ -199,7 +199,7 @@ TEP-GNSS-RINEX/
 ├── run_full_analysis.py            # One-command pipeline driver
 ├── env.example                     # Environment variable template (CDDIS credentials)
 ├── CITATION.cff                    # Citation metadata
-├── B3-TEP-GNSS-RINEX-v0.10-Kathmandu.md  # Auto-generated markdown
+├── B3-TEP-GNSS-RINEX-v0.11-Kathmandu.md  # Auto-generated markdown
 ├── version.txt                     # Version changelog
 └── VERSION.json                    # Version metadata
 ```
@@ -227,7 +227,7 @@ TEP-GNSS-RINEX/
   journal={Zenodo},
   year={2025},
   doi={10.5281/zenodo.17860166},
-  note={Preprint v0.10 (Kathmandu)}
+  note={Preprint v0.11 (Kathmandu)}
 }
 ```
 
